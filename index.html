@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📦 BOT_list 元器件看板</title>
+<style>
+:root{
+  --bg:#f4f6fa; --surface:#ffffff; --surface-2:#f8fafc;
+  --border:#e2e8f0; --border-strong:#cbd5e1;
+  --text:#1e293b; --text-2:#475569; --text-3:#94a3b8;
+  --primary:#2563eb; --primary-light:#dbeafe; --primary-dark:#1d4ed8;
+  --green:#16a34a; --green-bg:#dcfce7;
+  --blue:#2563eb;  --blue-bg:#dbeafe;
+  --orange:#ea580c; --orange-bg:#ffedd5;
+  --gray:#64748b; --gray-bg:#f1f5f9;
+  --red:#dc2626;  --red-bg:#fee2e2;
+  --purple:#9333ea; --purple-bg:#f3e8ff;
+  --shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+  --shadow-lg:0 10px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.05);
+  --radius:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;
+  background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.mono{font-family:"SF Mono","JetBrains Mono","Menlo","Consolas",monospace}
+
+/* ===== Layout ===== */
+.app{display:flex;flex-direction:column;height:100vh;overflow:hidden}
+.topbar{
+  height:56px;background:var(--surface);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;padding:0 20px;gap:16px;flex-shrink:0;z-index:10;
+}
+.topbar .logo{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.topbar .search{flex:1;max-width:420px;position:relative}
+.topbar .search input{
+  width:100%;height:34px;padding:0 12px 0 34px;border:1px solid var(--border);
+  border-radius:8px;background:var(--surface-2);font-size:13px;outline:none;transition:.15s;
+}
+.topbar .search input:focus{border-color:var(--primary);background:#fff;box-shadow:0 0 0 3px var(--primary-light)}
+.topbar .search .ico{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--text-3);font-size:14px}
+.topbar .spacer{flex:1}
+.topbar .btn-icon{
+  width:34px;height:34px;border:1px solid var(--border);background:var(--surface);
+  border-radius:8px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:15px;color:var(--text-2);transition:.15s;
+}
+.topbar .btn-icon:hover{background:var(--surface-2);color:var(--text)}
+
+.body{display:flex;flex:1;overflow:hidden}
+
+/* ===== Sidebar ===== */
+.sidebar{
+  width:200px;background:var(--surface);border-right:1px solid var(--border);
+  padding:12px;flex-shrink:0;overflow-y:auto;display:flex;flex-direction:column;
+}
+.nav-group{margin-bottom:6px}
+.nav-label{font-size:11px;font-weight:600;color:var(--text-3);letter-spacing:.05em;padding:8px 10px 4px;text-transform:uppercase}
+.nav-item{
+  display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:7px;
+  cursor:pointer;color:var(--text-2);font-size:13px;font-weight:500;transition:.12s;
+  border:none;background:none;width:100%;text-align:left;
+}
+.nav-item:hover{background:var(--surface-2);color:var(--text)}
+.nav-item.active{background:var(--primary-light);color:var(--primary-dark);font-weight:600}
+.nav-item .ico{font-size:15px;width:18px;text-align:center;flex-shrink:0}
+.nav-item.sub{padding-left:34px;font-size:12.5px;color:var(--text-3)}
+.nav-item.sub:hover{color:var(--text-2)}
+.nav-item.sub.active{color:var(--primary);background:var(--primary-light)}
+.nav-item.sub::before{content:"";width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.5;margin-right:2px}
+.sidebar-spacer{flex:1}
+.sidebar-footer{font-size:11px;color:var(--text-3);padding:10px;text-align:center;border-top:1px solid var(--border);margin-top:8px}
+
+/* ===== Main ===== */
+.main{flex:1;overflow-y:auto;padding:24px 28px}
+.main-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:12px}
+.main-head h1{font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.main-head .sub{color:var(--text-3);font-size:13px;margin-left:4px;font-weight:400}
+
+/* ===== Buttons ===== */
+.btn{
+  height:32px;padding:0 14px;border-radius:7px;border:1px solid var(--border);
+  background:var(--surface);color:var(--text-2);font-size:13px;font-weight:500;
+  cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s;white-space:nowrap;
+}
+.btn:hover{background:var(--surface-2);border-color:var(--border-strong)}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark);border-color:var(--primary-dark)}
+.btn-sm{height:26px;padding:0 9px;font-size:12px}
+.btn-danger{color:var(--red);border-color:transparent;background:transparent}
+.btn-danger:hover{background:var(--red-bg);border-color:var(--red-bg)}
+.btn-ghost{border-color:transparent;background:transparent}
+.btn-ghost:hover{background:var(--surface-2)}
+
+/* ===== Stat cards ===== */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-bottom:24px}
+.stat-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:16px 18px;box-shadow:var(--shadow);
+}
+.stat-card .label{font-size:12px;color:var(--text-3);font-weight:500;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.stat-card .value{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.stat-card .meta{font-size:11px;color:var(--text-3);margin-top:4px}
+.stat-card .value.green{color:var(--green)} .stat-card .value.orange{color:var(--orange)}
+.stat-card .value.blue{color:var(--blue)} .stat-card .value.purple{color:var(--purple)}
+
+/* ===== Panels / Cards ===== */
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:18px;overflow:hidden}
+.panel-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.panel-head h2{font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.panel-head .tag-count{font-size:12px;color:var(--text-3);font-weight:400}
+.panel-body{padding:16px 18px}
+.panel-body.no-pad{padding:0}
+
+/* ===== Category section ===== */
+.cat-section{margin-bottom:0}
+.cat-head{
+  padding:11px 18px;background:var(--surface-2);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none;
+  border-left:3px solid transparent;transition:.1s;
+}
+.cat-head:hover{background:#eef2f7}
+.cat-head.open{border-left-color:var(--primary)}
+.cat-head .chev{font-size:11px;color:var(--text-3);transition:transform .15s;width:12px}
+.cat-head.open .chev{transform:rotate(90deg)}
+.cat-head .name{font-size:13px;font-weight:600}
+.cat-head .count{font-size:11px;color:var(--text-3);background:#fff;border:1px solid var(--border);padding:1px 7px;border-radius:10px}
+.cat-head .val{margin-left:auto;font-size:12px;color:var(--text-2);font-weight:600}
+.cat-body{display:none}
+.cat-body.open{display:block}
+
+/* ===== Table ===== */
+.tbl-wrap{overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse;font-size:13px}
+table.tbl th{
+  text-align:left;padding:9px 14px;background:var(--surface-2);color:var(--text-3);
+  font-weight:600;font-size:11.5px;letter-spacing:.02em;border-bottom:1px solid var(--border);
+  white-space:nowrap;position:sticky;top:0;
+}
+table.tbl td{padding:10px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+table.tbl tr:last-child td{border-bottom:none}
+table.tbl tbody tr:hover{background:var(--surface-2)}
+table.tbl tr.row-excluded td{opacity:.5}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.model-cell{font-weight:500}
+.model-cell .pkg{display:block;font-size:11px;color:var(--text-3);margin-top:1px}
+.note-cell{color:var(--text-3);font-size:12px;max-width:260px}
+.row-actions{display:flex;gap:2px;justify-content:flex-end}
+.editable{
+  cursor:text;border-radius:4px;padding:1px 4px;margin:-1px -4px;border:1px dashed transparent;transition:.1s;
+}
+.editable:hover{background:var(--primary-light);border-color:var(--primary)}
+.editable[contenteditable=true]{background:#fff;border-color:var(--primary);outline:none}
+
+/* ===== Badges / Tags ===== */
+.badge{
+  display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:11px;
+  font-size:11.5px;font-weight:600;line-height:1.5;white-space:nowrap;
+}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.badge-green{color:var(--green);background:var(--green-bg)}
+.badge-blue{color:var(--blue);background:var(--blue-bg)}
+.badge-orange{color:var(--orange);background:var(--orange-bg)}
+.badge-gray{color:var(--gray);background:var(--gray-bg)}
+.badge-red{color:var(--red);background:var(--red-bg)}
+.badge-purple{color:var(--purple);background:var(--purple-bg)}
+
+/* ===== BOM 状态选择器（彩色） ===== */
+select.status-sel{
+  height:26px;padding:0 22px 0 10px;border-radius:13px;border:1px solid transparent;
+  font-size:12px;font-weight:600;cursor:pointer;outline:none;appearance:none;
+  -webkit-appearance:none;-moz-appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'><path d='M1 1l4 4 4-4' stroke='currentColor' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 7px center;
+  background-size:10px 6px;transition:.12s;
+}
+select.status-sel option{color:var(--text);background:#fff;font-weight:500}
+select.status-sel:hover{filter:brightness(.96)}
+select.status-sel.s-done{color:var(--green);background-color:var(--green-bg);border-color:var(--green-bg)}
+select.status-sel.s-have{color:var(--blue);background-color:var(--blue-bg);border-color:var(--blue-bg)}
+select.status-sel.s-pending{color:var(--orange);background-color:var(--orange-bg);border-color:var(--orange-bg)}
+select.status-sel.s-excluded{color:var(--gray);background-color:var(--gray-bg);border-color:var(--gray-bg)}
+
+/* ===== BOM 整行色条（左边框） ===== */
+table.tbl tr.row-done td:first-child{box-shadow:inset 3px 0 0 var(--green)}
+table.tbl tr.row-have td:first-child{box-shadow:inset 3px 0 0 var(--blue)}
+table.tbl tr.row-pending td:first-child{box-shadow:inset 3px 0 0 var(--orange)}
+table.tbl tr.row-excluded td:first-child{box-shadow:inset 3px 0 0 var(--gray)}
+.badge-purple{color:var(--purple);background:var(--purple-bg)}
+.tag{
+  display:inline-block;padding:1px 7px;border-radius:4px;font-size:11px;
+  background:var(--gray-bg);color:var(--text-2);margin-right:3px;
+}
+
+/* ===== Progress bar ===== */
+.progress{height:7px;background:var(--gray-bg);border-radius:4px;overflow:hidden;flex:1}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--green),#22c55e);border-radius:4px;transition:width .4s}
+.progress-wrap{display:flex;align-items:center;gap:10px}
+.progress-text{font-size:12px;font-weight:600;color:var(--text-2);min-width:42px;text-align:right}
+
+/* ===== Category distribution ===== */
+.dist-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:12.5px}
+.dist-row .lbl{width:90px;color:var(--text-2);flex-shrink:0}
+.dist-bar{flex:1;height:18px;background:var(--surface-2);border-radius:5px;overflow:hidden;position:relative}
+.dist-fill{height:100%;border-radius:5px;display:flex;align-items:center;padding-left:8px;font-size:11px;color:#fff;font-weight:600;min-width:fit-content}
+.dist-val{width:50px;text-align:right;color:var(--text-3);font-variant-numeric:tabular-nums;flex-shrink:0}
+
+/* ===== Inventory: view toggle ===== */
+.view-toggle{display:inline-flex;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:2px;gap:2px}
+.view-toggle button{
+  border:none;background:transparent;padding:5px 12px;border-radius:6px;font-size:12px;font-weight:500;
+  color:var(--text-3);cursor:pointer;display:flex;align-items:center;gap:5px;transition:.12s;
+}
+.view-toggle button.active{background:#fff;color:var(--primary);box-shadow:var(--shadow);font-weight:600}
+
+/* ===== Inventory: top dashboard ===== */
+.inv-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.inv-stat{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:13px 16px;display:flex;align-items:center;gap:12px;box-shadow:var(--shadow);
+}
+.inv-stat .ico-box{
+  width:38px;height:38px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.inv-stat .num-big{font-size:20px;font-weight:700;line-height:1;letter-spacing:-.02em}
+.inv-stat .lbl-sm{font-size:11px;color:var(--text-3);margin-top:3px}
+
+/* ===== Inventory: distribution mini bars ===== */
+.dist-mini{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-bottom:18px}
+.dist-mini-row{
+  background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 12px;cursor:pointer;
+  transition:.12s;display:flex;flex-direction:column;gap:6px;
+}
+.dist-mini-row:hover{border-color:var(--border-strong);transform:translateY(-1px);box-shadow:var(--shadow)}
+.dist-mini-row.active{border-color:var(--primary);background:var(--primary-light)}
+.dist-mini-row .top{display:flex;align-items:center;justify-content:space-between;font-size:12px}
+.dist-mini-row .cat-name{font-weight:600;color:var(--text);display:flex;align-items:center;gap:6px}
+.dist-mini-row .cat-dot{width:8px;height:8px;border-radius:50%}
+.dist-mini-row .cat-val{color:var(--text-3);font-variant-numeric:tabular-nums}
+.dist-mini-row .bar{height:5px;background:var(--surface-2);border-radius:3px;overflow:hidden}
+.dist-mini-row .bar-fill{height:100%;border-radius:3px}
+
+/* ===== Inventory: card grid ===== */
+.inv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.inv-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:14px 15px;box-shadow:var(--shadow);position:relative;transition:.15s;overflow:hidden;
+  border-left:3px solid var(--border-strong);
+}
+.inv-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-2px);border-color:var(--border-strong)}
+.inv-card.t-在用{border-left-color:var(--green)}
+.inv-card.t-闲置{border-left-color:var(--purple)}
+.inv-card.t-停产{border-left-color:var(--red)}
+.inv-card.t-低库存{border-left-color:var(--orange)}
+.inv-card .ic-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px}
+.inv-card .ic-name{font-size:13.5px;font-weight:600;line-height:1.35;word-break:break-all}
+.inv-card .ic-pkg{font-size:11px;color:var(--text-3);margin-top:2px}
+.inv-card .ic-badge{flex-shrink:0}
+.inv-card .ic-qty-row{display:flex;align-items:baseline;justify-content:space-between;margin:10px 0 6px;padding-top:10px;border-top:1px dashed var(--border)}
+.inv-card .ic-qty{font-size:22px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.inv-card .ic-qty .unit{font-size:12px;color:var(--text-3);font-weight:400;margin-left:3px}
+.inv-card .ic-price{text-align:right}
+.inv-card .ic-price .v{font-size:14px;font-weight:600;color:var(--green)}
+.inv-card .ic-price .sub{font-size:10.5px;color:var(--text-3)}
+.inv-card .ic-note{font-size:11.5px;color:var(--text-3);line-height:1.45;margin-top:6px;min-height:16px;
+  background:var(--surface-2);padding:5px 8px;border-radius:5px;display:none}
+.inv-card .ic-note:has-text{display:block}
+.inv-card .ic-actions{position:absolute;top:8px;right:8px;display:flex;gap:1px;opacity:0;transition:.15s}
+.inv-card:hover .ic-actions{opacity:1}
+.inv-card .ic-actions button{
+  width:24px;height:24px;border:none;background:rgba(255,255,255,.8);border-radius:5px;cursor:pointer;
+  font-size:12px;color:var(--text-3);backdrop-filter:blur(4px);
+}
+.inv-card .ic-actions button:hover{background:#fff;color:var(--text);box-shadow:var(--shadow)}
+.inv-card .ic-actions button.del:hover{color:var(--red)}
+
+@media(max-width:600px){.inv-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+
+/* ===== Inventory: pack section ===== */
+.pack-section{
+  background:linear-gradient(135deg,#fffbeb,#fef3c7);
+  border:1px solid #fde68a;border-radius:var(--radius);padding:16px 18px;margin-bottom:20px;
+}
+.pack-section .pack-title{
+  font-size:14px;font-weight:700;color:#92400e;display:flex;align-items:center;gap:8px;margin-bottom:4px;
+}
+.pack-section .pack-desc{font-size:12px;color:#b45309;margin-bottom:14px}
+.inv-card.pack{
+  background:#fffbeb;border-left:3px solid #f59e0b;
+}
+.inv-card.pack .pack-ribbon{
+  position:absolute;top:0;right:0;background:#f59e0b;color:#fff;
+  font-size:10px;font-weight:700;padding:2px 8px;border-bottom-left-radius:8px;
+}
+.inv-card.pack .pack-inner{
+  background:linear-gradient(90deg,#fef3c7,transparent);
+  margin:8px -15px -14px;padding:10px 15px;border-top:1px dashed #fde68a;
+}
+.inv-card.pack .pack-inner-num{font-size:18px;font-weight:700;color:#b45309;letter-spacing:-.02em}
+.inv-card.pack .pack-inner-num .unit{font-size:11px;color:#92400e;font-weight:500;margin-left:2px}
+.inv-card.pack .pack-inner-spec{font-size:11px;color:#a16207;margin-top:2px}
+.inv-card.pack .ic-price .v{color:#b45309}
+
+/* ===== 母子卡片：子规格网格展开 ===== */
+.inv-card.pack .expand-btn{
+  display:flex;align-items:center;justify-content:space-between;width:100%;
+  background:transparent;border:none;border-top:1px dashed #fde68a;padding:8px 0 0;margin-top:6px;
+  cursor:pointer;font-size:12px;color:#92400e;font-weight:600;
+}
+.inv-card.pack .expand-btn .chev{transition:transform .2s;font-size:10px}
+.inv-card.pack.expanded .expand-btn .chev{transform:rotate(90deg)}
+.sub-grid{
+  display:none;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:5px;
+  margin-top:8px;padding-top:8px;border-top:1px solid #fde68a;max-height:280px;overflow-y:auto;
+}
+.inv-card.pack.expanded .sub-grid{display:grid}
+.sub-chip{
+  background:#fff;border:1px solid #fde68a;border-radius:6px;padding:5px 6px;text-align:center;
+  transition:.1s;cursor:default;
+}
+.sub-chip .spec{font-size:11px;font-weight:600;color:#78350f;display:block;line-height:1.2}
+.sub-chip .avail{font-size:10px;color:#92400e;margin-top:2px}
+.sub-chip.consumed-all{background:#fee2e2;border-color:#fca5a5}
+.sub-chip.consumed-all .spec{color:#991b1b;text-decoration:line-through}
+.sub-chip.consumed-all .avail{color:#dc2626}
+.sub-chip.low{background:#fff7ed;border-color:#fdba74}
+.sub-chip.low .avail{color:#ea580c;font-weight:700}
+.sub-chip.hit{background:#dbeafe;border-color:#93c5fd;box-shadow:0 0 0 2px rgba(37,99,235,.15)}
+.sub-chip.hit .spec{color:#1e40af}
+.sub-chip .consumed-bar{height:3px;background:#fde68a;border-radius:2px;margin-top:3px;overflow:hidden}
+.sub-chip .consumed-bar .fill{height:100%;background:#f59e0b}
+.sub-chip.consumed-all .consumed-bar .fill{background:#ef4444}
+
+/* 卡片消耗进度条 */
+.inv-card .consume-bar{height:4px;background:var(--gray-bg);border-radius:2px;margin-top:6px;overflow:hidden}
+.inv-card .consume-bar .fill{height:100%;background:linear-gradient(90deg,#22c55e,#84cc16);border-radius:2px;transition:width .4s}
+.inv-card .consume-bar .fill.warn{background:linear-gradient(90deg,#f59e0b,#ef4444)}
+
+/* 顶部统计：颗粒数卡片 */
+.inv-stat .ico-box.gradient{background:linear-gradient(135deg,#ddd6fe,#c7d2fe)}
+
+/* 快捷标签过滤 */
+.quick-tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.quick-tags .lbl{font-size:11px;color:var(--text-3);margin-right:2px}
+.qtag{
+  padding:3px 9px;border-radius:6px;font-size:11.5px;font-weight:500;cursor:pointer;
+  background:var(--surface);border:1px solid var(--border);color:var(--text-2);transition:.12s;
+  font-family:"SF Mono",monospace;
+}
+.qtag:hover{border-color:var(--primary)}
+.qtag.active{background:var(--primary-light);border-color:var(--primary);color:var(--primary-dark);font-weight:600}
+
+/* 搜索结果中子规格高亮提示 */
+.search-hit-info{font-size:11px;color:var(--primary);background:var(--primary-light);padding:2px 7px;border-radius:4px;margin-top:4px;display:inline-block}
+
+/* 扁平视图：搜索命中的规格行高亮 */
+table.tbl tr.flat-hit td{background:var(--primary-light)!important}
+table.tbl tr.flat-hit td:first-child{box-shadow:inset 3px 0 0 var(--primary)}
+
+/* ===== Inventory: table row status enhancement ===== */
+table.tbl tr.inv-row td:first-child{box-shadow:inset 3px 0 0 transparent}
+table.tbl tr.inv-row.t-在用 td:first-child{box-shadow:inset 3px 0 0 var(--green)}
+table.tbl tr.inv-row.t-闲置 td:first-child{box-shadow:inset 3px 0 0 var(--purple)}
+table.tbl tr.inv-row.t-停产 td:first-child{box-shadow:inset 3px 0 0 var(--red)}
+table.tbl tr.inv-row.t-停产 td{background:rgba(220,38,38,.025)}
+table.tbl tr.inv-row.t-闲置 td{background:rgba(147,51,234,.025)}
+
+/* ===== Project cards ===== */
+.proj-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.proj-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:18px;box-shadow:var(--shadow);cursor:pointer;transition:.15s;
+}
+.proj-card:hover{border-color:var(--primary);box-shadow:var(--shadow-lg);transform:translateY(-1px)}
+.proj-card .title{font-size:16px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.proj-card .desc{font-size:12.5px;color:var(--text-3);margin-bottom:14px;min-height:18px}
+.proj-card .spent{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.proj-card .spent .unit{font-size:13px;color:var(--text-3);font-weight:400;margin-left:2px}
+.proj-card .est{font-size:11.5px;color:var(--text-3);margin-top:2px;margin-bottom:12px}
+.proj-card .progress-wrap{margin-top:8px}
+
+/* ===== Filter chips ===== */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.filters .lbl{font-size:12px;color:var(--text-3);margin-right:2px}
+.chip{
+  padding:4px 11px;border-radius:14px;font-size:12px;font-weight:500;cursor:pointer;
+  background:var(--surface);border:1px solid var(--border);color:var(--text-2);transition:.12s;
+}
+.chip:hover{border-color:var(--border-strong)}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
+
+/* ===== Modal ===== */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(15,23,42,.5);backdrop-filter:blur(2px);
+  display:none;align-items:center;justify-content:center;z-index:100;padding:20px;
+}
+.modal-overlay.show{display:flex}
+.modal{
+  background:var(--surface);border-radius:12px;box-shadow:var(--shadow-lg);
+  width:100%;max-width:480px;max-height:85vh;overflow:hidden;display:flex;flex-direction:column;
+}
+.modal.lg{max-width:640px}
+.modal-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-head h3{font-size:16px;font-weight:700}
+.modal-body{padding:18px 20px;overflow-y:auto;flex:1}
+.modal-foot{padding:12px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;background:var(--surface-2)}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--text-2);margin-bottom:5px}
+.field input,.field select,.field textarea{
+  width:100%;height:36px;padding:0 11px;border:1px solid var(--border);border-radius:7px;
+  font-size:13px;font-family:inherit;background:var(--surface);outline:none;transition:.15s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+.field textarea{height:auto;padding:8px 11px;resize:vertical;min-height:60px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+/* ===== Empty state ===== */
+.empty{text-align:center;padding:48px 20px;color:var(--text-3)}
+.empty .ico{font-size:40px;margin-bottom:10px;opacity:.5}
+.empty .ttl{font-size:15px;font-weight:600;color:var(--text-2);margin-bottom:4px}
+.empty .desc{font-size:13px}
+
+/* ===== Toast ===== */
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--text);color:#fff;padding:10px 18px;border-radius:8px;font-size:13px;
+  box-shadow:var(--shadow-lg);opacity:0;transition:.3s;z-index:200;pointer-events:none;
+}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* ===== Breadcrumb ===== */
+.crumb{font-size:13px;color:var(--text-3);margin-bottom:6px}
+.crumb a{color:var(--primary);cursor:pointer;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+.crumb .sep{margin:0 6px}
+
+/* ===== Pending items ===== */
+.pending-list{display:flex;flex-direction:column;gap:8px}
+.pending-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--orange-bg);border-radius:8px;border-left:3px solid var(--orange)}
+.pending-item .name{font-weight:600;font-size:13px}
+.pending-item .ref{font-size:11.5px;color:var(--text-3);background:#fff;padding:1px 7px;border-radius:4px}
+.pending-item .est{margin-left:auto;font-size:12px;color:var(--orange);font-weight:600}
+
+/* ===== Responsive ===== */
+@media(max-width:768px){
+  .sidebar{position:fixed;left:-220px;top:56px;bottom:0;z-index:20;transition:left .25s;box-shadow:var(--shadow-lg)}
+  .sidebar.show{left:0}
+  .main{padding:16px}
+  .menu-toggle{display:flex !important}
+  table.tbl{font-size:12px}
+  table.tbl td,table.tbl th{padding:8px 10px}
+  .note-cell{max-width:140px}
+  .field-row{grid-template-columns:1fr}
+}
+.menu-toggle{display:none}
+
+/* scrollbar */
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-thumb{background:var(--border-strong);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--text-3)}
+::-webkit-scrollbar-track{background:transparent}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Top bar -->
+  <div class="topbar">
+    <button class="btn-icon menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('show')" style="margin-right:4px">☰</button>
+    <div class="logo">📦 <span>BOT_list</span> <span style="font-weight:400;color:var(--text-3);font-size:12px">元器件看板</span></div>
+    <div class="search">
+      <span class="ico">🔍</span>
+      <input id="globalSearch" placeholder="搜索型号 / 名称 / 位号 / 备注..." oninput="onGlobalSearch(this.value)">
+    </div>
+    <div class="spacer"></div>
+    <div id="bindStatus" style="font-size:12px;margin-right:4px;white-space:nowrap"></div>
+    <button class="btn-icon" title="设置" onclick="nav('settings')">⚙</button>
+  </div>
+
+  <div class="body">
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <div class="nav-group">
+        <div class="nav-label">导航</div>
+        <button class="nav-item" data-nav="overview" onclick="nav('overview')"><span class="ico">📊</span>概览</button>
+        <button class="nav-item" data-nav="inventory" onclick="nav('inventory')"><span class="ico">🗃</span>总库存</button>
+      </div>
+      <div class="nav-group">
+        <div class="nav-label">项目</div>
+        <div id="projectNav"></div>
+        <button class="nav-item" onclick="openProjectModal()" style="color:var(--primary)"><span class="ico">➕</span>新建项目</button>
+      </div>
+      <div class="nav-spacer" class="sidebar-spacer"></div>
+      <div class="sidebar-footer">共 <span id="footCount">0</span> 项 · ¥<span id="footValue">0</span></div>
+    </div>
+
+    <!-- Main -->
+    <div class="main" id="main"></div>
+  </div>
+</div>
+
+<!-- Modal container -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modal"></div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+ *  Initial Data — 从 4 个 markdown 文件一次性提取
+ * ============================================================ */
+const CATEGORIES = ["芯片/模组","电阻","电容","电感","半导体","连接器","显示屏/模块","结构件","电源"];
+const CAT_COLORS = {"芯片/模组":"#2563eb","电阻":"#ea580c","电容":"#0891b2","电感":"#9333ea","半导体":"#16a34a","连接器":"#d97706","显示屏/模块":"#db2777","结构件":"#64748b","电源":"#dc2626"};
+const STATUSES = ["已购","已有","待购","排除"];
+const STATUS_BADGE = {"已购":"badge-green","已有":"badge-blue","待购":"badge-orange","排除":"badge-gray","停产":"badge-red","闲置":"badge-purple"};
+const STATUS_SEL = {"已购":"s-done","已有":"s-have","待购":"s-pending","排除":"s-excluded"};   // 下拉框配色
+const STATUS_ROW = {"已购":"row-done","已有":"row-have","待购":"row-pending","排除":"row-excluded"}; // 整行色条
+
+function uid(p="id"){return p+"_"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+
+/* 标准阻容规格清单（用于拆分电阻包/电容包为独立规格条目） */
+const RESISTOR_SPECS_60 = ["0Ω","1Ω","1.5Ω","2Ω","2.2Ω","3Ω","3.3Ω","4.7Ω","5.1Ω","6.8Ω","10Ω","15Ω","22Ω","33Ω","47Ω","51Ω","68Ω","100Ω","150Ω","200Ω","220Ω","270Ω","330Ω","390Ω","470Ω","510Ω","680Ω","750Ω","1kΩ","1.5kΩ","2kΩ","2.2kΩ","2.7kΩ","3kΩ","3.3kΩ","3.9kΩ","4.7kΩ","5.1kΩ","6.8kΩ","7.5kΩ","10kΩ","15kΩ","22kΩ","27kΩ","33kΩ","39kΩ","47kΩ","51kΩ","68kΩ","100kΩ","150kΩ","200kΩ","220kΩ","330kΩ","470kΩ","680kΩ","1MΩ","2.2MΩ","4.7MΩ","10MΩ"];
+const CAPACITOR_SPECS = ["3.9pF","4.7pF","5.1pF","6.8pF","7.5pF","10pF","12pF","15pF","18pF","22pF","27pF","33pF","39pF","47pF","56pF","68pF","82pF","100pF","120pF","150pF","180pF","220pF","270pF","330pF","390pF","470pF","560pF","680pF","820pF","1nF","1.2nF","1.5nF","1.8nF","2.2nF","2.7nF","3.3nF","3.9nF","4.7nF","5.6nF","6.8nF","8.2nF","10nF","12nF","15nF","18nF","22nF","33nF","47nF","68nF","82nF","100nF","150nF","220nF","330nF","470nF","680nF","1uF","2.2uF","4.7uF","10uF","22uF"];
+
+/* 生成扁平的独立规格条目（替代旧的嵌套 sub_items）。
+   每个规格成为 inventory 里和散件平级的独立条目。
+   consumed: {spec:数量} 已消耗映射（从 BOM 推算）。
+   packName/packPrice 用于追溯来源和按比例分摊价格。*/
+function genPackItems(packName, specs, eachQty, opts){
+  const consumed = opts.consumed||{};
+  return specs.map(spec=>{
+    const used = consumed[spec]||0;
+    return {
+      id: uid("i"),
+      name: spec,                              // 规格名，如 "10kΩ" / "100nF"
+      model: spec,
+      category: opts.category,
+      package: opts.package,
+      quantity: eachQty - used,                // 剩余数（已扣除消耗）
+      origQty: eachQty,                        // 原始数（用于计算消耗）
+      consumed: used,                          // 已消耗
+      unit: opts.unit || "颗",
+      unitPrice: 0,                            // 单颗价格按 parent 聚合算，这里留 0
+      note: opts.note || "",
+      tags: ["在用"],
+      fromPack: packName,                      // 来源套装
+      packPrice: opts.packPrice,               // 套装总价（用于按比例分摊）
+      packSpecCount: specs.length              // 套装规格总数（用于均价）
+    };
+  });
+}
+
+const INITIAL_DATA = {
+  inventory: [
+    // 芯片/模组
+    {id:uid("i"),name:"ESP32-S3-WROOM-1U-N16R8",model:"ESP32-S3-WROOM-1U-N16R8",category:"芯片/模组",package:"WROOM-1",quantity:1,unit:"个",unitPrice:16.00,note:"8MB PSRAM IPEX天线座",tags:["在用"]},
+    {id:uid("i"),name:"ESP32-S3-WROOM-1-N16",model:"ESP32-S3-WROOM-1-N16",category:"芯片/模组",package:"WROOM-1",quantity:1,unit:"个",unitPrice:18.80,note:"被 N16R8 替代，闲置",tags:["闲置"]},
+    {id:uid("i"),name:"MT1470",model:"MT1470",category:"芯片/模组",package:"SOT-23-6",quantity:10,unit:"个",unitPrice:0.30,note:"⚠️ 停产旧库存，需 MT2492 替代",tags:["停产"]},
+    {id:uid("i"),name:"DTC143ZCA",model:"DTC143ZCA",category:"芯片/模组",package:"SOT-23-3",quantity:2,unit:"个",unitPrice:0,note:"贴片三极管，手里已有",tags:["在用"]},
+    {id:uid("i"),name:"10114587-001LF",model:"10114587-001LF",category:"芯片/模组",package:"10114587-001LF",quantity:1,unit:"个",unitPrice:0,note:"DELL 取电接口（Amphenol），最难找",tags:["在用"]},
+
+    // 电阻（0603 电阻包 60种×25 — 拆为独立规格条目，消耗从 DELL BOM 推算）
+    ...genPackItems("0603 电阻包",RESISTOR_SPECS_60,25,{package:"0603",category:"电阻",packPrice:8.38,consumed:{"0Ω":1,"100kΩ":3,"8.2kΩ":1,"3kΩ":1,"220Ω":1,"10kΩ":1},note:"0R~10M 1%"}),
+    // 电阻（0805 电阻包 60种×25）
+    ...genPackItems("0805 电阻包",RESISTOR_SPECS_60,25,{package:"0805",category:"电阻",packPrice:12.27,consumed:{"0Ω":1,"100kΩ":3,"8.2kΩ":1,"3kΩ":1,"220Ω":1,"10kΩ":1},note:"0R~10M 1%"}),
+
+    // 电容（0603 电容包 3.9pF~22uF — 拆为独立规格条目）
+    ...genPackItems("0603 电容包",CAPACITOR_SPECS,25,{package:"0603",category:"电容",packPrice:13.49,consumed:{"100pF":3,"100nF":2,"1uF":1},note:"全套"}),
+    {id:uid("i"),name:"0805 47uF",model:"CL21A476MQYNNNE",category:"电容",package:"0805",quantity:10,unit:"个",unitPrice:0.36,note:"476M=47uF，M=±20%",tags:["在用"]},
+    {id:uid("i"),name:"0805 10uF",model:"CL21A106KAYNNNE",category:"电容",package:"0805",quantity:5,unit:"个",unitPrice:0.33,note:"",tags:["在用"]},
+
+    // 电感
+    {id:uid("i"),name:"4.7uH SWPA3015S4R7MT",model:"SWPA3015S4R7MT",category:"电感",package:"3×3×1.5mm",quantity:5,unit:"个",unitPrice:1.03,note:"绕线功率电感",tags:["在用"]},
+
+    // 半导体（贴片轻触开关包 15种 — 拆为独立规格条目）
+    {id:uid("i"),name:"SMAJ12CA 双向 XE",model:"SMAJ12CA",category:"半导体",package:"SMA",quantity:10,unit:"个",unitPrice:0.15,note:"TVS 二极管 12V，CA=双向",tags:["在用"]},
+    ...genPackItems("贴片轻触开关包",["3×4×2.5","3×4×0.8","4×4×1.5","4.5×4.5","5×5","6×6","轻触7×7","侧按4.5","侧按6","薄膜4×4"],10,{package:"SMD",category:"半导体",packPrice:16.80,consumed:{"3×4×2.5":2},note:"15种150个",unit:"个"}),
+
+    // 连接器
+    {id:uid("i"),name:"XT60 公母",model:"XT60",category:"连接器",package:"CONN-TH_XT60",quantity:20,unit:"对",unitPrice:0.82,note:"AMASS 电池连接器",tags:["在用"]},
+    {id:uid("i"),name:"DC-091-A250",model:"DC-091-A250",category:"连接器",package:"DC-IN-TH",quantity:5,unit:"个",unitPrice:1.16,note:"⚠️ 2.0mm 小 DC 孔，不是 5.5×2.1mm",tags:["在用"]},
+    {id:uid("i"),name:"IPEX 2.4G 天线",model:"IPEX 天线",category:"连接器",package:"IPEX",quantity:1,unit:"个",unitPrice:0,note:"ESP32 模组只有 IPEX 座，天线另配",tags:["在用"]},
+
+    // 显示屏/模块
+    {id:uid("i"),name:"0.96寸 OLED 屏 I2C 4针",model:"0.96 OLED I2C",category:"显示屏/模块",package:"12864",quantity:1,unit:"个",unitPrice:8.37,note:"需配合外壳尺寸",tags:["在用"]},
+
+    // 结构件（M3 螺丝包 / 铜螺母包）
+    ...genPackItems("M3 螺丝包",["M3×8 沉头"],500,{package:"M3",category:"结构件",packPrice:9.63,consumed:{"M3×8 沉头":20},note:"500颗装",unit:"颗"}),
+    ...genPackItems("M3 铜螺母包",["M3×8×4.2"],100,{package:"M3",category:"结构件",packPrice:8.00,consumed:{"M3×8×4.2":20},note:"通孔滚花",unit:"个"}),
+
+    // 电源
+    {id:uid("i"),name:"戴尔 E495E-S1 电源",model:"E495E-S1",category:"电源",package:"-",quantity:1,unit:"个",unitPrice:55.00,note:"DELL 服务器电源",tags:["在用"]},
+  ],
+  projects: [
+    {
+      id:uid("p"),name:"DELL 服务器电源智能取电盒",description:"复刻开源项目 · ESP32-S3 + DELL 电源取电",
+      spent:135.83,estimated:"155~185",
+      bom:[
+        // 核心 IC/模组
+        {refDes:"U2",category:"芯片/模组",name:"ESP32-S3-WROOM-1-N16",model:"ESP32-S3-WROOM-1-N16",package:"WROOM-1",quantity:1,status:"已购",note:"带 IPEX 座不带天线，需另配"},
+        {refDes:"U3",category:"芯片/模组",name:"MT1470 → MT2492",model:"MT2492",package:"SOT-23-6",quantity:1,status:"待购",note:"MT1470 停产，MT2492 替代，不可直接焊需改电路"},
+        {refDes:"U1",category:"芯片/模组",name:"10114587-001LF",model:"10114587-001LF",package:"10114587-001LF",quantity:1,status:"待购",note:"DELL 取电接口，最难找，咸鱼搜拆机件"},
+        // 连接器
+        {refDes:"U4,U5,U6",category:"连接器",name:"XT60",model:"XT60",package:"CONN-TH_XT60",quantity:3,status:"已购",note:"AMASS"},
+        {refDes:"DC1~DC4",category:"连接器",name:"DC-091-A250",model:"DC-091-A250",package:"DC-IN-TH",quantity:4,status:"已购",note:"⚠️ 2.0mm 小孔"},
+        // 半导体
+        {refDes:"S1,S2",category:"半导体",name:"TS-1088-AR02016",model:"TS-1088-AR02016",package:"3.9×3.0mm",quantity:2,status:"已购",note:"轻触开关 3×4mm"},
+        {refDes:"Q1,Q2",category:"芯片/模组",name:"DTC143ZCA",model:"DTC143ZCA",package:"SOT-23-3",quantity:2,status:"已有",note:"贴片三极管"},
+        {refDes:"D1",category:"半导体",name:"SMAJ12CA",model:"SMAJ12CA",package:"SMA",quantity:1,status:"已购",note:"TVS 双向 12V"},
+        // 电阻
+        {refDes:"R7",category:"电阻",name:"0Ω 跳线",model:"0603WAF0000T5E",package:"0603",quantity:1,status:"已有",note:"被 0603 电阻包覆盖"},
+        {refDes:"R6",category:"电阻",name:"100kΩ",model:"RC0603FR-07100KL",package:"0603",quantity:1,status:"已有",note:"被 0603 电阻包覆盖"},
+        {refDes:"R8,R9",category:"电阻",name:"100kΩ",model:"RC0603FR-07100KL",package:"0603",quantity:2,status:"已有",note:"被 0603 电阻包覆盖"},
+        {refDes:"R1",category:"电阻",name:"8.2kΩ",model:"RC0603FR-078K2L",package:"0603",quantity:1,status:"已有",note:"被 0603 电阻包覆盖"},
+        {refDes:"R4",category:"电阻",name:"3kΩ",model:"RC0603FR-073KL",package:"0603",quantity:1,status:"已有",note:"被 0603 电阻包覆盖"},
+        {refDes:"R11",category:"电阻",name:"220Ω",model:"0603WAF2200T5E",package:"0603",quantity:1,status:"已有",note:"被 0603 电阻包覆盖"},
+        {refDes:"R12",category:"电阻",name:"10kΩ",model:"0603WAF1002T5E",package:"0603",quantity:1,status:"已有",note:"被 0603 电阻包覆盖"},
+        {refDes:"U7",category:"电阻",name:"VC060303A100DP",model:"VC060303A100DP",package:"0603",quantity:1,status:"待购",note:"60V 0.1Ω 合金检流电阻，太贵可不焊"},
+        // 电容
+        {refDes:"C1,C2,C7",category:"电容",name:"100pF",model:"CC0603JRNPO9BN101",package:"0603",quantity:3,status:"已有",note:"被 0603 电容包覆盖"},
+        {refDes:"C3,C6",category:"电容",name:"100nF",model:"0603B104K500NT",package:"0603",quantity:2,status:"已有",note:"被 0603 电容包覆盖"},
+        {refDes:"C8",category:"电容",name:"1uF",model:"CC0603KRX5R8BB105",package:"0603",quantity:1,status:"已有",note:"被 0603 电容包覆盖"},
+        {refDes:"C5",category:"电容",name:"10uF",model:"CL21A106KAYNNNE",package:"0805",quantity:1,status:"已购",note:"0805 封装"},
+        {refDes:"C4",category:"电容",name:"47uF",model:"CL21A476MQYNNNE",package:"0805",quantity:1,status:"已购",note:"476M，选 10V/16V"},
+        // 电感
+        {refDes:"L1",category:"电感",name:"4.7uH",model:"SWPA3015S4R7MT",package:"3×3mm",quantity:1,status:"已购",note:"贴片功率电感"},
+        // 作者补充件
+        {refDes:"OLED",category:"显示屏/模块",name:"0.96寸 OLED 屏 I2C",model:"0.96 OLED I2C",package:"12864",quantity:1,status:"待购",note:"4针，需配合外壳尺寸"},
+        {refDes:"螺丝",category:"结构件",name:"M3×8 沉头螺丝",model:"M3×8",package:"M3",quantity:20,status:"已购",note:"已买 500 颗"},
+        {refDes:"螺母",category:"结构件",name:"M3 铜螺母",model:"M3 铜螺母",package:"M3",quantity:20,status:"已购",note:"已买 100 个"},
+        // 排除项
+        {refDes:"UART",category:"连接器",name:"PZ200V-11-06P",model:"PZ200V-11-06P",package:"-",quantity:0,status:"排除",note:"作者说明不需要"},
+        {refDes:"OLED座",category:"连接器",name:"2.54-1×4P 母",model:"HDR-TH_4P",package:"-",quantity:0,status:"排除",note:"作者说明不需要"},
+        {refDes:"SCREW1~4",category:"结构件",name:"M3 螺丝（外壳）",model:"-",package:"-",quantity:0,status:"排除",note:"已排除"},
+      ]
+    }
+  ]
+};
+
+/* ============================================================
+ *  State + Persistence（File System Access API 优先）
+ *  存储优先级：绑定的 data.json 文件 > localStorage 备份 > 初始内置数据
+ * ============================================================ */
+const STORAGE_KEY = "botlist_data_v1";
+const HANDLE_DB = "botlist_handles";   // IndexedDB 用于持久化 fileHandle
+const HANDLE_KEY = "data_json";
+let fileHandle = null;                 // 当前绑定的 data.json 文件句柄
+let fileSupported = ("showOpenFilePicker" in window);  // 是否支持 File System Access API
+let saveTimer = null;                  // 防抖保存
+
+let state = {inventory:[],projects:[],view:"overview",currentProjectId:null,search:"",invCatFilter:"all",invStatusFilter:"all",invPkgFilter:"all",invView:"flat"};
+let openCats = new Set(CATEGORIES);
+
+/* ---- IndexedDB：持久化 fileHandle（刷新后自动恢复授权）---- */
+function idbGet(){
+  return new Promise((resolve,reject)=>{
+    const req = indexedDB.open(HANDLE_DB, 1);
+    req.onupgradeneeded = e => { e.target.result.createObjectStore("kv"); };
+    req.onsuccess = e => resolve(e.target.result);
+    req.onerror = e => reject(e.target.error);
+  });
+}
+async function saveHandle(handle){
+  try{
+    const db = await idbGet();
+    const tx = db.transaction("kv","readwrite");
+    tx.objectStore("kv").put(handle, HANDLE_KEY);
+    return new Promise(r=>tx.oncomplete=()=>r(true));
+  }catch(e){ console.warn("saveHandle fail",e); return false; }
+}
+async function loadHandle(){
+  try{
+    const db = await idbGet();
+    const tx = db.transaction("kv","readonly");
+    const req = tx.objectStore("kv").get(HANDLE_KEY);
+    return new Promise(r=>{ req.onsuccess=()=>r(req.result||null); req.onerror=()=>r(null); });
+  }catch(e){ return null; }
+}
+async function clearHandle(){
+  try{
+    const db = await idbGet();
+    const tx = db.transaction("kv","readwrite");
+    tx.objectStore("kv").delete(HANDLE_KEY);
+  }catch(e){}
+}
+
+/* ---- 绑定 data.json 文件 ---- */
+async function bindDataFile(){
+  if(!fileSupported){ toast("当前浏览器不支持，请用 Chrome/Edge"); return; }
+  try{
+    const [handle] = await window.showOpenFilePicker({
+      types:[{description:"JSON 数据文件", accept:{"application/json":[".json"]}}],
+      id:"botlist_data", excludeAcceptAllOption:true, multiple:false
+    });
+    // 读文件内容
+    const file = await handle.getFile();
+    const text = await file.text();
+    let data;
+    try{ data = JSON.parse(text); }
+    catch(e){ toast("文件不是有效 JSON，已忽略内容，将写入新数据"); data = JSON.parse(JSON.stringify(INITIAL_DATA)); }
+    if(!data.inventory || !data.projects){
+      // 空文件或格式不对，用初始数据填进去
+      data = JSON.parse(JSON.stringify(INITIAL_DATA));
+    }
+    fileHandle = handle;
+    await saveHandle(handle);
+    // 应用数据
+    state.inventory = data.inventory;
+    state.projects = data.projects;
+    if(!state.currentProjectId && state.projects[0]) state.currentProjectId = state.projects[0].id;
+    // 立刻写回一次（确保文件有内容）
+    await writeToFile();
+    saveData();  // 也写 localStorage 备份
+    render();
+    toast("✅ 已绑定 data.json，改动将自动保存到该文件");
+    updateBindStatus();
+  }catch(e){
+    if(e.name!=="AbortError") toast("绑定失败："+e.message);
+  }
+}
+
+/* ---- 解除绑定 ---- */
+async function unbindDataFile(){
+  fileHandle = null;
+  await clearHandle();
+  toast("已解除文件绑定，改回 localStorage 存储");
+  updateBindStatus();
+}
+
+/* ---- 写入绑定的文件（防抖）---- */
+async function writeToFile(){
+  if(!fileHandle) return;
+  try{
+    // verifyPermission 检查授权，缺失则请求（首次会弹窗）
+    const opts = {mode:"readwrite"};
+    if(await fileHandle.queryPermission(opts) !== "granted"){
+      if(await fileHandle.requestPermission(opts) !== "granted"){ return; }
+    }
+    const writable = await fileHandle.createWritable();
+    await writable.write(JSON.stringify({inventory:state.inventory,projects:state.projects},null,2));
+    await writable.close();
+  }catch(e){ console.warn("writeToFile fail",e); }
+}
+
+/* ---- 加载数据：文件 > localStorage > 初始 ---- */
+function loadData(){
+  return JSON.parse(JSON.stringify(INITIAL_DATA));
+}
+
+/* ---- 保存数据：文件 + localStorage 双写 ---- */
+function saveData(){
+  // localStorage 备份（始终写）
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify({inventory:state.inventory,projects:state.projects})); }
+  catch(e){ console.warn("localStorage save fail",e); }
+  // 防抖写文件
+  if(fileHandle){
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(()=>writeToFile().catch(e=>console.warn(e)), 400);
+  }
+  updateFooter();
+}
+
+/* ---- 启动时尝试恢复文件绑定 ---- */
+async function initFileBinding(){
+  if(!fileSupported) return;
+  const handle = await loadHandle();
+  if(handle){
+    // 检查授权是否还在
+    try{
+      const perm = await handle.queryPermission({mode:"readwrite"});
+      if(perm === "granted"){
+        // 授权还在，直接读
+        fileHandle = handle;
+        const file = await handle.getFile();
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if(data.inventory && data.projects){
+          state.inventory = data.inventory;
+          state.projects = data.projects;
+          if(!state.currentProjectId && state.projects[0]) state.currentProjectId = state.projects[0].id;
+          updateBindStatus();
+          return true;
+        }
+      } else {
+        // 授权丢了，记住 handle 但需要用户点一次恢复
+        fileHandle = handle;
+        updateBindStatus();  // 显示"需重新授权"
+      }
+    }catch(e){ /* 文件可能被删了 */ }
+  }
+  return false;
+}
+
+/* ---- 恢复文件授权（授权丢失时点击）---- */
+async function rebindFilePermission(){
+  if(!fileHandle){ return bindDataFile(); }
+  try{
+    if(await fileHandle.requestPermission({mode:"readwrite"}) === "granted"){
+      const file = await fileHandle.getFile();
+      const data = JSON.parse(await file.text());
+      if(data.inventory && data.projects){
+        state.inventory = data.inventory;
+        state.projects = data.projects;
+      }
+      render(); updateBindStatus();
+      toast("✅ 已恢复授权，文件已重新连接");
+    }
+  }catch(e){ toast("授权失败："+e.message); }
+}
+
+/* ---- 更新顶部绑定状态指示 ---- */
+function updateBindStatus(){
+  const el = document.getElementById("bindStatus");
+  if(!el) return;
+  if(!fileSupported){
+    el.innerHTML = '<span style="color:var(--text-3)">浏览器不支持文件同步</span>';
+    return;
+  }
+  if(!fileHandle){
+    el.innerHTML = '<span style="color:var(--orange);cursor:pointer" onclick="bindDataFile()">📂 点击绑定 data.json 文件 → 启用自动保存</span>';
+  } else {
+    el.innerHTML = '<span style="color:var(--green)">💾 已绑定 data.json · 改动自动保存</span>';
+  }
+}
+function money(n){ return "¥"+Number(n||0).toFixed(2); }
+function toast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg; t.classList.add("show");
+  clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("show"),2200);
+}
+
+/* ===== 库存计算辅助（基于扁平数据结构） ===== */
+// 单项价值：散件=数量×单价；套装拆出来的条目=按比例分摊的套装价×剩余比例
+function itemValue(i){
+  if(i.fromPack){
+    // 来自套装：单颗均价 = 套装价 / (规格数 × 每规格颗数)
+    const perUnit = i.packPrice && i.packSpecCount && i.origQty ? i.packPrice/(i.packSpecCount*i.origQty) : 0;
+    return perUnit * i.quantity;
+  }
+  return i.quantity * i.unitPrice;
+}
+// 全库总价值（剩余颗粒动态计算）
+function totalValue(list){ return list.reduce((s,i)=>s+itemValue(i),0); }
+// 全库颗粒数（剩余）
+function totalGranules(list){ return list.reduce((s,i)=>s+i.quantity,0); }
+// 低库存阈值
+const LOW_THRESHOLD = 5;
+function isLow(i){ return i.quantity>0 && i.quantity<=LOW_THRESHOLD; }
+function isEmpty(i){ return i.quantity===0; }
+// 来自套装的条目（用于 UI 分组/标识）
+function isFromPack(i){ return !!i.fromPack; }
+// 按来源套装聚合（用于显示"0603 电阻包"这种来源信息）
+function groupByPack(list){
+  const map={};
+  list.forEach(i=>{
+    const key=i.fromPack || null;
+    (map[key]=map[key]||[]).push(i);
+  });
+  return map;
+}
+
+/* ============================================================
+ *  Rendering — top-level dispatch
+ * ============================================================ */
+state = Object.assign(state, loadData());
+
+function nav(view, projectId){
+  state.view=view;
+  if(projectId!==undefined) state.currentProjectId=projectId;
+  document.getElementById("globalSearch").value=state.search;
+  render();
+  document.querySelector(".sidebar").classList.remove("show");
+}
+
+function render(){
+  // active nav
+  document.querySelectorAll(".nav-item[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav===state.view));
+  renderProjectNav();
+  const main=document.getElementById("main");
+  if(state.search){
+    main.innerHTML=renderSearch(state.search); return;
+  }
+  if(state.view==="overview") main.innerHTML=renderOverview();
+  else if(state.view==="inventory") main.innerHTML=renderInventory();
+  else if(state.view==="project") main.innerHTML=renderProjectDetail();
+  else if(state.view==="settings") main.innerHTML=renderSettings();
+  updateFooter();
+}
+
+function renderProjectNav(){
+  const wrap=document.getElementById("projectNav");
+  wrap.innerHTML = state.projects.map(p=>`
+    <button class="nav-item sub ${state.view==="project"&&state.currentProjectId===p.id?"active":""}" onclick="nav('project','${p.id}')">${p.name}</button>
+  `).join("");
+}
+
+function updateFooter(){
+  const c=state.inventory.length;
+  const v=state.inventory.reduce((s,i)=>s+(i.quantity*i.unitPrice),0);
+  document.getElementById("footCount").textContent=c;
+  document.getElementById("footValue").textContent=v.toFixed(2);
+}
+
+/* ----------- Overview ----------- */
+function renderOverview(){
+  const totalItems=state.inventory.length;
+  const granules=totalGranules(state.inventory);
+  const totalVal=totalValue(state.inventory);
+  const consumedTotal=state.inventory.reduce((s,i)=>s+(i.consumed||0),0);
+  const totalProjects=state.projects.length;
+  let pendingCount=0, bomTotal=0, bomDone=0;
+  state.projects.forEach(p=>{
+    p.bom.forEach(b=>{
+      if(b.status!=="排除"){ bomTotal++;
+        if(b.status==="已购"||b.status==="已有"){bomDone++;}
+        else if(b.status==="待购"){pendingCount++;}
+      }
+    });
+  });
+  // 低库存条目数
+  const lowCount=state.inventory.filter(i=>isLow(i)).length;
+  // category distribution（扁平结构）
+  const catStats={};
+  CATEGORIES.forEach(c=>catStats[c]={count:0,value:0,gran:0});
+  state.inventory.forEach(i=>{
+    if(!catStats[i.category]) catStats[i.category]={count:0,value:0,gran:0};
+    catStats[i.category].count++;
+    catStats[i.category].gran+=i.quantity;
+    catStats[i.category].value+=itemValue(i);
+  });
+  const maxCat=Math.max(1,...Object.values(catStats).map(c=>c.value));
+  const distRows=CATEGORIES.map(c=>{
+    const s=catStats[c]; if(!s.count) return "";
+    const pct=(s.value/maxCat*100).toFixed(0);
+    return `<div class="dist-row">
+      <span class="lbl">${c} <span style="color:var(--text-3);font-size:11px">${s.count}项</span></span>
+      <div class="dist-bar"><div class="dist-fill" style="width:${pct}%;background:${CAT_COLORS[c]}">${s.gran}颗</div></div>
+      <span class="dist-val">${money(s.value)}</span>
+    </div>`;
+  }).filter(Boolean).join("");
+
+  // project cards
+  const projCards=state.projects.map(p=>{
+    const total=p.bom.filter(b=>b.status!=="排除").length;
+    const done=p.bom.filter(b=>b.status==="已购"||b.status==="已有").length;
+    const pct=total?Math.round(done/total*100):0;
+    return `<div class="proj-card" onclick="nav('project','${p.id}')">
+      <div class="title">🔌 ${p.name}</div>
+      <div class="desc">${p.description||""}</div>
+      <div class="spent">${money(p.spent).replace("¥","¥")}</div>
+      <div class="est">预估总计 ¥${p.estimated||"-"}</div>
+      <div class="progress-wrap"><div class="progress"><div class="progress-fill" style="width:${pct}%"></div></div><span class="progress-text">${done}/${total}</span></div>
+    </div>`;
+  }).join("");
+
+  return `
+    <div class="main-head"><h1>📊 概览</h1><span class="sub">元器件库存与项目总览</span></div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">🗃 库存种类</div><div class="value">${totalItems}</div><div class="meta">${CATEGORIES.length} 个类别</div></div>
+      <div class="stat-card"><div class="label">🔢 元器件颗粒数</div><div class="value purple">${granules.toLocaleString()}</div><div class="meta">已消耗 ${consumedTotal} · 剩余 ${granules}</div></div>
+      <div class="stat-card"><div class="label">💰 库存价值</div><div class="value green">${money(totalVal)}</div><div class="meta">按剩余颗粒动态计算</div></div>
+      <div class="stat-card"><div class="label">⚠️ 低库存预警</div><div class="value ${lowCount?'orange':''}">${lowCount}</div><div class="meta">≤ ${LOW_THRESHOLD} 颗的子规格</div></div>
+      <div class="stat-card"><div class="label">📋 项目数</div><div class="value blue">${totalProjects}</div><div class="meta">BOM 位号 ${bomTotal}</div></div>
+      <div class="stat-card"><div class="label">⏳ 待购物品</div><div class="value orange">${pendingCount}</div><div class="meta">已完成 ${bomDone}/${bomTotal}</div></div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>📈 类别价值分布</h2></div>
+      <div class="panel-body">${distRows||'<div class="empty"><div class="ico">📊</div><div class="desc">暂无库存</div></div>'}</div>
+    </div>
+    <div class="panel">
+      <div class="panel-head"><h2>📋 项目进度</h2></div>
+      <div class="panel-body">
+        <div class="proj-grid">${projCards||'<div class="empty"><div class="ico">📋</div><div class="ttl">还没有项目</div><div class="desc">点击侧边栏"新建项目"</div></div>'}</div>
+      </div>
+    </div>
+  `;
+}
+
+/* ----------- Inventory ----------- */
+function renderInventory(){
+  const filtered = state.inventory.filter(i=>{
+    if(state.invCatFilter!=="all" && i.category!==state.invCatFilter) return false;
+    if(state.invStatusFilter!=="all"){
+      if(state.invStatusFilter==="闲置" && !i.tags.includes("闲置")) return false;
+      if(state.invStatusFilter==="停产" && !i.tags.includes("停产")) return false;
+      if(state.invStatusFilter==="在用" && !i.tags.includes("在用")) return false;
+    }
+    // 快捷标签：封装过滤
+    if(state.invPkgFilter && state.invPkgFilter!=="all"){
+      if(i.package!==state.invPkgFilter) return false;
+    }
+    return true;
+  });
+
+  // ===== 顶部统计看板 =====
+  const total=filtered.length;
+  const granules=totalGranules(filtered);
+  const totalVal=totalValue(filtered);
+  const consumed=filtered.reduce((s,i)=>s+(i.consumed||0),0);
+  const lowCount=filtered.filter(i=>isLow(i)).length;
+  const countActive=filtered.filter(i=>i.tags.includes("在用")).length;
+  const countIdle=filtered.filter(i=>i.tags.includes("闲置")).length;
+  const countDead=filtered.filter(i=>i.tags.includes("停产")).length;
+  const statCards=`
+    <div class="inv-stats">
+      <div class="inv-stat"><div class="ico-box" style="background:var(--primary-light)">📦</div><div><div class="num-big">${total}</div><div class="lbl-sm">库存种类</div></div></div>
+      <div class="inv-stat"><div class="ico-box gradient">🔢</div><div><div class="num-big purple">${granules.toLocaleString()}</div><div class="lbl-sm">颗粒数(剩余)</div></div></div>
+      <div class="inv-stat"><div class="ico-box" style="background:var(--green-bg)">💰</div><div><div class="num-big green">${money(totalVal)}</div><div class="lbl-sm">价值(动态)</div></div></div>
+      <div class="inv-stat"><div class="ico-box" style="background:var(--orange-bg)">⚠</div><div><div class="num-big" style="color:var(--orange)">${lowCount}</div><div class="lbl-sm">低库存预警</div></div></div>
+      <div class="inv-stat"><div class="ico-box" style="background:var(--red-bg)">⚠</div><div><div class="num-big" style="color:var(--red)">${countDead}</div><div class="lbl-sm">停产</div></div></div>
+    </div>`;
+
+  // ===== 类别分布（可点击筛选） =====
+  const catStats={};
+  CATEGORIES.forEach(c=>catStats[c]={count:0,value:0,gran:0});
+  state.inventory.forEach(i=>{ // 始终基于全量库存算分布，不受当前筛选影响
+    if(!catStats[i.category]) catStats[i.category]={count:0,value:0,gran:0};
+    catStats[i.category].count++;
+    catStats[i.category].gran+=i.quantity;
+    catStats[i.category].value+=itemValue(i);
+  });
+  const maxVal=Math.max(1,...Object.values(catStats).map(c=>c.value));
+  const distMini=CATEGORIES.map(c=>{
+    const s=catStats[c]; if(!s.count) return "";
+    const pct=Math.max(3,Math.round(s.value/maxVal*100));
+    const active=state.invCatFilter===c;
+    return `<div class="dist-mini-row ${active?"active":""}" onclick="setInvFilter('cat','${active?"all":c}')">
+      <div class="top">
+        <span class="cat-name"><span class="cat-dot" style="background:${CAT_COLORS[c]}"></span>${c} <span class="cat-val">${s.count}种/${s.gran}颗</span></span>
+        <span class="cat-val">¥${s.value.toFixed(0)}</span>
+      </div>
+      <div class="bar"><div class="bar-fill" style="width:${pct}%;background:${CAT_COLORS[c]}"></div></div>
+    </div>`;
+  }).filter(Boolean).join("");
+
+  // ===== 快捷封装标签 =====
+  const pkgList=[...new Set(state.inventory.map(i=>i.package).filter(p=>p&&p!=="-"))].sort();
+  const pkgTags = pkgList.length ? `<div class="quick-tags"><span class="lbl">封装：</span>
+    <span class="qtag ${(!state.invPkgFilter||state.invPkgFilter==="all")?"active":""}" onclick="setInvFilter('pkg','all')">全部</span>
+    ${pkgList.map(p=>`<span class="qtag ${state.invPkgFilter===p?"active":""}" onclick="setInvFilter('pkg','${p}')">${p}</span>`).join("")}
+  </div>` : "";
+
+  // ===== 状态筛选条 =====
+  const statusChips=['<span class="lbl">状态：</span>',
+    `<span class="chip ${state.invStatusFilter==="all"?"active":""}" onclick="setInvFilter('status','all')">全部</span>`,
+    `<span class="chip ${state.invStatusFilter==="在用"?"active":""}" onclick="setInvFilter('status','在用')">● 在用</span>`,
+    `<span class="chip ${state.invStatusFilter==="闲置"?"active":""}" onclick="setInvFilter('status','闲置')">◐ 闲置</span>`,
+    `<span class="chip ${state.invStatusFilter==="停产"?"active":""}" onclick="setInvFilter('status','停产')">⚠ 停产</span>`,
+  ].join("");
+
+  // ===== 视图切换：卡片 / 表格 =====
+  const viewToggle=`<div class="view-toggle">
+    <button class="${state.invView==="table"?"active":""}" onclick="setInvView('table')" title="紧凑表格">☰ 表格</button>
+    <button class="${state.invView!=="table"?"active":""}" onclick="setInvView('card')" title="卡片视图">▦ 卡片</button>
+  </div>`;
+
+  let body;
+  if(state.invView==="table"){
+    body=renderInvTable(filtered);
+  }else{
+    body=renderInvCards(filtered);
+  }
+
+  return `
+    <div class="main-head">
+      <div><h1>🗃 总库存</h1><span class="sub">${state.invView==="table"?"双击数量/单价可直接编辑":"每个规格独立成项"} · 共 ${total} 种 / ${granules.toLocaleString()} 颗</span></div>
+      <div style="display:flex;gap:8px;align-items:center">
+        ${viewToggle}
+        <button class="btn btn-primary" onclick="openInventoryModal()">➕ 添加</button>
+      </div>
+    </div>
+    ${statCards}
+    <div class="dist-mini">${distMini}</div>
+    ${pkgTags}
+    <div class="filters">${statusChips}${state.invCatFilter!=="all"?`<span class="chip active" onclick="setInvFilter('cat','all')">类别: ${state.invCatFilter} ✕</span>`:""}${state.invPkgFilter&&state.invPkgFilter!=="all"?`<span class="chip active" onclick="setInvFilter('pkg','all')">封装: ${state.invPkgFilter} ✕</span>`:""}</div>
+    ${body}
+  `;
+}
+
+// 库存卡片视图（扁平结构：每个规格都是独立卡片，按类别分组）
+function renderInvCards(filtered){
+  if(!filtered.length) return '<div class="empty"><div class="ico">🗃</div><div class="ttl">没有匹配的元器件</div><div class="desc">调整筛选或添加新元器件</div></div>';
+  const sortBySpec=(a,b)=>{
+    const pa=a.fromPack||"", pb=b.fromPack||"";
+    if(pa!==pb) return pa.localeCompare(pb);
+    return 0;
+  };
+  const grouped={}; CATEGORIES.forEach(c=>grouped[c]=[]);
+  filtered.forEach(i=>{ (grouped[i.category]||(grouped[i.category]=[])).push(i); });
+
+  const sections=CATEGORIES.map(cat=>{
+    const items=grouped[cat]; if(!items.length) return "";
+    items.sort(sortBySpec);
+    const cards=items.map(i=>{
+      const primaryTag=i.tags.find(t=>["停产","闲置","低库存","在用"].includes(t))||"在用";
+      const lowCls = isEmpty(i)?"t-停产":(isLow(i)?"t-低库存":"t-"+primaryTag);
+      const val=itemValue(i);
+      const originTag = i.fromPack ? `<span class="tag" style="background:#fef3c7;color:#92400e">← ${i.fromPack}</span>` : "";
+      const consumedInfo = i.consumed>0 ? `<span style="font-size:10.5px;color:var(--text-3)">用${i.consumed}/${i.origQty}</span>` : "";
+      const lowBadge = isEmpty(i) ? `<span class="badge badge-red">已用完</span>` : (isLow(i)?`<span class="badge badge-orange">低库存</span>`:"");
+      const noteHtml = i.note ? `<div class="ic-note">${i.note}</div>` : "";
+      const qtyStyle = isEmpty(i)?"color:var(--red);text-decoration:line-through":(isLow(i)?"color:var(--orange);font-weight:700":"");
+      return `<div class="inv-card ${lowCls}">
+        <div class="ic-actions">
+          <button title="编辑" onclick="openInventoryModal('${i.id}')">✏</button>
+          <button class="del" title="删除" onclick="deleteInventory('${i.id}')">🗑</button>
+        </div>
+        <div class="ic-head">
+          <div>
+            <div class="ic-name">${i.name}</div>
+            <div class="ic-pkg mono">${i.package&&i.package!=="-"?i.package:""}${i.model&&i.model!==i.name?(i.package&&i.package!=="-"?" · ":"")+i.model:""}</div>
+          </div>
+          <div class="ic-badge">${lowBadge}</div>
+        </div>
+        <div class="ic-qty-row">
+          <div class="ic-qty"><span style="${qtyStyle}">${i.quantity}</span><span class="unit">${i.unit} ${consumedInfo}</span></div>
+          <div class="ic-price"><div class="v">${val>0?money(val):"-"}</div><div class="sub">${originTag}</div></div>
+        </div>
+        ${noteHtml}
+      </div>`;
+    }).join("");
+    const catGranules=items.reduce((s,i)=>s+i.quantity,0);
+    const catVal=items.reduce((s,i)=>s+itemValue(i),0);
+    return `<div style="margin-bottom:22px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <span style="width:10px;height:10px;border-radius:50%;background:${CAT_COLORS[cat]}"></span>
+        <span style="font-size:14px;font-weight:700;color:${CAT_COLORS[cat]}">${cat}</span>
+        <span style="font-size:12px;color:var(--text-3)">${items.length} 种 · ${catGranules} 颗 · ${money(catVal)}</span>
+      </div>
+      <div class="inv-grid">${cards}</div>
+    </div>`;
+  }).filter(Boolean).join("");
+  return sections;
+}
+
+// 库存表格（强化状态）
+function renderInvTable(filtered){
+  if(!filtered.length) return '<div class="empty"><div class="ico">🗃</div><div class="ttl">没有匹配的元器件</div><div class="desc">调整筛选或添加新元器件</div></div>';
+  // 按类别分组
+  const grouped={}; CATEGORIES.forEach(c=>grouped[c]=[]);
+  filtered.forEach(i=>{ (grouped[i.category]||(grouped[i.category]=[])).push(i); });
+
+  const sections=CATEGORIES.map(cat=>{
+    const items=grouped[cat]; if(!items.length) return "";
+    const rows=items.map(i=>{
+      const primaryTag=i.tags.find(t=>["停产","闲置","低库存","在用"].includes(t))||"在用";
+      const tagBadge = i.tags.map(t=>`<span class="badge ${STATUS_BADGE[t]||"badge-gray"}">${t}</span>`).join("");
+      const subtotal=itemValue(i);
+      const originTag = i.fromPack ? `<span class="pkg mono" style="color:#92400e">← ${i.fromPack}</span>` : "";
+      const consumedInfo = i.consumed>0 ? ` <span style="color:var(--text-3);font-size:11px">用${i.consumed}</span>` : "";
+      const lowBadge = isEmpty(i) ? `<span class="badge badge-red">用完</span>` : (isLow(i)?`<span class="badge badge-orange">低</span>`:"");
+      const qtyStyle = isEmpty(i)?"color:var(--red);text-decoration:line-through":(isLow(i)?"color:var(--orange);font-weight:700":"");
+      return `<tr data-id="${i.id}" class="inv-row t-${primaryTag}">
+        <td class="model-cell">${i.name}${i.package&&i.package!=="-"?`<span class="pkg mono">${i.package}</span>`:""}${originTag}</td>
+        <td><span contenteditable="false" class="editable num" data-field="quantity" ondblclick="editCell(this,'${i.id}','quantity')" onblur="saveCell(this,'${i.id}','quantity')" onkeydown="onCellKey(event)" style="${qtyStyle}">${i.quantity}</span> <span style="color:var(--text-3);font-size:11px">${i.unit}</span>${consumedInfo}</td>
+        <td class="num">${i.fromPack?'<span style="color:var(--text-3)">套装</span>':`<span contenteditable="false" class="editable" data-field="unitPrice" ondblclick="editCell(this,'${i.id}','unitPrice')" onblur="saveCell(this,'${i.id}','unitPrice')" onkeydown="onCellKey(event)">${i.unitPrice.toFixed(2)}</span>`}</td>
+        <td class="num" style="font-weight:600">${subtotal>0?money(subtotal):"-"}</td>
+        <td>${lowBadge||tagBadge}</td>
+        <td class="note-cell">${i.note||""}</td>
+        <td><div class="row-actions">
+          <button class="btn btn-ghost btn-sm" title="编辑" onclick="openInventoryModal('${i.id}')">✏</button>
+          <button class="btn btn-danger btn-sm" title="删除" onclick="deleteInventory('${i.id}')">🗑</button>
+        </div></td>
+      </tr>`;
+    }).join("");
+    const isOpen=openCats.has(cat);
+    const catVal=items.reduce((s,i)=>s+itemValue(i),0);
+    const catGran=items.reduce((s,i)=>s+i.quantity,0);
+    return `<div class="cat-section">
+      <div class="cat-head ${isOpen?"open":""}" onclick="toggleCat('${cat}')">
+        <span class="chev">▶</span><span class="name" style="color:${CAT_COLORS[cat]}">${cat}</span>
+        <span class="count">${items.length}种/${catGran}颗</span>
+        <span class="val">${money(catVal)}</span>
+      </div>
+      <div class="cat-body ${isOpen?"open":""}">
+        <div class="tbl-wrap"><table class="tbl">
+          <thead><tr><th>规格 / 名称</th><th class="num">剩余</th><th class="num">单价</th><th class="num">价值</th><th>状态</th><th>备注</th><th></th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table></div>
+      </div>
+    </div>`;
+  }).filter(Boolean).join("");
+  return sections;
+}
+function setInvView(v){ state.invView=v; render(); }
+function setInvFilter(type,val){ if(type==="cat") state.invCatFilter=val; else if(type==="status") state.invStatusFilter=val; else if(type==="pkg") state.invPkgFilter=val; render(); }
+function toggleCat(cat){
+  if(openCats.has(cat)) openCats.delete(cat); else openCats.add(cat);
+  render();
+}
+
+/* inline editable cell */
+function editCell(el,id,field){ el.contentEditable="true"; el.focus();
+  // select all
+  const r=document.createRange(); r.selectNodeContents(el);
+  const sel=window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+}
+function onCellKey(e){
+  if(e.key==="Enter"){ e.preventDefault(); e.target.blur(); }
+  if(e.key==="Escape"){ e.target.blur(); }
+}
+function saveCell(el,id,field){
+  el.contentEditable="false";
+  const item=state.inventory.find(i=>i.id===id); if(!item) return;
+  let v=el.textContent.trim().replace(/[¥,]/g,"");
+  let num=parseFloat(v);
+  if(field==="quantity"){ num=Math.max(0,Math.round(num||0)); item.quantity=num; el.textContent=num; }
+  else if(field==="unitPrice"){ num=Math.max(0,isNaN(num)?0:num); item.unitPrice=num; el.textContent=num.toFixed(2); }
+  saveData(); render();
+}
+
+/* ----------- Project Detail ----------- */
+function renderProjectDetail(){
+  const p=state.projects.find(x=>x.id===state.currentProjectId);
+  if(!p) return '<div class="empty"><div class="ico">📋</div><div class="desc">项目不存在</div></div>';
+  const total=p.bom.filter(b=>b.status!=="排除").length;
+  const done=p.bom.filter(b=>b.status==="已购"||b.status==="已有").length;
+  const pending=p.bom.filter(b=>b.status==="待购");
+  const pct=total?Math.round(done/total*100):0;
+
+  // group bom by category
+  const grouped={}; CATEGORIES.forEach(c=>grouped[c]=[]);
+  p.bom.forEach(b=>{ (grouped[b.category]||(grouped[b.category]=[])).push(b); });
+
+  const sections=CATEGORIES.map(cat=>{
+    const items=grouped[cat]; if(!items.length) return "";
+    const rows=items.map((b,idx)=>{
+      const selClass = STATUS_SEL[b.status]||"s-pending";
+      const rowClass = STATUS_ROW[b.status]||"";
+      return `<tr class="${rowClass}">
+        <td class="mono" style="font-weight:600">${b.refDes}</td>
+        <td class="model-cell">${b.name}${b.package&&b.package!=="-"?`<span class="pkg mono">${b.package}</span>`:""}</td>
+        <td class="num">${b.quantity||"-"}</td>
+        <td><select class="status-sel ${selClass}" onchange="updateBomStatus('${p.id}','${b.refDes}',this.value)">
+          ${STATUSES.map(s=>`<option ${b.status===s?"selected":""}>${s}</option>`).join("")}
+        </select></td>
+        <td class="note-cell">${b.note||""}</td>
+      </tr>`;
+    }).join("");
+    return `<div class="cat-section" style="border-top:1px solid var(--border)">
+      <div class="cat-head open"><span class="name">${cat}</span><span class="count">${items.length}</span></div>
+      <div class="cat-body open"><div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>位号</th><th>名称 / 型号</th><th class="num">数量</th><th>状态</th><th>备注</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div></div>
+    </div>`;
+  }).filter(Boolean).join("");
+
+  const pendingList=pending.map(b=>`<div class="pending-item">
+    <span class="ref mono">${b.refDes}</span>
+    <span class="name">${b.name}</span>
+    <span class="est">${b.note?"":""}</span>
+  </div>`).join("");
+
+  return `
+    <div class="crumb"><a onclick="nav('overview')">概览</a><span class="sep">/</span><a onclick="nav('overview')">项目</a><span class="sep">/</span>${p.name}</div>
+    <div class="main-head">
+      <div><h1>🔌 ${p.name}</h1><span class="sub">${p.description||""}</span></div>
+      <div style="display:flex;gap:8px">
+        <button class="btn" onclick="openBomModal('${p.id}')">➕ 添加 BOM 项</button>
+        <button class="btn btn-danger" onclick="deleteProject('${p.id}')">🗑 删除项目</button>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="label">💰 已花费</div><div class="value green">${money(p.spent)}</div></div>
+      <div class="stat-card"><div class="label">📊 采购进度</div><div class="value">${done}/${total}</div><div class="meta">${pct}% 完成</div></div>
+      <div class="stat-card"><div class="label">⏳ 待购</div><div class="value orange">${pending.length}</div></div>
+      <div class="stat-card"><div class="label">💵 预估总计</div><div class="value">¥${p.estimated||"-"}</div></div>
+    </div>
+    <div class="progress-wrap" style="margin-bottom:18px"><div class="progress"><div class="progress-fill" style="width:${pct}%"></div></div><span class="progress-text">${pct}%</span></div>
+    ${pending.length?`<div class="panel" style="border-left:3px solid var(--orange)">
+      <div class="panel-head"><h2>⏳ 待购物品 (${pending.length})</h2></div>
+      <div class="panel-body"><div class="pending-list">${pendingList}</div></div>
+    </div>`:""}
+    <div class="panel">
+      <div class="panel-head"><h2>📋 BOM 清单</h2><span class="tag-count">${p.bom.length} 个位号</span></div>
+      <div class="panel-body no-pad">${sections}</div>
+    </div>
+  `;
+}
+function updateBomStatus(pid,refDes,val){
+  const p=state.projects.find(x=>x.id===pid); if(!p) return;
+  const b=p.bom.find(x=>x.refDes===refDes); if(!b) return;
+  b.status=val; saveData(); render(); toast("状态已更新："+val);
+}
+
+/* ----------- Search ----------- */
+function onGlobalSearch(v){ state.search=v.trim(); render(); }
+function renderSearch(q){
+  const tokens=q.toLowerCase().split(/\s+/).filter(t=>t.length>0);
+  // 库存匹配（扁平结构，直接匹配每个规格条目）
+  const invHits=state.inventory.filter(i=>{
+    const s=[i.name,i.model,i.category,i.note,i.package,i.fromPack||""].join(" ").toLowerCase();
+    return tokens.every(t=>s.includes(t));
+  });
+  // BOM 匹配
+  const bomHits=[];
+  state.projects.forEach(p=>p.bom.forEach(b=>{
+    const bStr=[b.refDes,b.name,b.model,b.note,b.category].join(" ").toLowerCase();
+    if(tokens.every(t=>bStr.includes(t)))
+      bomHits.push(Object.assign({},b,{projectName:p.name,projectId:p.id}));
+  }));
+
+  const invRows=invHits.map(i=>{
+    const tag=i.tags.map(t=>`<span class="badge ${STATUS_BADGE[t]||"badge-gray"}">${t}</span>`).join("");
+    const origin = i.fromPack?`<span class="pkg mono" style="color:#92400e">← ${i.fromPack}</span>`:"";
+    return `<tr style="cursor:pointer" onclick="nav('inventory')">
+      <td class="model-cell">${i.name}<span class="pkg mono">${i.package||""}</span>${origin}</td>
+      <td>${i.category}</td>
+      <td class="num">${i.quantity} ${i.unit}${i.consumed?` <span style="color:var(--text-3);font-size:11px">(用${i.consumed})</span>`:""}</td>
+      <td>${money(itemValue(i))}</td>
+      <td>${tag}</td>
+    </tr>`;
+  }).join("");
+  const bomRows=bomHits.map(b=>`<tr style="cursor:pointer" onclick="nav('project','${b.projectId}')">
+    <td class="mono" style="font-weight:600">${b.refDes}</td>
+    <td>${b.name}</td><td>${b.projectName}</td>
+    <td><span class="badge ${STATUS_BADGE[b.status]||"badge-gray"}">${b.status}</span></td>
+  </tr>`).join("");
+  return `
+    <div class="main-head"><h1>🔍 搜索结果</h1><span class="sub">"${q}" — ${invHits.length} 库存 · ${bomHits.length} BOM · 支持组合搜索如 "0603 10k"</span></div>
+    ${invHits.length?`<div class="panel"><div class="panel-head"><h2>🗃 库存匹配</h2><span class="tag-count">${invHits.length} 项</span></div><div class="panel-body no-pad"><div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>规格/名称</th><th>类别</th><th class="num">剩余</th><th class="num">价值</th><th>状态</th></tr></thead>
+      <tbody>${invRows}</tbody></table></div></div></div>`:""}
+    ${bomHits.length?`<div class="panel"><div class="panel-head"><h2>📋 BOM 匹配</h2><span class="tag-count">${bomHits.length} 项</span></div><div class="panel-body no-pad"><div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>位号</th><th>名称</th><th>项目</th><th>状态</th></tr></thead>
+      <tbody>${bomRows}</tbody></table></div></div></div>`:""}
+    ${!invHits.length&&!bomHits.length?`<div class="empty"><div class="ico">🔍</div><div class="ttl">没有匹配结果</div><div class="desc">试试组合关键词，如 "0603 10k" 或 "ESP32"</div></div>`:""}
+  `;
+}
+
+/* ----------- Settings ----------- */
+function renderSettings(){
+  const dataStr=JSON.stringify({inventory:state.inventory,projects:state.projects},null,2);
+  const fileStatus = !fileSupported
+    ? '<div style="color:var(--orange);font-size:13px;padding:10px 12px;background:var(--orange-bg);border-radius:7px">⚠️ 当前浏览器不支持文件自动同步（需要 Chrome/Edge）。请用导出/导入 JSON 手动备份。</div>'
+    : fileHandle
+      ? '<div style="color:var(--green);font-size:13px;padding:10px 12px;background:var(--green-bg);border-radius:7px">✅ 已绑定 data.json 文件，所有改动自动保存到该文件。<br>建议把 data.json 放进 git 仓库提交，实现永久保存 + 多设备同步 + 历史版本回溯。</div>'
+      : '<div style="color:var(--orange);font-size:13px;padding:10px 12px;background:var(--orange-bg);border-radius:7px">⚠️ 尚未绑定文件。当前数据只存在浏览器里，清缓存会丢失！<br>点击下方「绑定 data.json 文件」开启自动同步保存。</div>';
+  return `
+    <div class="main-head"><h1>⚙ 设置</h1><span class="sub">数据存储 / 同步 / 备份</span></div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>📁 文件同步存储（推荐）</h2></div>
+      <div class="panel-body">
+        ${fileStatus}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">
+          ${fileSupported ? (fileHandle
+            ? '<button class="btn" onclick="rebindFilePermission()">🔄 重新授权</button><button class="btn btn-danger" onclick="unbindDataFile()">解除绑定</button>'
+            : '<button class="btn btn-primary" onclick="bindDataFile()">📂 绑定 data.json 文件</button>')
+            : '<span style="color:var(--text-3);font-size:12px">请换用 Chrome 或 Edge 浏览器</span>'}
+        </div>
+        <details style="margin-top:14px;font-size:12px;color:var(--text-3)">
+          <summary style="cursor:pointer">📌 文件同步使用说明</summary>
+          <div style="padding:10px 0 0 16px;line-height:1.8">
+            1. 首次点「绑定」，选择仓库里的 <code>data.json</code>（没有就选个目录新建一个）<br>
+            2. 浏览器会请求文件读写权限，点允许<br>
+            3. 之后每次改动库存，自动写入该文件（无需手动操作）<br>
+            4. 刷新页面会自动恢复绑定（同一域名下记住授权）<br>
+            5. 把 <code>data.json</code> 加入 git：<code>git add data.json && git commit</code><br>
+            6. 换设备：拉取仓库后，重新「绑定」同一个 data.json 即可<br>
+            7. 注意：File System Access API 仅 Chrome/Edge 支持，Safari/Firefox 不行
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>📦 手动备份 / 迁移</h2></div>
+      <div class="panel-body">
+        <p style="margin-bottom:14px;color:var(--text-2);font-size:13px">导出当前数据为 JSON 文件（可用于 Safari 备份、跨浏览器迁移、或手动放进 git）。</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-primary" onclick="exportData()">⬇ 导出 data.json</button>
+          <button class="btn" onclick="document.getElementById('importFile').click()">⬆ 导入 JSON</button>
+          <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>⚠️ 危险操作</h2></div>
+      <div class="panel-body">
+        <p style="margin-bottom:14px;color:var(--text-2);font-size:13px">重置会清空当前所有库存和项目，恢复成首次打开时的初始数据。</p>
+        <button class="btn btn-danger" onclick="resetData()">↻ 重置为初始数据</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head"><h2>📄 当前数据预览</h2><span class="tag-count">${state.inventory.length} 项</span></div>
+      <div class="panel-body">
+        <textarea readonly style="width:100%;min-height:200px;font-family:'SF Mono',monospace;font-size:11px;border:1px solid var(--border);border-radius:8px;padding:12px;background:var(--surface-2)">${dataStr.replace(/</g,"&lt;")}</textarea>
+      </div>
+    </div>
+  `;
+}
+function exportData(){
+  const data=JSON.stringify({inventory:state.inventory,projects:state.projects},null,2);
+  const blob=new Blob([data],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url; a.download=`data.json`;
+  a.click(); URL.revokeObjectURL(url); toast("data.json 已下载");
+}
+function importData(e){
+  const file=e.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    try{
+      const d=JSON.parse(ev.target.result);
+      if(!d.inventory||!d.projects) throw new Error("格式不对");
+      state.inventory=d.inventory; state.projects=d.projects;
+      if(!state.currentProjectId && state.projects[0]) state.currentProjectId=state.projects[0].id;
+      saveData(); nav("inventory"); toast("导入成功");
+    }catch(err){ toast("导入失败："+err.message); }
+  };
+  reader.readAsText(file);
+}
+function resetData(){
+  if(!confirm("确定重置为初始数据？当前所有改动将丢失。")) return;
+  const init=JSON.parse(JSON.stringify(INITIAL_DATA));
+  state.inventory=init.inventory; state.projects=init.projects;
+  state.currentProjectId=init.projects[0]?.id||null;
+  saveData(); nav("overview"); toast("已重置");
+}
+
+/* ============================================================
+ *  Modals — Inventory CRUD
+ * ============================================================ */
+function openInventoryModal(id){
+  const item = id ? state.inventory.find(i=>i.id===id) : {name:"",model:"",category:"芯片/模组",package:"",quantity:1,unit:"个",unitPrice:0,note:"",tags:["在用"]};
+  if(!item) return;
+  const tagOptions=["在用","闲置","停产","低库存"];
+  const tagCheckboxes=tagOptions.map(t=>`<label style="margin-right:12px;font-size:13px;cursor:pointer"><input type="checkbox" value="${t}" ${item.tags.includes(t)?"checked":""}> ${t}</label>`).join("");
+  const fromPackNote = item.fromPack ? `<div style="background:#fef3c7;color:#92400e;padding:8px 12px;border-radius:7px;font-size:12px;margin-bottom:14px">📦 来自套装「${item.fromPack}」— 修改数量会同步库存，价格按套装均价自动计算</div>` : "";
+  setModal(`
+    <div class="modal-head"><h3>${id?"编辑元器件":"添加元器件"}</h3><button class="btn btn-ghost btn-sm" onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      ${fromPackNote}
+      <div class="field"><label>名称 / 规格 *</label><input id="f_name" value="${item.name}" placeholder="如 10kΩ / 100nF / ESP32-S3"></div>
+      <div class="field"><label>型号</label><input id="f_model" value="${item.model}" placeholder="完整型号（可选）"></div>
+      <div class="field-row">
+        <div class="field"><label>类别</label><select id="f_cat">${CATEGORIES.map(c=>`<option ${item.category===c?"selected":""}>${c}</option>`).join("")}</select></div>
+        <div class="field"><label>封装</label><input id="f_pkg" value="${item.package||""}" placeholder="如 0805 / SOT-23"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>数量（剩余）</label><input id="f_qty" type="number" min="0" value="${item.quantity}"></div>
+        <div class="field"><label>单位</label><input id="f_unit" value="${item.unit}" placeholder="个/颗/对"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>${item.fromPack?"价格（套装分摊，不可改）":"单价 (¥)"}</label>${item.fromPack?`<input value="${(item.packPrice/(item.packSpecCount*item.origQty)).toFixed(4)}" disabled style="opacity:.6">`:`<input id="f_price" type="number" min="0" step="0.01" value="${item.unitPrice}">`}</div>
+        <div class="field"><label>状态标签</label><div style="padding-top:6px">${tagCheckboxes}</div></div>
+      </div>
+      <div class="field"><label>备注</label><textarea id="f_note" placeholder="注意事项、规格说明等">${item.note||""}</textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal()">取消</button>
+      <button class="btn btn-primary" onclick="saveInventory('${id||""}')">保存</button>
+    </div>
+  `);
+}
+function saveInventory(id){
+  const name=val("f_name").trim(); if(!name){toast("请填写名称");return;}
+  const tags=Array.from(document.querySelectorAll('.modal-body input[type=checkbox]:checked')).filter(c=>["在用","闲置","停产","低库存"].includes(c.value)).map(c=>c.value);
+  if(!tags.length) tags.push("在用");
+  const existing = id ? state.inventory.find(i=>i.id===id) : null;
+  const data={
+    name, model:val("f_model").trim()||name, category:val("f_cat"),
+    package:val("f_pkg").trim(), quantity:parseInt(val("f_qty"))||0,
+    unit:val("f_unit").trim()||"个", note:val("f_note").trim(), tags
+  };
+  // 套装拆出来的条目：保留来源信息，只更新数量/状态
+  if(existing && existing.fromPack){
+    data.consumed = Math.max(0, existing.origQty - data.quantity);
+  } else {
+    data.unitPrice = parseFloat(val("f_price"))||0;
+  }
+  if(id){ Object.assign(existing,data); }
+  else { state.inventory.push(Object.assign({id:uid("i")},data)); }
+  saveData(); closeModal(); render(); toast(id?"已更新":"已添加");
+}
+function deleteInventory(id){
+  const item=state.inventory.find(i=>i.id===id); if(!item) return;
+  if(!confirm(`删除「${item.name}」？`)) return;
+  state.inventory=state.inventory.filter(i=>i.id!==id);
+  saveData(); render(); toast("已删除");
+}
+
+/* ----------- Project / BOM Modal ----------- */
+function openProjectModal(){
+  setModal(`
+    <div class="modal-head"><h3>新建项目</h3><button class="btn btn-ghost btn-sm" onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="field"><label>项目名称 *</label><input id="p_name" placeholder="如 DELL 取电盒"></div>
+      <div class="field"><label>描述</label><input id="p_desc" placeholder="项目简介"></div>
+      <div class="field-row">
+        <div class="field"><label>已花费 (¥)</label><input id="p_spent" type="number" min="0" step="0.01" value="0"></div>
+        <div class="field"><label>预估总计</label><input id="p_est" placeholder="如 150~200"></div>
+      </div>
+    </div>
+    <div class="modal-foot"><button class="btn" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="createProject()">创建</button></div>
+  `);
+}
+function createProject(){
+  const name=val("p_name").trim(); if(!name){toast("请填写项目名称");return;}
+  const p={id:uid("p"),name,description:val("p_desc").trim(),spent:parseFloat(val("p_spent"))||0,estimated:val("p_est").trim(),bom:[]};
+  state.projects.push(p); saveData(); closeModal(); nav("project",p.id); toast("项目已创建");
+}
+function deleteProject(id){
+  const p=state.projects.find(x=>x.id===id); if(!p) return;
+  if(!confirm(`删除项目「${p.name}」？此操作不可撤销。`)) return;
+  state.projects=state.projects.filter(x=>x.id!==id);
+  state.currentProjectId=null; saveData(); nav("overview"); toast("项目已删除");
+}
+function openBomModal(pid){
+  setModal(`
+    <div class="modal-head"><h3>添加 BOM 项</h3><button class="btn btn-ghost btn-sm" onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field"><label>位号 *</label><input id="b_ref" placeholder="如 R1 / U2"></div>
+        <div class="field"><label>类别</label><select id="b_cat">${CATEGORIES.map(c=>`<option>${c}</option>`).join("")}</select></div>
+      </div>
+      <div class="field"><label>名称 / 规格 *</label><input id="b_name" placeholder="如 10kΩ"></div>
+      <div class="field-row">
+        <div class="field"><label>型号</label><input id="b_model" placeholder="完整型号"></div>
+        <div class="field"><label>封装</label><input id="b_pkg" placeholder="如 0603"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>数量</label><input id="b_qty" type="number" min="0" value="1"></div>
+        <div class="field"><label>状态</label><select id="b_status">${STATUSES.map(s=>`<option ${s==="待购"?"selected":""}>${s}</option>`).join("")}</select></div>
+      </div>
+      <div class="field"><label>备注</label><textarea id="b_note" placeholder="注意事项"></textarea></div>
+    </div>
+    <div class="modal-foot"><button class="btn" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveBom('${pid}')">添加</button></div>
+  `);
+}
+function saveBom(pid){
+  const ref=val("b_ref").trim(); const name=val("b_name").trim();
+  if(!ref||!name){toast("请填写位号和名称");return;}
+  const p=state.projects.find(x=>x.id===pid); if(!p) return;
+  p.bom.push({refDes:ref,category:val("b_cat"),name,model:val("b_model").trim()||name,package:val("b_pkg").trim(),quantity:parseInt(val("b_qty"))||0,status:val("b_status"),note:val("b_note").trim()});
+  saveData(); closeModal(); render(); toast("已添加到 BOM");
+}
+
+/* ============================================================
+ *  Modal helpers
+ * ============================================================ */
+function setModal(html){ document.getElementById("modal").innerHTML=html; document.getElementById("modalOverlay").classList.add("show"); }
+function closeModal(){ document.getElementById("modalOverlay").classList.remove("show"); }
+function val(id){ const el=document.getElementById(id); return el?el.value:""; }
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeModal(); });
+
+/* ============================================================
+ *  Init — 先 localStorage 同步加载渲染，再异步恢复文件绑定
+ * ============================================================ */
+// 1) 同步加载：localStorage 备份 > 初始内置数据（保证页面立刻显示）
+(function initSync(){
+  let data;
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(raw){ data = JSON.parse(raw); }
+  }catch(e){}
+  if(!data || !data.inventory || !data.projects){
+    data = JSON.parse(JSON.stringify(INITIAL_DATA));
+  }
+  state.inventory = data.inventory;
+  state.projects = data.projects;
+  if(!state.currentProjectId && state.projects[0]) state.currentProjectId=state.projects[0].id;
+  render();
+  updateFooter();
+  updateBindStatus();
+})();
+
+// 2) 异步：尝试恢复之前绑定的 data.json 文件（File System Access API）
+// 若文件授权还在，用文件内容覆盖 localStorage 版本
+(async function initFile(){
+  const restored = await initFileBinding();
+  if(restored){
+    render();  // 文件数据更新后重新渲染
+    toast("📂 已从 data.json 恢复库存数据");
+  }
+})();
+
+// 3) 离开页面前冲刷文件写入（防抖的最后那次）
+window.addEventListener("beforeunload", ()=>{
+  if(fileHandle && saveTimer){
+    clearTimeout(saveTimer);
+    // 用同步方式尽量写一次（部分浏览器支持同步 beforeunload 写入有限制，尽力而为）
+    writeToFile().catch(()=>{});
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,4158 @@
+{
+  "inventory": [
+    {
+      "id": "i_mr33dkp7cxz0",
+      "name": "ESP32-S3-WROOM-1U-N16R8",
+      "model": "ESP32-S3-WROOM-1U-N16R8",
+      "category": "芯片/模组",
+      "package": "WROOM-1",
+      "quantity": 1,
+      "unit": "个",
+      "unitPrice": 16,
+      "note": "8MB PSRAM IPEX天线座",
+      "tags": [
+        "在用"
+      ]
+    },
+    {
+      "id": "i_mr33dkp7d1bw",
+      "name": "ESP32-S3-WROOM-1-N16",
+      "model": "ESP32-S3-WROOM-1-N16",
+      "category": "芯片/模组",
+      "package": "WROOM-1",
+      "quantity": 1,
+      "unit": "个",
+      "unitPrice": 18.8,
+      "note": "被 N16R8 替代，闲置",
+      "tags": [
+        "闲置"
+      ]
+    },
+    {
+      "id": "i_mr33dkp74n2o",
+      "name": "MT1470",
+      "model": "MT1470",
+      "category": "芯片/模组",
+      "package": "SOT-23-6",
+      "quantity": 10,
+      "unit": "个",
+      "unitPrice": 0.3,
+      "note": "⚠️ 停产旧库存，需 MT2492 替代",
+      "tags": [
+        "停产"
+      ]
+    },
+    {
+      "id": "i_mr33dkp7p9i6",
+      "name": "DTC143ZCA",
+      "model": "DTC143ZCA",
+      "category": "芯片/模组",
+      "package": "SOT-23-3",
+      "quantity": 2,
+      "unit": "个",
+      "unitPrice": 0,
+      "note": "贴片三极管，手里已有",
+      "tags": [
+        "在用"
+      ]
+    },
+    {
+      "id": "i_mr33dkp7j6nq",
+      "name": "10114587-001LF",
+      "model": "10114587-001LF",
+      "category": "芯片/模组",
+      "package": "10114587-001LF",
+      "quantity": 1,
+      "unit": "个",
+      "unitPrice": 0,
+      "note": "DELL 取电接口（Amphenol），最难找",
+      "tags": [
+        "在用"
+      ]
+    },
+    {
+      "id": "i_mr33dkp7x5ow",
+      "name": "0Ω",
+      "model": "0Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 24,
+      "origQty": 25,
+      "consumed": 1,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7owxa",
+      "name": "1Ω",
+      "model": "1Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7bf18",
+      "name": "1.5Ω",
+      "model": "1.5Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7fcu4",
+      "name": "2Ω",
+      "model": "2Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7dnl1",
+      "name": "2.2Ω",
+      "model": "2.2Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7i8b2",
+      "name": "3Ω",
+      "model": "3Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7zeba",
+      "name": "3.3Ω",
+      "model": "3.3Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7ftlx",
+      "name": "4.7Ω",
+      "model": "4.7Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp712bf",
+      "name": "5.1Ω",
+      "model": "5.1Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7nyme",
+      "name": "6.8Ω",
+      "model": "6.8Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7z3c5",
+      "name": "10Ω",
+      "model": "10Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7r0va",
+      "name": "15Ω",
+      "model": "15Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7uwaa",
+      "name": "22Ω",
+      "model": "22Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7a5kt",
+      "name": "33Ω",
+      "model": "33Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7uafo",
+      "name": "47Ω",
+      "model": "47Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7pvzs",
+      "name": "51Ω",
+      "model": "51Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7gl6y",
+      "name": "68Ω",
+      "model": "68Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp72qxr",
+      "name": "100Ω",
+      "model": "100Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7h8gr",
+      "name": "150Ω",
+      "model": "150Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7aq8q",
+      "name": "200Ω",
+      "model": "200Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7maqf",
+      "name": "220Ω",
+      "model": "220Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 24,
+      "origQty": 25,
+      "consumed": 1,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7wbyb",
+      "name": "270Ω",
+      "model": "270Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7r1j7",
+      "name": "330Ω",
+      "model": "330Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7rx70",
+      "name": "390Ω",
+      "model": "390Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7kdn6",
+      "name": "470Ω",
+      "model": "470Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp74zpg",
+      "name": "510Ω",
+      "model": "510Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp78cpw",
+      "name": "680Ω",
+      "model": "680Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7xlyy",
+      "name": "750Ω",
+      "model": "750Ω",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp74w10",
+      "name": "1kΩ",
+      "model": "1kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp777zy",
+      "name": "1.5kΩ",
+      "model": "1.5kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7h9z7",
+      "name": "2kΩ",
+      "model": "2kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7t8u5",
+      "name": "2.2kΩ",
+      "model": "2.2kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7aqeu",
+      "name": "2.7kΩ",
+      "model": "2.7kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7mjkw",
+      "name": "3kΩ",
+      "model": "3kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 24,
+      "origQty": 25,
+      "consumed": 1,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp756mc",
+      "name": "3.3kΩ",
+      "model": "3.3kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7avdq",
+      "name": "3.9kΩ",
+      "model": "3.9kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7bu83",
+      "name": "4.7kΩ",
+      "model": "4.7kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp72szq",
+      "name": "5.1kΩ",
+      "model": "5.1kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7ktwy",
+      "name": "6.8kΩ",
+      "model": "6.8kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7ge9i",
+      "name": "7.5kΩ",
+      "model": "7.5kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7keup",
+      "name": "10kΩ",
+      "model": "10kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 24,
+      "origQty": 25,
+      "consumed": 1,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7o1s6",
+      "name": "15kΩ",
+      "model": "15kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7tpnz",
+      "name": "22kΩ",
+      "model": "22kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7m3tb",
+      "name": "27kΩ",
+      "model": "27kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7zar0",
+      "name": "33kΩ",
+      "model": "33kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7t0ow",
+      "name": "39kΩ",
+      "model": "39kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp77i27",
+      "name": "47kΩ",
+      "model": "47kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp707oa",
+      "name": "51kΩ",
+      "model": "51kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7exqd",
+      "name": "68kΩ",
+      "model": "68kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7shk0",
+      "name": "100kΩ",
+      "model": "100kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 22,
+      "origQty": 25,
+      "consumed": 3,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7x6ui",
+      "name": "150kΩ",
+      "model": "150kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7owi1",
+      "name": "200kΩ",
+      "model": "200kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7a9zq",
+      "name": "220kΩ",
+      "model": "220kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7qx3h",
+      "name": "330kΩ",
+      "model": "330kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp78kq9",
+      "name": "470kΩ",
+      "model": "470kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7huvn",
+      "name": "680kΩ",
+      "model": "680kΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7rpqo",
+      "name": "1MΩ",
+      "model": "1MΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7ef04",
+      "name": "2.2MΩ",
+      "model": "2.2MΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7o4ar",
+      "name": "4.7MΩ",
+      "model": "4.7MΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7g00x",
+      "name": "10MΩ",
+      "model": "10MΩ",
+      "category": "电阻",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电阻包",
+      "packPrice": 8.38,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7yos3",
+      "name": "0Ω",
+      "model": "0Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 24,
+      "origQty": 25,
+      "consumed": 1,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7npbz",
+      "name": "1Ω",
+      "model": "1Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7m9df",
+      "name": "1.5Ω",
+      "model": "1.5Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7bhul",
+      "name": "2Ω",
+      "model": "2Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp712t4",
+      "name": "2.2Ω",
+      "model": "2.2Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7fxas",
+      "name": "3Ω",
+      "model": "3Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7l2g0",
+      "name": "3.3Ω",
+      "model": "3.3Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7f5bt",
+      "name": "4.7Ω",
+      "model": "4.7Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7r5fq",
+      "name": "5.1Ω",
+      "model": "5.1Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7mra9",
+      "name": "6.8Ω",
+      "model": "6.8Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp79ypv",
+      "name": "10Ω",
+      "model": "10Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp72dxz",
+      "name": "15Ω",
+      "model": "15Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7kd8s",
+      "name": "22Ω",
+      "model": "22Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7ubq5",
+      "name": "33Ω",
+      "model": "33Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp77cqt",
+      "name": "47Ω",
+      "model": "47Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7z6fl",
+      "name": "51Ω",
+      "model": "51Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7807c",
+      "name": "68Ω",
+      "model": "68Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7qpp7",
+      "name": "100Ω",
+      "model": "100Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7rku7",
+      "name": "150Ω",
+      "model": "150Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp771l1",
+      "name": "200Ω",
+      "model": "200Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7ulj0",
+      "name": "220Ω",
+      "model": "220Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 24,
+      "origQty": 25,
+      "consumed": 1,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7gx05",
+      "name": "270Ω",
+      "model": "270Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7l5jg",
+      "name": "330Ω",
+      "model": "330Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7lss0",
+      "name": "390Ω",
+      "model": "390Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp78hrm",
+      "name": "470Ω",
+      "model": "470Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7ola0",
+      "name": "510Ω",
+      "model": "510Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7xayb",
+      "name": "680Ω",
+      "model": "680Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7cdji",
+      "name": "750Ω",
+      "model": "750Ω",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7bwwx",
+      "name": "1kΩ",
+      "model": "1kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp76ez4",
+      "name": "1.5kΩ",
+      "model": "1.5kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7vsub",
+      "name": "2kΩ",
+      "model": "2kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7chep",
+      "name": "2.2kΩ",
+      "model": "2.2kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp73zoe",
+      "name": "2.7kΩ",
+      "model": "2.7kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7qr3r",
+      "name": "3kΩ",
+      "model": "3kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 24,
+      "origQty": 25,
+      "consumed": 1,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp78rui",
+      "name": "3.3kΩ",
+      "model": "3.3kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7e0vh",
+      "name": "3.9kΩ",
+      "model": "3.9kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7n5zp",
+      "name": "4.7kΩ",
+      "model": "4.7kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7wugr",
+      "name": "5.1kΩ",
+      "model": "5.1kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7pzsa",
+      "name": "6.8kΩ",
+      "model": "6.8kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp78shi",
+      "name": "7.5kΩ",
+      "model": "7.5kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7ka8b",
+      "name": "10kΩ",
+      "model": "10kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 24,
+      "origQty": 25,
+      "consumed": 1,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7t0r0",
+      "name": "15kΩ",
+      "model": "15kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7n58f",
+      "name": "22kΩ",
+      "model": "22kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7mnoj",
+      "name": "27kΩ",
+      "model": "27kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7uszr",
+      "name": "33kΩ",
+      "model": "33kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7abl1",
+      "name": "39kΩ",
+      "model": "39kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7ocvl",
+      "name": "47kΩ",
+      "model": "47kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7jqo3",
+      "name": "51kΩ",
+      "model": "51kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp76ohi",
+      "name": "68kΩ",
+      "model": "68kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp78yu8",
+      "name": "100kΩ",
+      "model": "100kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 22,
+      "origQty": 25,
+      "consumed": 3,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7n73n",
+      "name": "150kΩ",
+      "model": "150kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp766sb",
+      "name": "200kΩ",
+      "model": "200kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7m8oe",
+      "name": "220kΩ",
+      "model": "220kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7cmjx",
+      "name": "330kΩ",
+      "model": "330kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7z12s",
+      "name": "470kΩ",
+      "model": "470kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7x95d",
+      "name": "680kΩ",
+      "model": "680kΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7x35v",
+      "name": "1MΩ",
+      "model": "1MΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp70voa",
+      "name": "2.2MΩ",
+      "model": "2.2MΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7sf7v",
+      "name": "4.7MΩ",
+      "model": "4.7MΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7f7m9",
+      "name": "10MΩ",
+      "model": "10MΩ",
+      "category": "电阻",
+      "package": "0805",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "0R~10M 1%",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0805 电阻包",
+      "packPrice": 12.27,
+      "packSpecCount": 60
+    },
+    {
+      "id": "i_mr33dkp7rsiu",
+      "name": "3.9pF",
+      "model": "3.9pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7yw3u",
+      "name": "4.7pF",
+      "model": "4.7pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7kvvj",
+      "name": "5.1pF",
+      "model": "5.1pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp783yn",
+      "name": "6.8pF",
+      "model": "6.8pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7o7vj",
+      "name": "7.5pF",
+      "model": "7.5pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7563l",
+      "name": "10pF",
+      "model": "10pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7wd8p",
+      "name": "12pF",
+      "model": "12pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7zjxb",
+      "name": "15pF",
+      "model": "15pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7s53s",
+      "name": "18pF",
+      "model": "18pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp795b8",
+      "name": "22pF",
+      "model": "22pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7ulzq",
+      "name": "27pF",
+      "model": "27pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp70kwb",
+      "name": "33pF",
+      "model": "33pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7ifr9",
+      "name": "39pF",
+      "model": "39pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7bl7d",
+      "name": "47pF",
+      "model": "47pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7ky2b",
+      "name": "56pF",
+      "model": "56pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7jls4",
+      "name": "68pF",
+      "model": "68pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp732qj",
+      "name": "82pF",
+      "model": "82pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp75wp2",
+      "name": "100pF",
+      "model": "100pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 22,
+      "origQty": 25,
+      "consumed": 3,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7ihcd",
+      "name": "120pF",
+      "model": "120pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7winq",
+      "name": "150pF",
+      "model": "150pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7576g",
+      "name": "180pF",
+      "model": "180pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp76skg",
+      "name": "220pF",
+      "model": "220pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7jh9j",
+      "name": "270pF",
+      "model": "270pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp731b9",
+      "name": "330pF",
+      "model": "330pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7eaby",
+      "name": "390pF",
+      "model": "390pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp77621",
+      "name": "470pF",
+      "model": "470pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7q7y7",
+      "name": "560pF",
+      "model": "560pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7hot0",
+      "name": "680pF",
+      "model": "680pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7v9z3",
+      "name": "820pF",
+      "model": "820pF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7zrl7",
+      "name": "1nF",
+      "model": "1nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp76k54",
+      "name": "1.2nF",
+      "model": "1.2nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7tnhx",
+      "name": "1.5nF",
+      "model": "1.5nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7qd86",
+      "name": "1.8nF",
+      "model": "1.8nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7m3m0",
+      "name": "2.2nF",
+      "model": "2.2nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7a100",
+      "name": "2.7nF",
+      "model": "2.7nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp75fit",
+      "name": "3.3nF",
+      "model": "3.3nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7y5pm",
+      "name": "3.9nF",
+      "model": "3.9nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7vmdn",
+      "name": "4.7nF",
+      "model": "4.7nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7fji8",
+      "name": "5.6nF",
+      "model": "5.6nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7ot1a",
+      "name": "6.8nF",
+      "model": "6.8nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7sjkl",
+      "name": "8.2nF",
+      "model": "8.2nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7ae7t",
+      "name": "10nF",
+      "model": "10nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7gszk",
+      "name": "12nF",
+      "model": "12nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7bvbq",
+      "name": "15nF",
+      "model": "15nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp74pvi",
+      "name": "18nF",
+      "model": "18nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7xmvt",
+      "name": "22nF",
+      "model": "22nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7ukvh",
+      "name": "33nF",
+      "model": "33nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7hz2j",
+      "name": "47nF",
+      "model": "47nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7wumo",
+      "name": "68nF",
+      "model": "68nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp72p6j",
+      "name": "82nF",
+      "model": "82nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7jc4x",
+      "name": "100nF",
+      "model": "100nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 23,
+      "origQty": 25,
+      "consumed": 2,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7pvoo",
+      "name": "150nF",
+      "model": "150nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp73gh8",
+      "name": "220nF",
+      "model": "220nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7cslt",
+      "name": "330nF",
+      "model": "330nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp784ga",
+      "name": "470nF",
+      "model": "470nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp70h57",
+      "name": "680nF",
+      "model": "680nF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7gmf3",
+      "name": "1uF",
+      "model": "1uF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 24,
+      "origQty": 25,
+      "consumed": 1,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7hwdt",
+      "name": "2.2uF",
+      "model": "2.2uF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp78bkc",
+      "name": "4.7uF",
+      "model": "4.7uF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7mohx",
+      "name": "10uF",
+      "model": "10uF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7rr44",
+      "name": "22uF",
+      "model": "22uF",
+      "category": "电容",
+      "package": "0603",
+      "quantity": 25,
+      "origQty": 25,
+      "consumed": 0,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "全套",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "0603 电容包",
+      "packPrice": 13.49,
+      "packSpecCount": 61
+    },
+    {
+      "id": "i_mr33dkp7llq8",
+      "name": "0805 47uF",
+      "model": "CL21A476MQYNNNE",
+      "category": "电容",
+      "package": "0805",
+      "quantity": 10,
+      "unit": "个",
+      "unitPrice": 0.36,
+      "note": "476M=47uF，M=±20%",
+      "tags": [
+        "在用"
+      ]
+    },
+    {
+      "id": "i_mr33dkp7oeng",
+      "name": "0805 10uF",
+      "model": "CL21A106KAYNNNE",
+      "category": "电容",
+      "package": "0805",
+      "quantity": 5,
+      "unit": "个",
+      "unitPrice": 0.33,
+      "note": "",
+      "tags": [
+        "在用"
+      ]
+    },
+    {
+      "id": "i_mr33dkp7z4ju",
+      "name": "4.7uH SWPA3015S4R7MT",
+      "model": "SWPA3015S4R7MT",
+      "category": "电感",
+      "package": "3×3×1.5mm",
+      "quantity": 5,
+      "unit": "个",
+      "unitPrice": 1.03,
+      "note": "绕线功率电感",
+      "tags": [
+        "在用"
+      ]
+    },
+    {
+      "id": "i_mr33dkp72xx7",
+      "name": "SMAJ12CA 双向 XE",
+      "model": "SMAJ12CA",
+      "category": "半导体",
+      "package": "SMA",
+      "quantity": 10,
+      "unit": "个",
+      "unitPrice": 0.15,
+      "note": "TVS 二极管 12V，CA=双向",
+      "tags": [
+        "在用"
+      ]
+    },
+    {
+      "id": "i_mr33dkp7duhe",
+      "name": "3×4×2.5",
+      "model": "3×4×2.5",
+      "category": "半导体",
+      "package": "SMD",
+      "quantity": 8,
+      "origQty": 10,
+      "consumed": 2,
+      "unit": "个",
+      "unitPrice": 0,
+      "note": "15种150个",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "贴片轻触开关包",
+      "packPrice": 16.8,
+      "packSpecCount": 10
+    },
+    {
+      "id": "i_mr33dkp711x7",
+      "name": "3×4×0.8",
+      "model": "3×4×0.8",
+      "category": "半导体",
+      "package": "SMD",
+      "quantity": 10,
+      "origQty": 10,
+      "consumed": 0,
+      "unit": "个",
+      "unitPrice": 0,
+      "note": "15种150个",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "贴片轻触开关包",
+      "packPrice": 16.8,
+      "packSpecCount": 10
+    },
+    {
+      "id": "i_mr33dkp7ngdh",
+      "name": "4×4×1.5",
+      "model": "4×4×1.5",
+      "category": "半导体",
+      "package": "SMD",
+      "quantity": 10,
+      "origQty": 10,
+      "consumed": 0,
+      "unit": "个",
+      "unitPrice": 0,
+      "note": "15种150个",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "贴片轻触开关包",
+      "packPrice": 16.8,
+      "packSpecCount": 10
+    },
+    {
+      "id": "i_mr33dkp7qhy1",
+      "name": "4.5×4.5",
+      "model": "4.5×4.5",
+      "category": "半导体",
+      "package": "SMD",
+      "quantity": 10,
+      "origQty": 10,
+      "consumed": 0,
+      "unit": "个",
+      "unitPrice": 0,
+      "note": "15种150个",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "贴片轻触开关包",
+      "packPrice": 16.8,
+      "packSpecCount": 10
+    },
+    {
+      "id": "i_mr33dkp7lb8j",
+      "name": "5×5",
+      "model": "5×5",
+      "category": "半导体",
+      "package": "SMD",
+      "quantity": 10,
+      "origQty": 10,
+      "consumed": 0,
+      "unit": "个",
+      "unitPrice": 0,
+      "note": "15种150个",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "贴片轻触开关包",
+      "packPrice": 16.8,
+      "packSpecCount": 10
+    },
+    {
+      "id": "i_mr33dkp7ofjm",
+      "name": "6×6",
+      "model": "6×6",
+      "category": "半导体",
+      "package": "SMD",
+      "quantity": 10,
+      "origQty": 10,
+      "consumed": 0,
+      "unit": "个",
+      "unitPrice": 0,
+      "note": "15种150个",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "贴片轻触开关包",
+      "packPrice": 16.8,
+      "packSpecCount": 10
+    },
+    {
+      "id": "i_mr33dkp7hirr",
+      "name": "轻触7×7",
+      "model": "轻触7×7",
+      "category": "半导体",
+      "package": "SMD",
+      "quantity": 10,
+      "origQty": 10,
+      "consumed": 0,
+      "unit": "个",
+      "unitPrice": 0,
+      "note": "15种150个",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "贴片轻触开关包",
+      "packPrice": 16.8,
+      "packSpecCount": 10
+    },
+    {
+      "id": "i_mr33dkp78s99",
+      "name": "侧按4.5",
+      "model": "侧按4.5",
+      "category": "半导体",
+      "package": "SMD",
+      "quantity": 10,
+      "origQty": 10,
+      "consumed": 0,
+      "unit": "个",
+      "unitPrice": 0,
+      "note": "15种150个",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "贴片轻触开关包",
+      "packPrice": 16.8,
+      "packSpecCount": 10
+    },
+    {
+      "id": "i_mr33dkp7tq95",
+      "name": "侧按6",
+      "model": "侧按6",
+      "category": "半导体",
+      "package": "SMD",
+      "quantity": 10,
+      "origQty": 10,
+      "consumed": 0,
+      "unit": "个",
+      "unitPrice": 0,
+      "note": "15种150个",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "贴片轻触开关包",
+      "packPrice": 16.8,
+      "packSpecCount": 10
+    },
+    {
+      "id": "i_mr33dkp73b9r",
+      "name": "薄膜4×4",
+      "model": "薄膜4×4",
+      "category": "半导体",
+      "package": "SMD",
+      "quantity": 10,
+      "origQty": 10,
+      "consumed": 0,
+      "unit": "个",
+      "unitPrice": 0,
+      "note": "15种150个",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "贴片轻触开关包",
+      "packPrice": 16.8,
+      "packSpecCount": 10
+    },
+    {
+      "id": "i_mr33dkp7pl16",
+      "name": "XT60 公母",
+      "model": "XT60",
+      "category": "连接器",
+      "package": "CONN-TH_XT60",
+      "quantity": 20,
+      "unit": "对",
+      "unitPrice": 0.82,
+      "note": "AMASS 电池连接器",
+      "tags": [
+        "在用"
+      ]
+    },
+    {
+      "id": "i_mr33dkp74upv",
+      "name": "DC-091-A250",
+      "model": "DC-091-A250",
+      "category": "连接器",
+      "package": "DC-IN-TH",
+      "quantity": 5,
+      "unit": "个",
+      "unitPrice": 1.16,
+      "note": "⚠️ 2.0mm 小 DC 孔，不是 5.5×2.1mm",
+      "tags": [
+        "在用"
+      ]
+    },
+    {
+      "id": "i_mr33dkp7ht3c",
+      "name": "IPEX 2.4G 天线",
+      "model": "IPEX 天线",
+      "category": "连接器",
+      "package": "IPEX",
+      "quantity": 1,
+      "unit": "个",
+      "unitPrice": 0,
+      "note": "ESP32 模组只有 IPEX 座，天线另配",
+      "tags": [
+        "在用"
+      ]
+    },
+    {
+      "id": "i_mr33dkp7a98h",
+      "name": "0.96寸 OLED 屏 I2C 4针",
+      "model": "0.96 OLED I2C",
+      "category": "显示屏/模块",
+      "package": "12864",
+      "quantity": 1,
+      "unit": "个",
+      "unitPrice": 8.37,
+      "note": "需配合外壳尺寸",
+      "tags": [
+        "在用"
+      ]
+    },
+    {
+      "id": "i_mr33dkp7tuel",
+      "name": "M3×8 沉头",
+      "model": "M3×8 沉头",
+      "category": "结构件",
+      "package": "M3",
+      "quantity": 480,
+      "origQty": 500,
+      "consumed": 20,
+      "unit": "颗",
+      "unitPrice": 0,
+      "note": "500颗装",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "M3 螺丝包",
+      "packPrice": 9.63,
+      "packSpecCount": 1
+    },
+    {
+      "id": "i_mr33dkp7hiyw",
+      "name": "M3×8×4.2",
+      "model": "M3×8×4.2",
+      "category": "结构件",
+      "package": "M3",
+      "quantity": 80,
+      "origQty": 100,
+      "consumed": 20,
+      "unit": "个",
+      "unitPrice": 0,
+      "note": "通孔滚花",
+      "tags": [
+        "在用"
+      ],
+      "fromPack": "M3 铜螺母包",
+      "packPrice": 8,
+      "packSpecCount": 1
+    },
+    {
+      "id": "i_mr33dkp7abky",
+      "name": "戴尔 E495E-S1 电源",
+      "model": "E495E-S1",
+      "category": "电源",
+      "package": "-",
+      "quantity": 1,
+      "unit": "个",
+      "unitPrice": 55,
+      "note": "DELL 服务器电源",
+      "tags": [
+        "在用"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "p_mr33dkp70xmt",
+      "name": "DELL 服务器电源智能取电盒",
+      "description": "复刻开源项目 · ESP32-S3 + DELL 电源取电",
+      "spent": 135.83,
+      "estimated": "155~185",
+      "bom": [
+        {
+          "refDes": "U2",
+          "category": "芯片/模组",
+          "name": "ESP32-S3-WROOM-1-N16",
+          "model": "ESP32-S3-WROOM-1-N16",
+          "package": "WROOM-1",
+          "quantity": 1,
+          "status": "已购",
+          "note": "带 IPEX 座不带天线，需另配"
+        },
+        {
+          "refDes": "U3",
+          "category": "芯片/模组",
+          "name": "MT1470 → MT2492",
+          "model": "MT2492",
+          "package": "SOT-23-6",
+          "quantity": 1,
+          "status": "待购",
+          "note": "MT1470 停产，MT2492 替代，不可直接焊需改电路"
+        },
+        {
+          "refDes": "U1",
+          "category": "芯片/模组",
+          "name": "10114587-001LF",
+          "model": "10114587-001LF",
+          "package": "10114587-001LF",
+          "quantity": 1,
+          "status": "待购",
+          "note": "DELL 取电接口，最难找，咸鱼搜拆机件"
+        },
+        {
+          "refDes": "U4,U5,U6",
+          "category": "连接器",
+          "name": "XT60",
+          "model": "XT60",
+          "package": "CONN-TH_XT60",
+          "quantity": 3,
+          "status": "已购",
+          "note": "AMASS"
+        },
+        {
+          "refDes": "DC1~DC4",
+          "category": "连接器",
+          "name": "DC-091-A250",
+          "model": "DC-091-A250",
+          "package": "DC-IN-TH",
+          "quantity": 4,
+          "status": "已购",
+          "note": "⚠️ 2.0mm 小孔"
+        },
+        {
+          "refDes": "S1,S2",
+          "category": "半导体",
+          "name": "TS-1088-AR02016",
+          "model": "TS-1088-AR02016",
+          "package": "3.9×3.0mm",
+          "quantity": 2,
+          "status": "已购",
+          "note": "轻触开关 3×4mm"
+        },
+        {
+          "refDes": "Q1,Q2",
+          "category": "芯片/模组",
+          "name": "DTC143ZCA",
+          "model": "DTC143ZCA",
+          "package": "SOT-23-3",
+          "quantity": 2,
+          "status": "已有",
+          "note": "贴片三极管"
+        },
+        {
+          "refDes": "D1",
+          "category": "半导体",
+          "name": "SMAJ12CA",
+          "model": "SMAJ12CA",
+          "package": "SMA",
+          "quantity": 1,
+          "status": "已购",
+          "note": "TVS 双向 12V"
+        },
+        {
+          "refDes": "R7",
+          "category": "电阻",
+          "name": "0Ω 跳线",
+          "model": "0603WAF0000T5E",
+          "package": "0603",
+          "quantity": 1,
+          "status": "已有",
+          "note": "被 0603 电阻包覆盖"
+        },
+        {
+          "refDes": "R6",
+          "category": "电阻",
+          "name": "100kΩ",
+          "model": "RC0603FR-07100KL",
+          "package": "0603",
+          "quantity": 1,
+          "status": "已有",
+          "note": "被 0603 电阻包覆盖"
+        },
+        {
+          "refDes": "R8,R9",
+          "category": "电阻",
+          "name": "100kΩ",
+          "model": "RC0603FR-07100KL",
+          "package": "0603",
+          "quantity": 2,
+          "status": "已有",
+          "note": "被 0603 电阻包覆盖"
+        },
+        {
+          "refDes": "R1",
+          "category": "电阻",
+          "name": "8.2kΩ",
+          "model": "RC0603FR-078K2L",
+          "package": "0603",
+          "quantity": 1,
+          "status": "已有",
+          "note": "被 0603 电阻包覆盖"
+        },
+        {
+          "refDes": "R4",
+          "category": "电阻",
+          "name": "3kΩ",
+          "model": "RC0603FR-073KL",
+          "package": "0603",
+          "quantity": 1,
+          "status": "已有",
+          "note": "被 0603 电阻包覆盖"
+        },
+        {
+          "refDes": "R11",
+          "category": "电阻",
+          "name": "220Ω",
+          "model": "0603WAF2200T5E",
+          "package": "0603",
+          "quantity": 1,
+          "status": "已有",
+          "note": "被 0603 电阻包覆盖"
+        },
+        {
+          "refDes": "R12",
+          "category": "电阻",
+          "name": "10kΩ",
+          "model": "0603WAF1002T5E",
+          "package": "0603",
+          "quantity": 1,
+          "status": "已有",
+          "note": "被 0603 电阻包覆盖"
+        },
+        {
+          "refDes": "U7",
+          "category": "电阻",
+          "name": "VC060303A100DP",
+          "model": "VC060303A100DP",
+          "package": "0603",
+          "quantity": 1,
+          "status": "待购",
+          "note": "60V 0.1Ω 合金检流电阻，太贵可不焊"
+        },
+        {
+          "refDes": "C1,C2,C7",
+          "category": "电容",
+          "name": "100pF",
+          "model": "CC0603JRNPO9BN101",
+          "package": "0603",
+          "quantity": 3,
+          "status": "已有",
+          "note": "被 0603 电容包覆盖"
+        },
+        {
+          "refDes": "C3,C6",
+          "category": "电容",
+          "name": "100nF",
+          "model": "0603B104K500NT",
+          "package": "0603",
+          "quantity": 2,
+          "status": "已有",
+          "note": "被 0603 电容包覆盖"
+        },
+        {
+          "refDes": "C8",
+          "category": "电容",
+          "name": "1uF",
+          "model": "CC0603KRX5R8BB105",
+          "package": "0603",
+          "quantity": 1,
+          "status": "已有",
+          "note": "被 0603 电容包覆盖"
+        },
+        {
+          "refDes": "C5",
+          "category": "电容",
+          "name": "10uF",
+          "model": "CL21A106KAYNNNE",
+          "package": "0805",
+          "quantity": 1,
+          "status": "已购",
+          "note": "0805 封装"
+        },
+        {
+          "refDes": "C4",
+          "category": "电容",
+          "name": "47uF",
+          "model": "CL21A476MQYNNNE",
+          "package": "0805",
+          "quantity": 1,
+          "status": "已购",
+          "note": "476M，选 10V/16V"
+        },
+        {
+          "refDes": "L1",
+          "category": "电感",
+          "name": "4.7uH",
+          "model": "SWPA3015S4R7MT",
+          "package": "3×3mm",
+          "quantity": 1,
+          "status": "已购",
+          "note": "贴片功率电感"
+        },
+        {
+          "refDes": "OLED",
+          "category": "显示屏/模块",
+          "name": "0.96寸 OLED 屏 I2C",
+          "model": "0.96 OLED I2C",
+          "package": "12864",
+          "quantity": 1,
+          "status": "待购",
+          "note": "4针，需配合外壳尺寸"
+        },
+        {
+          "refDes": "螺丝",
+          "category": "结构件",
+          "name": "M3×8 沉头螺丝",
+          "model": "M3×8",
+          "package": "M3",
+          "quantity": 20,
+          "status": "已购",
+          "note": "已买 500 颗"
+        },
+        {
+          "refDes": "螺母",
+          "category": "结构件",
+          "name": "M3 铜螺母",
+          "model": "M3 铜螺母",
+          "package": "M3",
+          "quantity": 20,
+          "status": "已购",
+          "note": "已买 100 个"
+        },
+        {
+          "refDes": "UART",
+          "category": "连接器",
+          "name": "PZ200V-11-06P",
+          "model": "PZ200V-11-06P",
+          "package": "-",
+          "quantity": 0,
+          "status": "排除",
+          "note": "作者说明不需要"
+        },
+        {
+          "refDes": "OLED座",
+          "category": "连接器",
+          "name": "2.54-1×4P 母",
+          "model": "HDR-TH_4P",
+          "package": "-",
+          "quantity": 0,
+          "status": "排除",
+          "note": "作者说明不需要"
+        },
+        {
+          "refDes": "SCREW1~4",
+          "category": "结构件",
+          "name": "M3 螺丝（外壳）",
+          "model": "-",
+          "package": "-",
+          "quantity": 0,
+          "status": "排除",
+          "note": "已排除"
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,11 @@
 
 本文件记录 BOT_list 的重要变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [未发布] - 2026-08-31
+
+### 修复
+- 历史遗留的 `**Dell 服务器电源取电器**.md` 重命名为 `Dell 服务器电源取电器.md`（内容不变），全仓库文件名在 Windows 上完全合规，skip-worktree 标记清零。
+
 ## [未发布] - 2026-08-30
 
 ### 变更

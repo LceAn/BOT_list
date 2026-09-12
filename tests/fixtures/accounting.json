@@ -1,0 +1,70 @@
+{
+  "inventory": [
+    {
+      "id": "inv-a",
+      "name": "测试电阻",
+      "model": "TR-1",
+      "category": "电阻",
+      "package": "0603",
+      "location": "A柜",
+      "quantity": 2,
+      "unit": "颗",
+      "unitPrice": 0.1,
+      "minStock": 0,
+      "targetStock": 5,
+      "tags": ["在用"]
+    },
+    {
+      "id": "inv-b",
+      "name": "测试电阻",
+      "model": "TR-1",
+      "category": "电阻",
+      "package": "0603",
+      "location": "B柜",
+      "quantity": 2,
+      "unit": "颗",
+      "unitPrice": 0.1,
+      "minStock": 0,
+      "targetStock": 5,
+      "tags": ["在用"]
+    },
+    {
+      "id": "inv-wrong-package",
+      "name": "测试电阻",
+      "model": "TR-1",
+      "category": "电阻",
+      "package": "0805",
+      "location": "C柜",
+      "quantity": 100,
+      "unit": "颗",
+      "unitPrice": 0.1,
+      "minStock": 0,
+      "targetStock": 5,
+      "tags": ["在用"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "project-test",
+      "name": "账实一致性测试项目",
+      "description": "隔离回归数据",
+      "spent": 0,
+      "estimated": "10",
+      "bom": [
+        {
+          "id": "bom-test",
+          "refDes": "R1~R5",
+          "category": "电阻",
+          "name": "测试电阻",
+          "model": "TR-1",
+          "package": "0603",
+          "quantity": 5,
+          "status": "待购",
+          "note": "应合并两个 0603 库存批次"
+        }
+      ]
+    }
+  ],
+  "movements": [],
+  "revision": 1
+}

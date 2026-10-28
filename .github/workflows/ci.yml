@@ -1,6 +1,7 @@
 name: CI
 
 # P3-3：每次推送 / PR 自动跑后端测试，防止“改完忘了跑测试”。
+# ui job（P3-2）：headless Chrome 跑前端回归 + 维护流程冒烟（共 56 项断言）。
 on:
   push:
     branches: [main]
@@ -22,3 +23,18 @@ jobs:
         # 直接读文件：原先用 node --check /dev/stdin，node 会把 /dev/stdin
         # 解析成 /proc/<pid>/fd/pipe:[..] 而报 ENOENT，导致这一步永远失败。
         run: node --check static/app.js
+
+  ui:
+    runs-on: ubuntu-latest   # runner 预装 Google Chrome（/usr/bin/google-chrome）
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"   # 需要 ≥22 的内置 WebSocket / fetch
+      - name: 安装依赖
+        run: pip install -r requirements.txt
+      - name: 前端回归测试
+        run: node tests/run_ui_tests.js

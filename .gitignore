@@ -7,9 +7,11 @@ venv/
 # 运行时数据（由服务器在本地生成，不入库）
 data.json.bak
 backups/
+botlist.log*
 
-# 本地工作目录
+# 本地工作目录 / 助手工作区
 .workbuddy/
+.workbuddy-ai/
 
 # 平台 / 编辑器垃圾文件
 ._*

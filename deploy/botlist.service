@@ -1,0 +1,30 @@
+# BOT_list Linux systemd 守护配置模板（P1-4）
+#
+# 使用方法（以用户级服务为例，无需 root）：
+#   1. 复制到 ~/.config/systemd/user/botlist.service
+#   2. 把下方路径改成实际路径（python3 与项目目录）
+#   3. 按需启用 --host 0.0.0.0 与 --token（局域网 + 鉴权）
+#   4. 生效并开机自启（用户登录后）：
+#        systemctl --user daemon-reload
+#        systemctl --user enable --now botlist
+#   5. 查看状态 / 日志：
+#        systemctl --user status botlist
+#        journalctl --user -u botlist -f
+#   6. 如需系统级（开机即启，无需登录），放到 /etc/systemd/system/ 并去掉
+#      "systemctl --user" 中的 --user，User= 行按需调整。
+
+[Unit]
+Description=BOT_list 元器件库存看板（Flask + waitress）
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/YOU/BOT_list
+ExecStart=/usr/bin/python3 /home/YOU/BOT_list/app.py --host 0.0.0.0 --port 8000
+# 可选：启用令牌鉴权
+# Environment=BOTLIST_TOKEN=你的口令
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

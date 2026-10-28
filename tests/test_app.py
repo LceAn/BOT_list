@@ -15,6 +15,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 # 在导入 app 之前设置环境变量，把数据文件指到临时目录
 _TMP = tempfile.mkdtemp(prefix="botlist_unittest_")
@@ -322,6 +323,28 @@ class LongRunTestCase(unittest.TestCase):
                                                 "projects": [], "force": True})
         points = list(BACKUP_DIR.glob("data-*.json"))
         self.assertEqual(len(points), 3, "三次密集保存应留下三份备份")
+
+    # ---------- 写入持久化 ----------
+
+    def test_atomic_write_fsyncs_file_and_dir(self):
+        """rename 的原子性 ≠ 内容已落盘：写入必须 fsync 文件本身，rename 后再 fsync 目录。"""
+        real_fsync = os.fsync
+        calls = []
+
+        def spy(fd):
+            calls.append(fd)
+            return real_fsync(fd)
+
+        with mock.patch.object(app_module.os, "fsync", side_effect=spy):
+            app_module._atomic_write('{"probe": 1}')
+        self.assertGreaterEqual(len(calls), 2, "应至少 fsync 一次文件 + 一次目录")
+        self.assertEqual(json.loads(DATA_FILE.read_text(encoding="utf-8")), {"probe": 1})
+
+    def test_dir_fsync_failure_is_not_fatal(self):
+        """部分平台 / 文件系统不允许对目录 fsync：失败要静默降级，不能把保存搞挂。"""
+        with mock.patch.object(app_module.os, "fsync", side_effect=OSError("EINVAL")):
+            app_module._fsync_dir(DATA_FILE.parent)      # 不抛异常即通过
+        app_module._fsync_dir(DATA_FILE.parent / "no-such-dir")  # 打不开也静默返回
 
 
 class TokenAuthTestCase(unittest.TestCase):

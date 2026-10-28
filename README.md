@@ -108,7 +108,7 @@ python3 app.py --host 0.0.0.0 --token 你的口令               # 局域网 + �
 
 ## 数据与备份
 
-- 改动防抖 0.4s 自动 POST；库存数量变化同时写入 `movements` 流水；写入是原子的（临时文件 + `os.replace`），断电 / 崩溃不会损坏 `data.json`
+- 改动防抖 0.4s 自动 POST；库存数量变化同时写入 `movements` 流水；写入是原子的（临时文件 → fsync → `os.replace` → 目录 fsync），断电 / 崩溃不会留下半截文件
 - **两级备份**：每次写入前把当前版本存为 `data.json.bak`；距上次超过 60 秒的保存还会在 `backups/` 留一份时间点备份（`data-日期-时间-毫秒.json`，滚动保留 10 份，`BOTLIST_MAX_BACKUPS` 可调），每日另存一份快照 `daily-日期.json`（保留 30 天，可用 `BOTLIST_MAX_DAILY_BACKUPS` 调整）
 - **冲突保护**：每个客户端保存时带上自己加载时的 `revision`，服务器发现不一致就返回 409，页面弹出让您选择「用我的覆盖」或「加载服务器版」——两台设备同时改不会再互相悄悄覆盖
 - `data.json` 损坏时服务端自动按 `data.json.bak` → `backups/` 顺序回退读取，同时 `/api/health` 标记 `degraded:true`，页面顶部显示警示条

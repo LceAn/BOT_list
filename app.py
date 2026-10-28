@@ -210,15 +210,43 @@ def check_consistency(data):
     }
 
 
+def _fsync_dir(path):
+    """把目录项（rename 的结果）刷到磁盘。
+
+    os.replace 只保证「改名」这一步是原子的，不保证新文件名已经写进目录。
+    部分平台/文件系统不允许对目录 fsync（会抛 OSError），忽略即可——
+    退化后仍是原来的行为，不会因为持久化加固把保存搞失败。
+    """
+    try:
+        dfd = os.open(path, os.O_RDONLY)
+    except OSError:
+        return
+    try:
+        os.fsync(dfd)
+    except OSError:
+        pass
+    finally:
+        os.close(dfd)
+
+
 def _atomic_write(payload: str):
-    """先写同目录临时文件再 os.replace，避免写一半崩溃/断电损坏 data.json。"""
+    """先写同目录临时文件再 os.replace，避免写一半崩溃/断电损坏 data.json。
+
+    光靠 rename 的原子性不够：rename 只保证「要么旧文件、要么新文件」，
+    不保证新文件的内容已经落盘。缺 fsync 时断电可能留下一个长度正确、
+    内容却是空块的 data.json（文件系统元数据先于数据落盘）。因此写入后
+    先 fsync 文件本身，rename 之后再 fsync 目录，把目录项也钉到磁盘上。
+    """
     DATA_FILE.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp_path = tempfile.mkstemp(dir=DATA_FILE.parent, prefix=".data_", suffix=".tmp")
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             f.write(payload)
+            f.flush()
+            os.fsync(f.fileno())  # 内容落盘，再交给 rename
         os.chmod(tmp_path, 0o644)  # mkstemp 默认 600，恢复成普通数据文件权限
         os.replace(tmp_path, DATA_FILE)
+        _fsync_dir(DATA_FILE.parent)  # 目录项落盘
     finally:
         if os.path.exists(tmp_path):
             os.unlink(tmp_path)

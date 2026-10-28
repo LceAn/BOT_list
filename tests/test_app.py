@@ -10,6 +10,7 @@ BOT_list Flask 后端自动化测试（仅用标准库 unittest + Flask test cli
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -58,13 +59,16 @@ class AppTestCase(unittest.TestCase):
             self.assertEqual(r.status_code, 200)
             self.assertIn("BOT_list".encode(), r.data)
 
-    def test_no_store_cache_headers(self):
+    def test_cache_headers(self):
+        """页面与 API 禁缓存；静态资源允许协商缓存（未变化时 304，不再全量重下）。"""
         with self.client.get("/") as r:
             self.assertEqual(r.headers.get("Cache-Control"), "no-store")
         with self.client.get("/api/data") as r:
             self.assertEqual(r.headers.get("Cache-Control"), "no-store")
         with self.client.get("/static/app.js") as r:
-            self.assertEqual(r.headers.get("Cache-Control"), "no-store")
+            self.assertNotEqual(r.headers.get("Cache-Control"), "no-store")
+            self.assertTrue(r.headers.get("ETag") or r.headers.get("Last-Modified"),
+                            "静态资源应带协商缓存校验头")
 
     # ---------- 读写与乐观锁 ----------
 
@@ -101,6 +105,26 @@ class AppTestCase(unittest.TestCase):
                                                 "force": True})
         self.assertEqual(r.status_code, 200)
         self.assertEqual(r.get_json()["revision"], 2)
+
+    def test_two_client_conflict_then_force_resolution(self):
+        """多设备并发的完整序列：A 先保存，B 基于旧版本保存得 409 并拿到
+        服务器副本，B 选择「用我的覆盖」后 force 提交成功。"""
+        a = self.client.post("/api/data", json={"inventory": self.state["inventory"],
+                                                "projects": [], "base_revision": 1})
+        self.assertEqual(a.status_code, 200)
+        self.assertEqual(a.get_json()["revision"], 2)
+        b = self.client.post("/api/data", json={"inventory": [], "projects": [],
+                                                "base_revision": 1})
+        self.assertEqual(b.status_code, 409)
+        d = b.get_json()
+        self.assertEqual(d["revision"], 2)
+        # 冲突响应带服务器当前数据，前端「加载服务器版」可直接用它恢复
+        self.assertEqual(len(d["server"]["inventory"]), 1)
+        self.assertIn("movements", d["server"])
+        # B 选择覆盖：force 提交，revision 在服务器最新基础上继续递增
+        c = self.client.post("/api/data", json={"inventory": [], "projects": [], "force": True})
+        self.assertEqual(c.status_code, 200)
+        self.assertEqual(c.get_json()["revision"], 3)
 
     def test_invalid_payload_400(self):
         self.assertEqual(self.client.post("/api/data", json={"foo": 1}).status_code, 400)
@@ -156,14 +180,19 @@ class AppTestCase(unittest.TestCase):
         self.client.post("/api/data", json={"inventory": self.state["inventory"],
                                             "projects": [], "force": True})
         lst = self.client.get("/api/backups").get_json()
-        self.assertEqual(len(lst), 1)
-        name = lst[0]["name"]
-        d = self.client.get(f"/api/backups/{name}").get_json()
+        # 一次保存产生两份：时间点备份（滚动保留）+ 当日备份（按天保留）
+        self.assertEqual(len(lst), 2)
+        self.assertEqual(sorted(x["kind"] for x in lst), ["daily", "point"])
+        point = next(x for x in lst if x["kind"] == "point")
+        d = self.client.get(f"/api/backups/{point['name']}").get_json()
         self.assertEqual(len(d["inventory"]), 1)
         self.assertIn("movements", d)
+        daily = next(x for x in lst if x["kind"] == "daily")
+        self.assertEqual(self.client.get(f"/api/backups/{daily['name']}").status_code, 200)
         # 白名单外的文件名一律拒绝
         self.assertEqual(self.client.get("/api/backups/evil.json").status_code, 400)
         self.assertEqual(self.client.get("/api/backups/data-99999999-000000.json").status_code, 404)
+        self.assertEqual(self.client.get("/api/backups/daily-99999999.json").status_code, 404)
 
     def test_corrupt_file_falls_back_to_bak(self):
         self.client.post("/api/data", json={"inventory": self.state["inventory"],
@@ -195,6 +224,257 @@ class AppTestCase(unittest.TestCase):
             self.assertEqual(app_module.BACKUP_DIR, custom.parent / "backups")
         finally:
             app_module.DATA_FILE, app_module.BACKUP_DIR = original_data, original_backups
+
+
+class LongRunTestCase(unittest.TestCase):
+    """长期运行相关的行为：数据来源可追溯、schema 版本、一致性、护栏。"""
+
+    def setUp(self):
+        shutil.rmtree(BACKUP_DIR, ignore_errors=True)
+        BAK.unlink(missing_ok=True)
+        self.state = _seed(revision=1)
+        app.config["TESTING"] = True
+        self.client = app.test_client()
+
+    # ---------- 数据来源可追溯 ----------
+
+    def test_health_reports_normal_source(self):
+        h = self.client.get("/api/health").get_json()
+        self.assertEqual(h["data_source"], "main")
+        self.assertFalse(h["degraded"])
+        self.assertEqual(h["schema_version"], 1)
+        self.assertIn("consistency", h)
+        self.assertIn("log_file", h)
+
+    def test_degraded_source_is_reported(self):
+        """主文件损坏回退到 .bak 时必须能被察觉（原先静默回退，用户无从知晓）。"""
+        self.client.post("/api/data", json={"inventory": self.state["inventory"],
+                                            "projects": [], "force": True})
+        DATA_FILE.write_text("{corrupt", encoding="utf-8")
+        h = self.client.get("/api/health").get_json()
+        self.assertTrue(h["degraded"])
+        self.assertEqual(h["data_source"], "bak")
+        self.assertIn("main", [c["name"] for c in h["corrupt_files"]])
+        d = self.client.get("/api/data").get_json()
+        self.assertTrue(d["degraded"])
+        self.assertEqual(d["source"], "bak")
+
+    # ---------- schema 版本 ----------
+
+    def test_schema_version_is_written_and_migrated(self):
+        self.client.post("/api/data", json={"inventory": self.state["inventory"],
+                                            "projects": [], "force": True})
+        on_disk = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+        self.assertEqual(on_disk["schema_version"], 1)
+        # 旧数据（无 schema_version）读取时应被迁移并补上版本号
+        legacy = {"revision": 3, "inventory": self.state["inventory"], "projects": [], "movements": []}
+        DATA_FILE.write_text(json.dumps(legacy, ensure_ascii=False), encoding="utf-8")
+        d = self.client.get("/api/data").get_json()
+        self.assertEqual(d["schema_version"], 1)
+        self.assertEqual(d["revision"], 3)
+
+    # ---------- 一致性检查 ----------
+
+    def test_orphan_movements_are_detected(self):
+        movements = [{"id": "m1", "itemId": "ghost", "type": "consume", "quantity": 1}]
+        self.client.post("/api/data", json={"inventory": self.state["inventory"], "projects": [],
+                                            "movements": movements, "force": True})
+        h = self.client.get("/api/health").get_json()
+        self.assertEqual(h["consistency"]["orphan_movements"], 1)
+
+    def test_no_false_orphan_when_item_exists(self):
+        movements = [{"id": "m1", "itemId": "i1", "type": "consume", "quantity": 1}]
+        self.client.post("/api/data", json={"inventory": self.state["inventory"], "projects": [],
+                                            "movements": movements, "force": True})
+        h = self.client.get("/api/health").get_json()
+        self.assertEqual(h["consistency"]["orphan_movements"], 0)
+
+    # ---------- 护栏 ----------
+
+    def test_inventory_item_limit_guard(self):
+        original = app_module.MAX_INVENTORY_ITEMS
+        try:
+            app_module.MAX_INVENTORY_ITEMS = 3
+            big = [dict(self.state["inventory"][0], id=f"i{n}") for n in range(5)]
+            r = self.client.post("/api/data", json={"inventory": big, "projects": [], "force": True})
+            self.assertEqual(r.status_code, 400)
+            self.assertIn("上限", r.get_json()["error"])
+            r2 = self.client.post("/api/data", json={"inventory": big[:2], "projects": [], "force": True})
+            self.assertEqual(r2.status_code, 200)
+        finally:
+            app_module.MAX_INVENTORY_ITEMS = original
+
+    # ---------- 备份策略 ----------
+
+    def test_daily_backup_created_once_per_day(self):
+        for i in range(3):
+            self.client.post("/api/data", json={"inventory": [dict(self.state["inventory"][0], quantity=i)],
+                                                "projects": [], "force": True})
+        dailies = list(BACKUP_DIR.glob("daily-*.json"))
+        self.assertEqual(len(dailies), 1, "同一天只保留一份 daily 备份")
+        self.assertGreaterEqual(len(list(BACKUP_DIR.glob("data-*.json"))), 1)
+
+    def test_backup_names_do_not_overwrite_each_other(self):
+        """文件名带毫秒：密集保存不再互相覆盖（原先秒级命名实测 3 次只剩 1 份）。"""
+        for i in range(3):
+            app_module._last_rotate[0] = 0.0
+            self.client.post("/api/data", json={"inventory": [dict(self.state["inventory"][0], quantity=i)],
+                                                "projects": [], "force": True})
+        points = list(BACKUP_DIR.glob("data-*.json"))
+        self.assertEqual(len(points), 3, "三次密集保存应留下三份备份")
+
+
+class TokenAuthTestCase(unittest.TestCase):
+    """P2-1：可选令牌鉴权。默认关闭；启用后 /api/* 需带令牌，页面与静态资源放行。"""
+
+    def setUp(self):
+        shutil.rmtree(BACKUP_DIR, ignore_errors=True)
+        BAK.unlink(missing_ok=True)
+        self.state = _seed(revision=1)
+        app.config["TESTING"] = True
+        self.client = app.test_client()
+
+    def tearDown(self):
+        app_module.configure_token("")
+
+    def test_disabled_by_default(self):
+        self.assertEqual(self.client.get("/api/data").status_code, 200)
+
+    def test_enabled_requires_token_for_api(self):
+        app_module.configure_token("s3cret")
+        self.assertEqual(self.client.get("/api/data").status_code, 401)
+        self.assertEqual(self.client.post("/api/data", json={}).status_code, 401)
+        self.assertEqual(self.client.get("/api/health").status_code, 401)
+
+    def test_token_via_header_or_query(self):
+        app_module.configure_token("s3cret")
+        self.assertEqual(self.client.get("/api/data",
+                                         headers={"X-BOTList-Token": "s3cret"}).status_code, 200)
+        # ?token= 供下载链接（location.href 无法带请求头）
+        self.assertEqual(self.client.get("/api/data?token=s3cret").status_code, 200)
+        # 错误令牌同样拒绝
+        self.assertEqual(self.client.get("/api/data?token=wrong").status_code, 401)
+
+    def test_page_and_static_not_blocked(self):
+        app_module.configure_token("s3cret")
+        self.assertEqual(self.client.get("/").status_code, 200)
+        r = self.client.get("/static/style.css")
+        self.assertIn(r.status_code, (200, 404))  # 文件存在则 200；不存在也不是 401
+
+
+class OrphanArchiveTestCase(unittest.TestCase):
+    """P0-4：流水带 orphaned 标记应原样持久化，且不计入一致性孤儿统计。"""
+
+    def setUp(self):
+        shutil.rmtree(BACKUP_DIR, ignore_errors=True)
+        BAK.unlink(missing_ok=True)
+        self.state = _seed(revision=1)
+        app.config["TESTING"] = True
+        self.client = app.test_client()
+
+    def test_orphaned_flag_roundtrip_and_not_counted(self):
+        movements = [
+            {"id": "m1", "itemId": "ghost", "type": "consume", "quantity": 1, "orphaned": True},
+            {"id": "m2", "itemId": "ghost", "type": "restock", "quantity": 2},  # 未标记 → 计为孤儿
+        ]
+        r = self.client.post("/api/data", json={"inventory": self.state["inventory"], "projects": [],
+                                                "movements": movements, "force": True})
+        self.assertEqual(r.status_code, 200)
+        d = self.client.get("/api/data").get_json()
+        self.assertTrue(d["movements"][0]["orphaned"])
+        self.assertFalse("orphaned" in d["movements"][1] and d["movements"][1]["orphaned"])
+        h = self.client.get("/api/health").get_json()
+        self.assertEqual(h["consistency"]["orphan_movements"], 1,
+                         "已归档的不应重复计入孤儿统计")
+
+
+class GitCommitTestCase(unittest.TestCase):
+    """P2-2：一键提交 data.json 到 git（机器级容灾的第一步）。"""
+
+    def setUp(self):
+        self._original = (app_module.DATA_FILE, app_module.BACKUP_DIR)
+        # 独立的临时 git 仓库，验证真实 git 行为；不碰本仓库工作区
+        self.repo = Path(tempfile.mkdtemp(prefix="botlist_gitrepo_"))
+        for args in (["git", "init", "-q"],
+                     ["git", "config", "user.email", "test@example.com"],
+                     ["git", "config", "user.name", "unittest"]):
+            subprocess.run(args, cwd=self.repo, check=True, capture_output=True)
+        app_module.configure_data_file(self.repo / "data.json")
+        self.state = {
+            "revision": 1,
+            "inventory": [{"id": "i1", "name": "10kΩ", "quantity": 25,
+                           "category": "电阻", "package": "0603", "tags": ["在用"]}],
+            "projects": [], "movements": [],
+        }
+        app_module.DATA_FILE.write_text(json.dumps(self.state, ensure_ascii=False),
+                                        encoding="utf-8")
+        app.config["TESTING"] = True
+        self.client = app.test_client()
+
+    def tearDown(self):
+        app_module.configure_data_file(self._original[0])
+        shutil.rmtree(self.repo, ignore_errors=True)
+
+    def test_health_reports_git_availability(self):
+        h = self.client.get("/api/health").get_json()
+        self.assertTrue(h["git_repo"])
+        self.assertEqual(Path(h["git_root"]), self.repo.resolve())
+
+    def test_commit_creates_commit_for_data_file(self):
+        saved = self.client.post("/api/data", json={"inventory": self.state["inventory"],
+                                                    "projects": [], "force": True})
+        self.assertEqual(saved.status_code, 200)
+        r = self.client.post("/api/git/commit")
+        self.assertEqual(r.status_code, 200)
+        d = r.get_json()
+        self.assertTrue(d["ok"])
+        self.assertTrue(d["committed"])
+        self.assertTrue(d["commit"])
+        self.assertIn("r2", d["message"])
+        log = subprocess.run(["git", "log", "-1", "--name-only", "--pretty=format:"],
+                             cwd=self.repo, capture_output=True, text=True)
+        self.assertIn("data.json", log.stdout.split())
+
+    def test_commit_skips_when_no_change(self):
+        self.client.post("/api/data", json={"inventory": self.state["inventory"],
+                                            "projects": [], "force": True})
+        self.client.post("/api/git/commit")
+        r = self.client.post("/api/git/commit")   # 幂等：没有变更不算错误
+        self.assertEqual(r.status_code, 200)
+        d = r.get_json()
+        self.assertTrue(d["ok"])
+        self.assertFalse(d["committed"])
+
+    def test_commit_only_touches_data_file(self):
+        """用户自己暂存的其他文件不能被一键提交带走。"""
+        (self.repo / "other.txt").write_text("wip", encoding="utf-8")
+        subprocess.run(["git", "add", "other.txt"], cwd=self.repo,
+                       check=True, capture_output=True)
+        self.client.post("/api/data", json={"inventory": self.state["inventory"],
+                                            "projects": [], "force": True})
+        self.client.post("/api/git/commit")
+        show = subprocess.run(["git", "show", "--name-only", "--pretty=format:", "HEAD"],
+                              cwd=self.repo, capture_output=True, text=True)
+        files = show.stdout.split()
+        self.assertIn("data.json", files)
+        self.assertNotIn("other.txt", files)
+        # 用户暂存的内容仍留在暂存区
+        diff = subprocess.run(["git", "diff", "--cached", "--name-only"], cwd=self.repo,
+                              capture_output=True, text=True)
+        self.assertIn("other.txt", diff.stdout.split())
+
+    def test_commit_rejected_outside_repo(self):
+        plain = Path(tempfile.mkdtemp(prefix="botlist_nogit_"))
+        try:
+            app_module.configure_data_file(plain / "data.json")
+            app_module.DATA_FILE.write_text(json.dumps(self.state, ensure_ascii=False),
+                                            encoding="utf-8")
+            r = self.client.post("/api/git/commit")
+            self.assertEqual(r.status_code, 503)
+            self.assertFalse(r.get_json()["ok"])
+        finally:
+            app_module.configure_data_file(self.repo / "data.json")
+            shutil.rmtree(plain, ignore_errors=True)
 
 
 if __name__ == "__main__":

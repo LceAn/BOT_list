@@ -821,7 +821,7 @@ function renderOverview(){
       <div class="stat-card" onclick="nav('inventory')"><div class="stat-icon si-blue">${icon("boxes")}</div><div class="label">独立规格</div><div class="value">${totalItems}</div><div class="meta">覆盖 ${Object.values(catStats).filter(c=>c.count).length} 个元器件类别</div></div>
       <div class="stat-card"><div class="stat-icon si-purple">${icon("package")}</div><div class="label">剩余颗粒</div><div class="value">${granules.toLocaleString()}</div><div class="meta">流水累计领用 ${consumedTotal.toLocaleString()} 颗</div></div>
       <div class="stat-card"><div class="stat-icon si-green">${icon("coins")}</div><div class="label">库存资产</div><div class="value">${money(totalVal)}</div><div class="meta">按套装分摊与剩余数量动态估算</div></div>
-      <div class="stat-card" onclick="nav('inventory');setInvFilter('status','低库存')"><div class="stat-icon ${lowCount?'si-orange':'si-gray'}">${icon("alert")}</div><div class="label">需要关注</div><div class="value ${lowCount?'orange':''}">${lowCount}</div><div class="meta">${emptyCount} 项已用完 · ${pendingCount} 项待采购</div></div>
+      <div class="stat-card" onclick="nav('inventory');setInvFilter('status','低库存')"><div class="stat-icon ${lowCount?'si-orange':'si-gray'}">${icon("alert")}</div><div class="label">需要关注</div><div class="value ${lowCount?'orange':''}">${lowCount}</div><div class="meta">${emptyCount} 项已用完 · ${Math.max(0,lowCount-emptyCount)} 项接近补货线</div></div>
     </div>
     <div class="dashboard-grid">
       <div class="panel">
@@ -834,7 +834,7 @@ function renderOverview(){
       </div>
     </div>
     <div class="panel">
-      <div class="panel-head"><h2>项目进度</h2><span class="tag-count">${totalProjects} 个项目 · BOM 完成 ${bomDone}/${bomTotal}</span></div>
+      <div class="panel-head"><h2>项目进度</h2><span class="tag-count">${totalProjects} 个项目 · BOM 完成 ${bomDone}/${bomTotal}${pendingCount?` · 待购 ${pendingCount} 项`:""}</span></div>
       <div class="panel-body">
         <div class="proj-grid">${projCards||'<div class="empty"><div class="ttl">还没有项目</div><div class="desc">从侧边栏创建第一个项目</div></div>'}</div>
       </div>
@@ -2009,15 +2009,16 @@ async function refreshBackupList(){
       return;
     }
     el.innerHTML='<div style="display:flex;flex-direction:column;gap:8px">'+list.map(b=>`
-      <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--surface-2);border-radius:8px;flex-wrap:wrap">
-        <span class="mono" style="font-size:12px">🕒 ${b.saved_at}</span>
+      <div style="display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--surface-2);border-radius:8px;flex-wrap:wrap" title="${h(b.name)}">
+        <span class="mono" style="font-size:12px">🕒 ${h(b.created_at||b.saved_at)}</span>
+        <span style="font-size:11px;padding:1px 6px;border-radius:4px;background:var(--surface);border:1px solid var(--border);color:var(--text-3)">${b.kind==="daily"?"每日快照":"时间点"}</span>
         <span style="color:var(--text-3);font-size:12px">r${b.revision} · ${b.inventory} 项库存 · ${b.movements||0} 笔流水 · ${b.projects} 个项目</span>
         <span style="margin-left:auto;display:flex;gap:6px">
           <button class="btn btn-sm" onclick="downloadBackup('${b.name}')">⬇ 下载</button>
           <button class="btn btn-sm" style="color:var(--orange)" onclick="restoreBackup('${b.name}')">↩ 恢复</button>
         </span>
       </div>`).join("")+'</div>'
-      +'<div style="margin-top:10px;font-size:12px;color:var(--text-3)">恢复会用备份内容覆盖当前数据（当前版本仍会先存进 data.json.bak）。</div>';
+      +'<div style="margin-top:10px;font-size:12px;color:var(--text-3)">时间显示的是备份发生的时刻；鼠标悬停可看文件名。恢复会用备份内容覆盖当前数据（当前版本仍会先存进 data.json.bak）。</div>';
   }catch(e){
     el.innerHTML='<span style="color:var(--red)">备份列表加载失败</span>';
   }
@@ -2239,8 +2240,8 @@ function openStockMovementModal(id="",type="consume",initialQty=1){
   const items=[...state.inventory]
     .filter(i=>type!=="consume"||i.quantity>0)
     .sort((a,b)=>a.category.localeCompare(b.category,"zh-CN")||a.name.localeCompare(b.name,"zh-CN"));
-  const selected=state.inventory.find(i=>i.id===id)||items[0];
-  if(!selected){ toast(type==="consume"?"没有可领用的库存":"请先添加元器件"); return; }
+  const selected=id?state.inventory.find(i=>i.id===id):null;
+  if(!items.length){ toast(type==="consume"?"没有可领用的库存":"请先添加元器件"); return; }
   setModal(`
     <div class="modal-head"><h3>${type==="consume"?"领用 / 出库":"补货 / 入库"}</h3><button class="btn btn-ghost btn-sm" onclick="closeModal()">✕</button></div>
     <div class="modal-body">
@@ -2249,7 +2250,7 @@ function openStockMovementModal(id="",type="consume",initialQty=1){
         <span>这次操作会写入出入库流水，并自动保存到 data.json</span>
       </div>
       <div class="field"><label>查找元器件</label><div class="movement-item-search"><input id="m_item_search" placeholder="输入名称、型号、封装或位置" oninput="filterMovementItems(this.value)"><span id="m_item_count">${items.length} 项</span></div></div>
-      <div class="field"><label>元器件规格</label><select id="m_item" onchange="updateMovementPreview()">${items.map(i=>`<option value="${h(i.id)}" ${i.id===selected.id?"selected":""}>${h(i.category)} · ${h(i.name)}${i.package?" · "+h(i.package):""}${i.location?" · "+h(i.location):""} · 当前 ${i.quantity}${h(i.unit)}</option>`).join("")}</select></div>
+      <div class="field"><label>元器件规格</label><select id="m_item" onchange="updateMovementPreview()">${selected?"":`<option value="">请选择元器件（共 ${items.length} 项）</option>`}${items.map(i=>`<option value="${h(i.id)}" ${selected&&i.id===selected.id?"selected":""}>${h(i.category)} · ${h(i.name)}${i.package?" · "+h(i.package):""}${i.location?" · "+h(i.location):""} · 当前 ${i.quantity}${h(i.unit)}</option>`).join("")}</select><small class="field-help">不预选规格：避免打开弹窗直接确认时扣错料</small></div>
       <input type="hidden" id="m_type" value="${type}">
       <div class="field-row">
         <div class="field"><label>${type==="consume"?"领用数量":"入库数量"}</label><input id="m_qty" type="number" min="1" step="1" value="${Math.max(1,Math.round(Number(initialQty)||1))}" oninput="updateMovementPreview()"></div>
@@ -2258,7 +2259,7 @@ function openStockMovementModal(id="",type="consume",initialQty=1){
       <div class="field"><label>关联项目（可选）</label><select id="m_project"><option value="">不关联项目</option>${state.projects.map(p=>`<option value="${h(p.id)}">${h(p.name)}</option>`).join("")}</select><small class="field-help">关联后可以在流水中按项目搜索消耗去向</small></div>
       <div class="field"><label>用途 / 备注</label><input id="m_note" placeholder="如：焊接测试板、盘点补录、淘宝补货"></div>
     </div>
-    <div class="modal-foot"><button class="btn" onclick="closeModal()">取消</button><button class="btn btn-primary" onclick="saveStockMovement()">确认${type==="consume"?"领用":"入库"}</button></div>
+    <div class="modal-foot"><button class="btn" onclick="closeModal()">取消</button><button class="btn btn-primary" id="m_submit" onclick="saveStockMovement()" ${selected?"":"disabled"}>确认${type==="consume"?"领用":"入库"}</button></div>
   `);
   updateMovementPreview();
 }
@@ -2269,7 +2270,8 @@ function filterMovementItems(query){
   const current=select.value,type=val("m_type"),q=normalizePart(query);
   const items=state.inventory.filter(i=>(type!=="consume"||i.quantity>0)&&(!q||normalizePart(`${i.name} ${i.model} ${i.category} ${i.package} ${i.location}`).includes(q)))
     .sort((a,b)=>a.category.localeCompare(b.category,"zh-CN")||a.name.localeCompare(b.name,"zh-CN"));
-  select.innerHTML=items.length?items.map(i=>`<option value="${h(i.id)}">${h(i.category)} · ${h(i.name)}${i.package?" · "+h(i.package):""}${i.location?" · "+h(i.location):""} · 当前 ${i.quantity}${h(i.unit)}</option>`).join(""):'<option value="">没有匹配的库存项</option>';
+  select.innerHTML=`<option value="">请选择元器件（共 ${items.length} 项）</option>`
+    + (items.length?items.map(i=>`<option value="${h(i.id)}">${h(i.category)} · ${h(i.name)}${i.package?" · "+h(i.package):""}${i.location?" · "+h(i.location):""} · 当前 ${i.quantity}${h(i.unit)}</option>`).join(""):"");
   if(items.some(i=>i.id===current)) select.value=current;
   if(count) count.textContent=`${items.length} 项`;
   updateMovementPreview();
@@ -2278,7 +2280,10 @@ function filterMovementItems(query){
 function updateMovementPreview(){
   const item=state.inventory.find(i=>i.id===val("m_item"));
   const el=document.getElementById("movementPreview");
-  if(!item||!el) return;
+  if(!el) return;
+  const submit=document.getElementById("m_submit");
+  if(submit) submit.disabled=!item;   // 未选规格时不允许提交
+  if(!item){ el.classList.remove("invalid"); el.innerHTML='<strong>—</strong><span>请先选择元器件</span>'; return; }
   const qty=Math.max(0,Math.round(Number(val("m_qty"))||0));
   const consume=val("m_type")==="consume";
   const after=consume?item.quantity-qty:item.quantity+qty;

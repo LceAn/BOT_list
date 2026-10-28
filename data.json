@@ -12,7 +12,8 @@
       "note": "8MB PSRAM IPEX天线座",
       "tags": [
         "在用"
-      ]
+      ],
+      "location": ""
     },
     {
       "id": "i_mr33dkp7d1bw",
@@ -26,7 +27,8 @@
       "note": "被 N16R8 替代，闲置",
       "tags": [
         "闲置"
-      ]
+      ],
+      "location": ""
     },
     {
       "id": "i_mr33dkp74n2o",
@@ -40,7 +42,8 @@
       "note": "⚠️ 停产旧库存，需 MT2492 替代",
       "tags": [
         "停产"
-      ]
+      ],
+      "location": ""
     },
     {
       "id": "i_mr33dkp7p9i6",
@@ -54,7 +57,8 @@
       "note": "贴片三极管，手里已有",
       "tags": [
         "在用"
-      ]
+      ],
+      "location": ""
     },
     {
       "id": "i_mr33dkp7j6nq",
@@ -68,7 +72,8 @@
       "note": "DELL 取电接口（Amphenol），最难找",
       "tags": [
         "在用"
-      ]
+      ],
+      "location": ""
     },
     {
       "id": "i_mr33dkp7x5ow",
@@ -87,7 +92,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7owxa",
@@ -106,7 +112,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7bf18",
@@ -125,7 +132,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7fcu4",
@@ -144,7 +152,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7dnl1",
@@ -163,7 +172,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7i8b2",
@@ -182,7 +192,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7zeba",
@@ -201,7 +212,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7ftlx",
@@ -220,7 +232,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp712bf",
@@ -239,7 +252,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7nyme",
@@ -258,7 +272,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7z3c5",
@@ -277,7 +292,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7r0va",
@@ -296,7 +312,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7uwaa",
@@ -315,7 +332,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7a5kt",
@@ -334,7 +352,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7uafo",
@@ -353,7 +372,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7pvzs",
@@ -372,7 +392,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7gl6y",
@@ -391,7 +412,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp72qxr",
@@ -410,7 +432,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7h8gr",
@@ -429,7 +452,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7aq8q",
@@ -448,7 +472,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7maqf",
@@ -467,7 +492,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7wbyb",
@@ -486,7 +512,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7r1j7",
@@ -505,7 +532,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7rx70",
@@ -524,7 +552,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7kdn6",
@@ -543,7 +572,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp74zpg",
@@ -562,7 +592,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp78cpw",
@@ -581,7 +612,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7xlyy",
@@ -600,7 +632,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp74w10",
@@ -619,7 +652,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp777zy",
@@ -638,7 +672,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7h9z7",
@@ -657,7 +692,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7t8u5",
@@ -676,7 +712,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7aqeu",
@@ -695,7 +732,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7mjkw",
@@ -714,7 +752,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp756mc",
@@ -733,7 +772,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7avdq",
@@ -752,7 +792,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7bu83",
@@ -771,7 +812,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp72szq",
@@ -790,7 +832,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7ktwy",
@@ -809,7 +852,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7ge9i",
@@ -828,7 +872,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7keup",
@@ -847,7 +892,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7o1s6",
@@ -866,7 +912,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7tpnz",
@@ -885,7 +932,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7m3tb",
@@ -904,7 +952,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7zar0",
@@ -923,7 +972,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7t0ow",
@@ -942,7 +992,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp77i27",
@@ -961,7 +1012,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp707oa",
@@ -980,7 +1032,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7exqd",
@@ -999,7 +1052,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7shk0",
@@ -1018,7 +1072,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7x6ui",
@@ -1037,7 +1092,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7owi1",
@@ -1056,7 +1112,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7a9zq",
@@ -1075,7 +1132,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7qx3h",
@@ -1094,7 +1152,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp78kq9",
@@ -1113,7 +1172,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7huvn",
@@ -1132,7 +1192,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7rpqo",
@@ -1151,7 +1212,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7ef04",
@@ -1170,7 +1232,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7o4ar",
@@ -1189,7 +1252,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7g00x",
@@ -1208,7 +1272,8 @@
       ],
       "fromPack": "0603 电阻包",
       "packPrice": 8.38,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7yos3",
@@ -1227,7 +1292,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7npbz",
@@ -1246,7 +1312,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7m9df",
@@ -1265,7 +1332,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7bhul",
@@ -1284,7 +1352,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp712t4",
@@ -1303,7 +1372,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7fxas",
@@ -1322,7 +1392,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7l2g0",
@@ -1341,7 +1412,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7f5bt",
@@ -1360,7 +1432,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7r5fq",
@@ -1379,7 +1452,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7mra9",
@@ -1398,7 +1472,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp79ypv",
@@ -1417,7 +1492,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp72dxz",
@@ -1436,7 +1512,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7kd8s",
@@ -1455,7 +1532,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7ubq5",
@@ -1474,7 +1552,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp77cqt",
@@ -1493,7 +1572,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7z6fl",
@@ -1512,7 +1592,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7807c",
@@ -1531,7 +1612,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7qpp7",
@@ -1550,7 +1632,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7rku7",
@@ -1569,7 +1652,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp771l1",
@@ -1588,7 +1672,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7ulj0",
@@ -1607,7 +1692,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7gx05",
@@ -1626,7 +1712,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7l5jg",
@@ -1645,7 +1732,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7lss0",
@@ -1664,7 +1752,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp78hrm",
@@ -1683,7 +1772,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7ola0",
@@ -1702,7 +1792,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7xayb",
@@ -1721,7 +1812,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7cdji",
@@ -1740,7 +1832,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7bwwx",
@@ -1759,7 +1852,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp76ez4",
@@ -1778,7 +1872,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7vsub",
@@ -1797,7 +1892,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7chep",
@@ -1816,7 +1912,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp73zoe",
@@ -1835,7 +1932,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7qr3r",
@@ -1854,7 +1952,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp78rui",
@@ -1873,7 +1972,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7e0vh",
@@ -1892,7 +1992,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7n5zp",
@@ -1911,7 +2012,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7wugr",
@@ -1930,7 +2032,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7pzsa",
@@ -1949,7 +2052,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp78shi",
@@ -1968,7 +2072,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7ka8b",
@@ -1987,7 +2092,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7t0r0",
@@ -2006,7 +2112,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7n58f",
@@ -2025,7 +2132,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7mnoj",
@@ -2044,7 +2152,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7uszr",
@@ -2063,7 +2172,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7abl1",
@@ -2082,7 +2192,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7ocvl",
@@ -2101,7 +2212,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7jqo3",
@@ -2120,7 +2232,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp76ohi",
@@ -2139,7 +2252,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp78yu8",
@@ -2158,7 +2272,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7n73n",
@@ -2177,7 +2292,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp766sb",
@@ -2196,7 +2312,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7m8oe",
@@ -2215,7 +2332,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7cmjx",
@@ -2234,7 +2352,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7z12s",
@@ -2253,7 +2372,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7x95d",
@@ -2272,7 +2392,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7x35v",
@@ -2291,7 +2412,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp70voa",
@@ -2310,7 +2432,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7sf7v",
@@ -2329,7 +2452,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7f7m9",
@@ -2348,7 +2472,8 @@
       ],
       "fromPack": "0805 电阻包",
       "packPrice": 12.27,
-      "packSpecCount": 60
+      "packSpecCount": 60,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7rsiu",
@@ -2367,7 +2492,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7yw3u",
@@ -2386,7 +2512,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7kvvj",
@@ -2405,7 +2532,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp783yn",
@@ -2424,7 +2552,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7o7vj",
@@ -2443,7 +2572,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7563l",
@@ -2462,7 +2592,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7wd8p",
@@ -2481,7 +2612,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7zjxb",
@@ -2500,7 +2632,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7s53s",
@@ -2519,7 +2652,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp795b8",
@@ -2538,7 +2672,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7ulzq",
@@ -2557,7 +2692,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp70kwb",
@@ -2576,7 +2712,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7ifr9",
@@ -2595,7 +2732,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7bl7d",
@@ -2614,7 +2752,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7ky2b",
@@ -2633,7 +2772,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7jls4",
@@ -2652,7 +2792,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp732qj",
@@ -2671,7 +2812,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp75wp2",
@@ -2690,7 +2832,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7ihcd",
@@ -2709,7 +2852,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7winq",
@@ -2728,7 +2872,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7576g",
@@ -2747,7 +2892,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp76skg",
@@ -2766,7 +2912,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7jh9j",
@@ -2785,7 +2932,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp731b9",
@@ -2804,7 +2952,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7eaby",
@@ -2823,7 +2972,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp77621",
@@ -2842,7 +2992,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7q7y7",
@@ -2861,7 +3012,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7hot0",
@@ -2880,7 +3032,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7v9z3",
@@ -2899,7 +3052,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7zrl7",
@@ -2918,7 +3072,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp76k54",
@@ -2937,7 +3092,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7tnhx",
@@ -2956,7 +3112,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7qd86",
@@ -2975,7 +3132,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7m3m0",
@@ -2994,7 +3152,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7a100",
@@ -3013,7 +3172,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp75fit",
@@ -3032,7 +3192,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7y5pm",
@@ -3051,7 +3212,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7vmdn",
@@ -3070,7 +3232,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7fji8",
@@ -3089,7 +3252,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7ot1a",
@@ -3108,7 +3272,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7sjkl",
@@ -3127,7 +3292,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7ae7t",
@@ -3146,7 +3312,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7gszk",
@@ -3165,7 +3332,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7bvbq",
@@ -3184,7 +3352,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp74pvi",
@@ -3203,7 +3372,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7xmvt",
@@ -3222,7 +3392,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7ukvh",
@@ -3241,7 +3412,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7hz2j",
@@ -3260,7 +3432,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7wumo",
@@ -3279,7 +3452,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp72p6j",
@@ -3298,7 +3472,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7jc4x",
@@ -3317,7 +3492,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7pvoo",
@@ -3336,7 +3512,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp73gh8",
@@ -3355,7 +3532,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7cslt",
@@ -3374,7 +3552,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp784ga",
@@ -3393,7 +3572,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp70h57",
@@ -3412,7 +3592,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7gmf3",
@@ -3431,7 +3612,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7hwdt",
@@ -3450,7 +3632,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp78bkc",
@@ -3469,7 +3652,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7mohx",
@@ -3488,7 +3672,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7rr44",
@@ -3507,7 +3692,8 @@
       ],
       "fromPack": "0603 电容包",
       "packPrice": 13.49,
-      "packSpecCount": 61
+      "packSpecCount": 61,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7llq8",
@@ -3521,7 +3707,8 @@
       "note": "476M=47uF，M=±20%",
       "tags": [
         "在用"
-      ]
+      ],
+      "location": ""
     },
     {
       "id": "i_mr33dkp7oeng",
@@ -3535,7 +3722,8 @@
       "note": "",
       "tags": [
         "在用"
-      ]
+      ],
+      "location": ""
     },
     {
       "id": "i_mr33dkp7z4ju",
@@ -3549,7 +3737,8 @@
       "note": "绕线功率电感",
       "tags": [
         "在用"
-      ]
+      ],
+      "location": ""
     },
     {
       "id": "i_mr33dkp72xx7",
@@ -3563,7 +3752,8 @@
       "note": "TVS 二极管 12V，CA=双向",
       "tags": [
         "在用"
-      ]
+      ],
+      "location": ""
     },
     {
       "id": "i_mr33dkp7duhe",
@@ -3582,7 +3772,8 @@
       ],
       "fromPack": "贴片轻触开关包",
       "packPrice": 16.8,
-      "packSpecCount": 10
+      "packSpecCount": 10,
+      "location": ""
     },
     {
       "id": "i_mr33dkp711x7",
@@ -3601,7 +3792,8 @@
       ],
       "fromPack": "贴片轻触开关包",
       "packPrice": 16.8,
-      "packSpecCount": 10
+      "packSpecCount": 10,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7ngdh",
@@ -3620,7 +3812,8 @@
       ],
       "fromPack": "贴片轻触开关包",
       "packPrice": 16.8,
-      "packSpecCount": 10
+      "packSpecCount": 10,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7qhy1",
@@ -3639,7 +3832,8 @@
       ],
       "fromPack": "贴片轻触开关包",
       "packPrice": 16.8,
-      "packSpecCount": 10
+      "packSpecCount": 10,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7lb8j",
@@ -3658,7 +3852,8 @@
       ],
       "fromPack": "贴片轻触开关包",
       "packPrice": 16.8,
-      "packSpecCount": 10
+      "packSpecCount": 10,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7ofjm",
@@ -3677,7 +3872,8 @@
       ],
       "fromPack": "贴片轻触开关包",
       "packPrice": 16.8,
-      "packSpecCount": 10
+      "packSpecCount": 10,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7hirr",
@@ -3696,7 +3892,8 @@
       ],
       "fromPack": "贴片轻触开关包",
       "packPrice": 16.8,
-      "packSpecCount": 10
+      "packSpecCount": 10,
+      "location": ""
     },
     {
       "id": "i_mr33dkp78s99",
@@ -3715,7 +3912,8 @@
       ],
       "fromPack": "贴片轻触开关包",
       "packPrice": 16.8,
-      "packSpecCount": 10
+      "packSpecCount": 10,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7tq95",
@@ -3734,7 +3932,8 @@
       ],
       "fromPack": "贴片轻触开关包",
       "packPrice": 16.8,
-      "packSpecCount": 10
+      "packSpecCount": 10,
+      "location": ""
     },
     {
       "id": "i_mr33dkp73b9r",
@@ -3753,7 +3952,8 @@
       ],
       "fromPack": "贴片轻触开关包",
       "packPrice": 16.8,
-      "packSpecCount": 10
+      "packSpecCount": 10,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7pl16",
@@ -3767,7 +3967,8 @@
       "note": "AMASS 电池连接器",
       "tags": [
         "在用"
-      ]
+      ],
+      "location": ""
     },
     {
       "id": "i_mr33dkp74upv",
@@ -3781,7 +3982,8 @@
       "note": "⚠️ 2.0mm 小 DC 孔，不是 5.5×2.1mm",
       "tags": [
         "在用"
-      ]
+      ],
+      "location": ""
     },
     {
       "id": "i_mr33dkp7ht3c",
@@ -3795,7 +3997,8 @@
       "note": "ESP32 模组只有 IPEX 座，天线另配",
       "tags": [
         "在用"
-      ]
+      ],
+      "location": ""
     },
     {
       "id": "i_mr33dkp7a98h",
@@ -3809,7 +4012,8 @@
       "note": "需配合外壳尺寸",
       "tags": [
         "在用"
-      ]
+      ],
+      "location": ""
     },
     {
       "id": "i_mr33dkp7tuel",
@@ -3828,7 +4032,8 @@
       ],
       "fromPack": "M3 螺丝包",
       "packPrice": 9.63,
-      "packSpecCount": 1
+      "packSpecCount": 1,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7hiyw",
@@ -3847,7 +4052,8 @@
       ],
       "fromPack": "M3 铜螺母包",
       "packPrice": 8,
-      "packSpecCount": 1
+      "packSpecCount": 1,
+      "location": ""
     },
     {
       "id": "i_mr33dkp7abky",
@@ -3861,7 +4067,8 @@
       "note": "DELL 服务器电源",
       "tags": [
         "在用"
-      ]
+      ],
+      "location": ""
     }
   ],
   "projects": [
@@ -3880,7 +4087,8 @@
           "package": "WROOM-1",
           "quantity": 1,
           "status": "已购",
-          "note": "带 IPEX 座不带天线，需另配"
+          "note": "带 IPEX 座不带天线，需另配",
+          "id": "b_mtzm9a5tp7f3"
         },
         {
           "refDes": "U3",
@@ -3890,7 +4098,8 @@
           "package": "SOT-23-6",
           "quantity": 1,
           "status": "待购",
-          "note": "MT1470 停产，MT2492 替代，不可直接焊需改电路"
+          "note": "MT1470 停产，MT2492 替代，不可直接焊需改电路",
+          "id": "b_mtzm9a5tucw8"
         },
         {
           "refDes": "U1",
@@ -3900,7 +4109,8 @@
           "package": "10114587-001LF",
           "quantity": 1,
           "status": "待购",
-          "note": "DELL 取电接口，最难找，咸鱼搜拆机件"
+          "note": "DELL 取电接口，最难找，咸鱼搜拆机件",
+          "id": "b_mtzm9a5tojh9"
         },
         {
           "refDes": "U4,U5,U6",
@@ -3910,7 +4120,8 @@
           "package": "CONN-TH_XT60",
           "quantity": 3,
           "status": "已购",
-          "note": "AMASS"
+          "note": "AMASS",
+          "id": "b_mtzm9a5t7uuj"
         },
         {
           "refDes": "DC1~DC4",
@@ -3920,7 +4131,8 @@
           "package": "DC-IN-TH",
           "quantity": 4,
           "status": "已购",
-          "note": "⚠️ 2.0mm 小孔"
+          "note": "⚠️ 2.0mm 小孔",
+          "id": "b_mtzm9a5tudi6"
         },
         {
           "refDes": "S1,S2",
@@ -3930,7 +4142,8 @@
           "package": "3.9×3.0mm",
           "quantity": 2,
           "status": "已购",
-          "note": "轻触开关 3×4mm"
+          "note": "轻触开关 3×4mm",
+          "id": "b_mtzm9a5tp2ac"
         },
         {
           "refDes": "Q1,Q2",
@@ -3940,7 +4153,8 @@
           "package": "SOT-23-3",
           "quantity": 2,
           "status": "已有",
-          "note": "贴片三极管"
+          "note": "贴片三极管",
+          "id": "b_mtzm9a5tei0u"
         },
         {
           "refDes": "D1",
@@ -3950,7 +4164,8 @@
           "package": "SMA",
           "quantity": 1,
           "status": "已购",
-          "note": "TVS 双向 12V"
+          "note": "TVS 双向 12V",
+          "id": "b_mtzm9a5td94v"
         },
         {
           "refDes": "R7",
@@ -3960,7 +4175,8 @@
           "package": "0603",
           "quantity": 1,
           "status": "已有",
-          "note": "被 0603 电阻包覆盖"
+          "note": "被 0603 电阻包覆盖",
+          "id": "b_mtzm9a5t7wja"
         },
         {
           "refDes": "R6",
@@ -3970,7 +4186,8 @@
           "package": "0603",
           "quantity": 1,
           "status": "已有",
-          "note": "被 0603 电阻包覆盖"
+          "note": "被 0603 电阻包覆盖",
+          "id": "b_mtzm9a5t02q9"
         },
         {
           "refDes": "R8,R9",
@@ -3980,7 +4197,8 @@
           "package": "0603",
           "quantity": 2,
           "status": "已有",
-          "note": "被 0603 电阻包覆盖"
+          "note": "被 0603 电阻包覆盖",
+          "id": "b_mtzm9a5tn3ot"
         },
         {
           "refDes": "R1",
@@ -3990,7 +4208,8 @@
           "package": "0603",
           "quantity": 1,
           "status": "已有",
-          "note": "被 0603 电阻包覆盖"
+          "note": "被 0603 电阻包覆盖",
+          "id": "b_mtzm9a5tcw4g"
         },
         {
           "refDes": "R4",
@@ -4000,7 +4219,8 @@
           "package": "0603",
           "quantity": 1,
           "status": "已有",
-          "note": "被 0603 电阻包覆盖"
+          "note": "被 0603 电阻包覆盖",
+          "id": "b_mtzm9a5tjksl"
         },
         {
           "refDes": "R11",
@@ -4010,7 +4230,8 @@
           "package": "0603",
           "quantity": 1,
           "status": "已有",
-          "note": "被 0603 电阻包覆盖"
+          "note": "被 0603 电阻包覆盖",
+          "id": "b_mtzm9a5tu4iq"
         },
         {
           "refDes": "R12",
@@ -4020,7 +4241,8 @@
           "package": "0603",
           "quantity": 1,
           "status": "已有",
-          "note": "被 0603 电阻包覆盖"
+          "note": "被 0603 电阻包覆盖",
+          "id": "b_mtzm9a5t8vwv"
         },
         {
           "refDes": "U7",
@@ -4030,7 +4252,8 @@
           "package": "0603",
           "quantity": 1,
           "status": "待购",
-          "note": "60V 0.1Ω 合金检流电阻，太贵可不焊"
+          "note": "60V 0.1Ω 合金检流电阻，太贵可不焊",
+          "id": "b_mtzm9a5tugcl"
         },
         {
           "refDes": "C1,C2,C7",
@@ -4040,7 +4263,8 @@
           "package": "0603",
           "quantity": 3,
           "status": "已有",
-          "note": "被 0603 电容包覆盖"
+          "note": "被 0603 电容包覆盖",
+          "id": "b_mtzm9a5tn9l2"
         },
         {
           "refDes": "C3,C6",
@@ -4050,7 +4274,8 @@
           "package": "0603",
           "quantity": 2,
           "status": "已有",
-          "note": "被 0603 电容包覆盖"
+          "note": "被 0603 电容包覆盖",
+          "id": "b_mtzm9a5t7236"
         },
         {
           "refDes": "C8",
@@ -4060,7 +4285,8 @@
           "package": "0603",
           "quantity": 1,
           "status": "已有",
-          "note": "被 0603 电容包覆盖"
+          "note": "被 0603 电容包覆盖",
+          "id": "b_mtzm9a5tnbxf"
         },
         {
           "refDes": "C5",
@@ -4070,7 +4296,8 @@
           "package": "0805",
           "quantity": 1,
           "status": "已购",
-          "note": "0805 封装"
+          "note": "0805 封装",
+          "id": "b_mtzm9a5tnder"
         },
         {
           "refDes": "C4",
@@ -4080,7 +4307,8 @@
           "package": "0805",
           "quantity": 1,
           "status": "已购",
-          "note": "476M，选 10V/16V"
+          "note": "476M，选 10V/16V",
+          "id": "b_mtzm9a5tb1zq"
         },
         {
           "refDes": "L1",
@@ -4090,7 +4318,8 @@
           "package": "3×3mm",
           "quantity": 1,
           "status": "已购",
-          "note": "贴片功率电感"
+          "note": "贴片功率电感",
+          "id": "b_mtzm9a5t3gph"
         },
         {
           "refDes": "OLED",
@@ -4100,7 +4329,8 @@
           "package": "12864",
           "quantity": 1,
           "status": "待购",
-          "note": "4针，需配合外壳尺寸"
+          "note": "4针，需配合外壳尺寸",
+          "id": "b_mtzm9a5t7kj9"
         },
         {
           "refDes": "螺丝",
@@ -4110,7 +4340,8 @@
           "package": "M3",
           "quantity": 20,
           "status": "已购",
-          "note": "已买 500 颗"
+          "note": "已买 500 颗",
+          "id": "b_mtzm9a5t23pm"
         },
         {
           "refDes": "螺母",
@@ -4120,7 +4351,8 @@
           "package": "M3",
           "quantity": 20,
           "status": "已购",
-          "note": "已买 100 个"
+          "note": "已买 100 个",
+          "id": "b_mtzm9a5tdxe6"
         },
         {
           "refDes": "UART",
@@ -4130,7 +4362,8 @@
           "package": "-",
           "quantity": 0,
           "status": "排除",
-          "note": "作者说明不需要"
+          "note": "作者说明不需要",
+          "id": "b_mtzm9a5t02g8"
         },
         {
           "refDes": "OLED座",
@@ -4140,7 +4373,8 @@
           "package": "-",
           "quantity": 0,
           "status": "排除",
-          "note": "作者说明不需要"
+          "note": "作者说明不需要",
+          "id": "b_mtzm9a5tzaqq"
         },
         {
           "refDes": "SCREW1~4",
@@ -4150,10 +4384,13 @@
           "package": "-",
           "quantity": 0,
           "status": "排除",
-          "note": "已排除"
+          "note": "已排除",
+          "id": "b_mtzm9a5tl1bk"
         }
       ]
     }
   ],
-  "revision": 10
+  "movements": [],
+  "revision": 15,
+  "schema_version": 1
 }

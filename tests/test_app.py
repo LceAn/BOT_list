@@ -195,6 +195,28 @@ class AppTestCase(unittest.TestCase):
         self.assertEqual(self.client.get("/api/backups/data-99999999-000000.json").status_code, 404)
         self.assertEqual(self.client.get("/api/backups/daily-99999999.json").status_code, 404)
 
+    def test_backup_created_at_comes_from_filename(self):
+        """mtime 是数据时间，两份备份指向同一份数据时 mtime 相同、无法分辨。
+
+        列表必须给出文件名里的备份时刻（created_at），并据此排序。
+        """
+        self.client.post("/api/data", json={"inventory": self.state["inventory"],
+                                            "projects": [], "force": True})
+        lst = self.client.get("/api/backups").get_json()
+        for b in lst:
+            self.assertIn("created_at", b)
+            self.assertRegex(b["created_at"], r"^\d{4}-\d{2}-\d{2}( \d{2}:\d{2}:\d{2}(\.\d{3})?)?$")
+        point = next(x for x in lst if x["kind"] == "point")
+        # 文件名 data-YYYYMMDD-HHMMSS-mmm.json → created_at 应与之逐位对应
+        stamp = point["name"][len("data-"):-len(".json")]
+        self.assertTrue(point["created_at"].startswith(f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}"))
+        self.assertIn(f"{stamp[9:11]}:{stamp[11:13]}:{stamp[13:15]}", point["created_at"])
+        self.assertTrue(point["created_at"].endswith("." + stamp[16:]))  # -mmm → .mmm
+        self.assertEqual(app_module.backup_created_at("data-20261016-204843-282.json"),
+                         "2026-10-16 20:48:43.282")
+        self.assertEqual(app_module.backup_created_at("daily-20261016.json"), "2026-10-16")
+        self.assertIsNone(app_module.backup_created_at("nonsense.json"))
+
     def test_corrupt_file_falls_back_to_bak(self):
         self.client.post("/api/data", json={"inventory": self.state["inventory"],
                                             "projects": [], "force": True})

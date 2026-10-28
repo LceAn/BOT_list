@@ -45,6 +45,10 @@ MAX_DAILY_BACKUPS = int(os.environ.get("BOTLIST_MAX_DAILY_BACKUPS", "30"))
 BACKUP_MIN_INTERVAL = float(os.environ.get("BOTLIST_BACKUP_MIN_SECS", "60"))
 # 白名单：时间点备份（带毫秒，兼容旧的秒级命名）+ 每日备份。防路径穿越。
 BACKUP_NAME_RE = re.compile(r"^(?:data-\d{8}-\d{6}(?:-\d{3})?|daily-\d{8})\.json$")
+# 从文件名里取备份创建时间（分组 1~7 为时间点备份，8~10 为每日快照）
+BACKUP_STAMP_RE = re.compile(
+    r"^(?:data-(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})(\d{2})(?:-(\d{3}))?"
+    r"|daily-(\d{4})(\d{2})(\d{2}))\.json$")
 MAX_INVENTORY_ITEMS = int(os.environ.get("BOTLIST_MAX_ITEMS", "50000"))  # 条数上限护栏
 SCHEMA_VERSION = 1               # 当前数据结构版本，用于将来做数据迁移
 
@@ -227,6 +231,23 @@ def _fsync_dir(path):
         pass
     finally:
         os.close(dfd)
+
+
+def backup_created_at(name):
+    """从文件名解析「备份动作发生的时刻」。
+
+    文件的 mtime 是「这份数据最后写入的时间」——备份用 shutil.copy2 复制，
+    会保留源文件的 mtime。时间点备份与当日快照经常指向同一份数据，
+    两者 mtime 完全相同，只按 mtime 展示会得到两行一模一样、无法分辨的记录。
+    """
+    m = BACKUP_STAMP_RE.match(name)
+    if not m:
+        return None
+    if m.group(1):
+        stamp = (f"{m.group(1)}-{m.group(2)}-{m.group(3)} "
+                 f"{m.group(4)}:{m.group(5)}:{m.group(6)}")
+        return f"{stamp}.{m.group(7)}" if m.group(7) else stamp
+    return f"{m.group(8)}-{m.group(9)}-{m.group(10)}"
 
 
 def _atomic_write(payload: str):
@@ -534,16 +555,22 @@ def api_git_commit():
 
 @app.get("/api/backups")
 def api_backup_list():
-    """列出全部备份（新→旧）：时间点备份 + 每日备份，含每份的修订号和条目数。"""
+    """列出全部备份（新→旧）：时间点备份 + 每日备份，含每份的修订号和条目数。
+
+    created_at 来自文件名（备份时刻），saved_at 来自 mtime（数据最后写入时刻），
+    两者语义不同，前端按 created_at 展示与排序才能分辨同一天的多份备份。
+    """
     out = []
     if BACKUP_DIR.exists():
         entries = []
         for p in BACKUP_DIR.glob("*.json"):
             try:
-                entries.append((p.stat().st_mtime, p))
+                mtime = p.stat().st_mtime
             except OSError:
                 continue
-        for _mtime, p in sorted(entries, reverse=True):
+            created = backup_created_at(p.name) or datetime.fromtimestamp(mtime).strftime("%Y-%m-%d %H:%M:%S")
+            entries.append((created, mtime, p))
+        for created, mtime, p in sorted(entries, key=lambda e: (e[0], e[1]), reverse=True):
             try:
                 st = p.stat()
                 data = _load_json_file(p)
@@ -554,7 +581,8 @@ def api_backup_list():
             out.append({
                 "name": p.name,
                 "kind": "daily" if p.name.startswith("daily-") else "point",
-                "saved_at": datetime.fromtimestamp(st.st_mtime).strftime("%Y-%m-%d %H:%M:%S"),
+                "created_at": created,
+                "saved_at": datetime.fromtimestamp(mtime).strftime("%Y-%m-%d %H:%M:%S"),
                 "size": st.st_size,
                 "revision": int(data.get("revision") or 0),
                 "inventory": len(data["inventory"]),

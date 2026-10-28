@@ -19,10 +19,6 @@ jobs:
       - name: 后端测试
         run: python -m unittest discover -s tests -v
       - name: 前端语法检查
-        run: |
-          python - <<'EOF'
-          import re, subprocess, sys
-          js = open("static/app.js", encoding="utf-8").read()
-          p = subprocess.run(["node", "--check", "/dev/stdin"], input=js, text=True)
-          sys.exit(p.returncode)
-          EOF
+        # 直接读文件：原先用 node --check /dev/stdin，node 会把 /dev/stdin
+        # 解析成 /proc/<pid>/fd/pipe:[..] 而报 ENOENT，导致这一步永远失败。
+        run: node --check static/app.js

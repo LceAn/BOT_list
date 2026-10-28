@@ -30,6 +30,10 @@ const STATUS_BADGE = {"已购":"badge-green","已有":"badge-blue","待购":"bad
 const STATUS_SEL = {"已购":"s-done","已有":"s-have","待购":"s-pending","排除":"s-excluded"};   // 下拉框配色
 const STATUS_ROW = {"已购":"row-done","已有":"row-have","待购":"row-pending","排除":"row-excluded"}; // 整行色条
 
+/* 产品身份：标品 / 宣传场景只需改这里。
+   home 填仓库或官网地址后，设置页「关于」会出现入口按钮；留空则不显示。 */
+const PRODUCT={name:"BOT_list",tagline:"元器件工作台",version:"1.0.0",home:"https://github.com/LceAn/BOT_list"};
+
 /* Lightweight icon helper. Icons live in the SVG sprite in index.html. */
 function icon(name, cls=""){
   return `<svg class="icon ${cls}" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
@@ -396,6 +400,10 @@ function showTokenModal(){
   setModal(`
     <div class="modal-head"><h3>🔑 需要访问令牌</h3><button class="btn btn-ghost btn-sm" onclick="closeModal()">✕</button></div>
     <div class="modal-body">
+      <div class="token-hero">
+        <span class="brand-mark"><svg class="icon"><use href="#i-cpu"></use></svg></span>
+        <div><strong>${h(PRODUCT.name)}</strong><small>${h(PRODUCT.tagline)} · 受令牌保护</small></div>
+      </div>
       <div class="field"><label>访问令牌</label><input id="f_token" type="password" placeholder="服务器启动时设置的 --token" autocomplete="off"></div>
       <p style="font-size:11.5px;color:var(--text-3)">这台服务器启用了令牌鉴权。令牌只保存在本机浏览器，输入后自动重新加载。</p>
     </div>
@@ -438,7 +446,7 @@ function applyTheme(){
   const dark = pref === "dark" || (pref === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
   document.documentElement.classList.toggle("theme-dark", dark);
   const themeMeta=document.querySelector('meta[name="theme-color"]');
-  if(themeMeta) themeMeta.content=dark?"#151923":"#ffffff";
+  if(themeMeta) themeMeta.content=dark?"#0a0e19":"#f1f3f8";
   const btn = document.getElementById("themeBtn");
   if(btn){
     btn.innerHTML = icon("moon");
@@ -1177,7 +1185,7 @@ function invCardHtml(i){
 
 // 库存卡片视图（扁平结构：每个规格都是独立卡片，按类别分组）
 function renderInvCards(filtered){
-  if(!filtered.length) return '<div class="empty"><div class="ico">🗃</div><div class="ttl">没有匹配的元器件</div><div class="desc">调整筛选或添加新元器件</div></div>';
+  if(!filtered.length) return '<div class="empty"><div class="ico">🗃</div><div class="ttl">没有匹配的元器件</div><div class="desc">调整筛选或添加新元器件</div><div class="empty-actions"><button class="btn" onclick="setInvFilter(\'cat\',\'all\');setInvFilter(\'status\',\'all\');setInvFilter(\'pkg\',\'all\');setInvFilter(\'location\',\'all\')">清除筛选</button><button class="btn btn-primary" onclick="openInventoryModal()">+ 添加元器件</button></div></div>';
   const sortBySpec=(a,b)=>{
     const pa=a.fromPack||"", pb=b.fromPack||"";
     if(pa!==pb) return pa.localeCompare(pb);
@@ -1248,7 +1256,7 @@ function packCardHtml(name, items){
 }
 
 function renderInvDevices(filtered){
-  if(!filtered.length) return '<div class="empty"><div class="ico">🗃</div><div class="ttl">没有匹配的元器件</div><div class="desc">调整筛选或添加新元器件</div></div>';
+  if(!filtered.length) return '<div class="empty"><div class="ico">🗃</div><div class="ttl">没有匹配的元器件</div><div class="desc">调整筛选或添加新元器件</div><div class="empty-actions"><button class="btn" onclick="setInvFilter(\'cat\',\'all\');setInvFilter(\'status\',\'all\');setInvFilter(\'pkg\',\'all\');setInvFilter(\'location\',\'all\')">清除筛选</button><button class="btn btn-primary" onclick="openInventoryModal()">+ 添加元器件</button></div></div>';
 
   const loose=filtered.filter(i=>!i.fromPack);
   const packItems=filtered.filter(i=>i.fromPack);
@@ -1290,7 +1298,7 @@ function togglePack(name){
 
 // 库存表格（强化状态）
 function renderInvTable(filtered){
-  if(!filtered.length) return '<div class="empty"><div class="ico">🗃</div><div class="ttl">没有匹配的元器件</div><div class="desc">调整筛选或添加新元器件</div></div>';
+  if(!filtered.length) return '<div class="empty"><div class="ico">🗃</div><div class="ttl">没有匹配的元器件</div><div class="desc">调整筛选或添加新元器件</div><div class="empty-actions"><button class="btn" onclick="setInvFilter(\'cat\',\'all\');setInvFilter(\'status\',\'all\');setInvFilter(\'pkg\',\'all\');setInvFilter(\'location\',\'all\')">清除筛选</button><button class="btn btn-primary" onclick="openInventoryModal()">+ 添加元器件</button></div></div>';
   // 按类别分组
   const grouped={};
   filtered.forEach(i=>{ (grouped[i.category]||(grouped[i.category]=[])).push(i); });
@@ -1654,7 +1662,7 @@ function renderSearch(q){
     ${bomHits.length?`<div class="panel"><div class="panel-head"><h2>BOM 匹配</h2><span class="tag-count">${bomHits.length} 项</span></div><div class="panel-body no-pad"><div class="tbl-wrap"><table class="tbl">
       <thead><tr><th>位号</th><th>名称</th><th>项目</th><th>状态</th></tr></thead>
       <tbody>${bomRows}</tbody></table></div></div></div>`:""}
-    ${!invHits.length&&!bomHits.length?`<div class="empty"><div class="ico">🔍</div><div class="ttl">没有匹配结果</div><div class="desc">试试组合关键词，如 "0603 10k" 或 "ESP32"</div></div>`:""}
+    ${!invHits.length&&!bomHits.length?`<div class="empty"><div class="ico">🔍</div><div class="ttl">没有匹配结果</div><div class="desc">试试组合关键词，如 "0603 10k" 或 "ESP32"</div><div class="empty-actions"><button class="btn" onclick="searchFor('')">清空搜索</button></div></div>`:""}
   `;
 }
 
@@ -1909,6 +1917,18 @@ function settingsAboutPanel(){
   ];
   return `
     <div class="panel">
+      <div class="panel-body">
+        <div class="about-brand">
+          <span class="brand-mark"><svg class="icon"><use href="#i-cpu"></use></svg></span>
+          <div class="about-brand-copy">
+            <strong>${h(PRODUCT.name)} <span class="ver">v${h(PRODUCT.version)}</span></strong>
+            <span>自托管的元器件库存与项目 BOM 看板 · 数据完全归自己所有</span>
+          </div>
+          ${PRODUCT.home?`<a class="btn" href="${h(PRODUCT.home)}" target="_blank" rel="noopener">${icon("copy")}项目主页 ↗</a>`:""}
+        </div>
+      </div>
+    </div>
+    <div class="panel">
       <div class="panel-head"><h2>键盘与操作</h2></div>
       <div class="panel-body">
         <div class="kbd-list">${rows.map(([k,d])=>
@@ -1919,7 +1939,7 @@ function settingsAboutPanel(){
       <div class="panel-head"><h2>关于</h2></div>
       <div class="panel-body">
         <div class="about-lines">
-          <div><span>应用</span><strong>BOT_list · 元器件库存看板</strong></div>
+          <div><span>应用</span><strong>${h(PRODUCT.name)} · 元器件库存看板</strong></div>
           <div><span>存储</span><strong>Flask 服务端 data.json · 乐观锁 + 两级备份</strong></div>
           <div><span>当前数据量</span><strong>${state.inventory.length} 个规格 · ${state.projects.length} 个项目 · ${state.movements.length} 笔流水</strong></div>
         </div>
@@ -2659,7 +2679,14 @@ document.addEventListener("keydown",e=>{
  * ============================================================ */
 (async function init(){
   document.getElementById("main").innerHTML =
-    '<div class="empty"><div class="ico">⏳</div><div class="ttl">正在从服务器加载数据…</div></div>';
+    `<div class="boot">
+      <div class="boot-brand"><span class="brand-mark"><svg class="icon"><use href="#i-cpu"></use></svg></span>
+        <strong>${h(PRODUCT.name)}</strong><span>${h(PRODUCT.tagline)}</span></div>
+      <div class="sk-grid">${'<div class="sk sk-card"></div>'.repeat(4)}</div>
+      <div class="sk sk-line w30"></div>
+      <div class="sk sk-panel"></div>
+      <div class="sk sk-panel short"></div>
+    </div>`;
   try{
     await fetchState();
     serverOk = true;
@@ -2673,6 +2700,11 @@ document.addEventListener("keydown",e=>{
     toast("⚠️ 无法连接服务器，当前显示内置初始数据，改动不会保存");
   }
   if(!state.currentProjectId && state.projects[0]) state.currentProjectId = state.projects[0].id;
+  // 顶栏品牌与 PRODUCT 常量对齐（标品改名只动一处）
+  const brandEl=document.querySelector(".brand-copy strong");
+  if(brandEl) brandEl.textContent=PRODUCT.name;
+  const tagEl=document.querySelector(".brand-copy small");
+  if(tagEl) tagEl.textContent=PRODUCT.tagline;
   applyTheme();
   render();
   updateFooter();

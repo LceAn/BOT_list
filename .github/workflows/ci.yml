@@ -9,10 +9,10 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # 锁定版本，避免 latest 迁移带来环境漂移
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: 安装依赖
@@ -25,13 +25,13 @@ jobs:
         run: node --check static/app.js
 
   ui:
-    runs-on: ubuntu-latest   # runner 预装 Google Chrome（/usr/bin/google-chrome）
+    runs-on: ubuntu-24.04   # runner 预装 Google Chrome（/usr/bin/google-chrome）
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"   # 需要 ≥22 的内置 WebSocket / fetch
       - name: 安装依赖

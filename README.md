@@ -9,7 +9,7 @@
 [![CI](https://github.com/LceAn/BOT_list/actions/workflows/ci.yml/badge.svg)](https://github.com/LceAn/BOT_list/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
-![Tests](https://img.shields.io/badge/tests-38%20backend%20%2B%2056%20UI-brightgreen)
+![Tests](https://img.shields.io/badge/tests-38%20backend%20%2B%2064%20UI-brightgreen)
 ![No build](https://img.shields.io/badge/frontend-vanilla%20JS%20·%20no%20build-orange)
 
 **[快速开始](#-快速开始) · [功能总览](#-功能总览) · [截图](#-截图) · [部署](#-长期运行) · [参与贡献](#-参与贡献)**
@@ -59,6 +59,7 @@
 - 🔑 可选令牌鉴权：共享网络下加 `--token` 保护数据接口
 
 **体验**
+- ⌘K 命令面板：视图、项目、高频操作与元器件模糊直达，键盘完整（↑↓ / ⏎ / Esc）
 - 🌗 深色 / 浅色主题，跟随系统或手动固定
 - 🔍 全局搜索：名称 / 型号 / 封装 / 位置 / 备注，组合关键词（`0603 10k`），`/` 快速聚焦，命中高亮
 - 📱 响应式：窄屏自适应布局，保存 / 离线 / 冲突状态始终可见
@@ -107,7 +108,7 @@ python3 app.py --host 0.0.0.0 --token 你的口令                # 局域网 + 
 
 ```bash
 python3 -m unittest discover -s tests -v   # 后端 38 项：乐观锁 / 备份 / 数据回退 / 令牌 / 容量护栏 / fsync 等
-node tests/run_ui_tests.js                 # 前端 56 项：自动起隔离服务 + headless Chrome（需 Node ≥ 22）
+node tests/run_ui_tests.js                 # 前端 64 项：自动起隔离服务 + headless Chrome（需 Node ≥ 22）
 ```
 
 前端回归覆盖交互缺陷防回退（内联编辑、冲突处理、输入法兼容、口径一致性等），CI 在每次推送 / PR 时自动执行全部三层。
@@ -140,7 +141,7 @@ node tests/run_ui_tests.js                 # 前端 56 项：自动起隔离服�
 
 ## 🗺 路线图
 
-- [ ] ⌘K 命令面板（全局直达视图 / 条目 / 操作）
+- [x] ⌘K 命令面板（全局直达视图 / 条目 / 操作）
 - [ ] 流水按月归档（数据量增长后控制文件体积）
 - [ ] 多语言界面（当前中文）
 - [ ] SQLite 存储后端（数据量显著增长后）

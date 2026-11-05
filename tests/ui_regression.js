@@ -302,6 +302,41 @@ async function main() {
     await evalJs("searchFor('')");
   }
 
+  /* ---- ⌘K 命令面板（第十二轮）---- */
+  {
+    await evalJs("(function(){ document.dispatchEvent(new KeyboardEvent('keydown',{key:'k',metaKey:true,bubbles:true})); })()");
+    await pause(250);
+    assert(await evalJs("document.getElementById('paletteOverlay').classList.contains('show')&&document.activeElement?.id==='paletteInput'"),
+      "⌘K 唤起命令面板且输入框聚焦");
+    await evalJs("(function(){ onPaletteInput('盘点'); })()");
+    await pause(150);
+    const filtered = await evalJs("({items:paletteItems.length, first:paletteItems[0]?.label})");
+    assert(filtered.items>=1 && filtered.first==="批量盘点", "输入过滤出目标命令", JSON.stringify(filtered));
+    await evalJs("(function(){ document.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})); })()");
+    await pause(450);
+    assert(await evalJs("document.getElementById('modalOverlay').classList.contains('show')&&!!document.getElementById('stocktakeSearch')"),
+      "回车执行选中命令（打开批量盘点）");
+    await evalJs("(function(){ closeModal(); })()");
+
+    await evalJs("(function(){ document.dispatchEvent(new KeyboardEvent('keydown',{key:'k',metaKey:true,bubbles:true})); })()");
+    await pause(200);
+    await evalJs("(function(){ onPaletteInput('ESP32'); })()");
+    await pause(150);
+    const inv = await evalJs("({n:paletteItems.length, hint:paletteItems[0]?.hint||''})");
+    assert(inv.n>=1 && inv.hint.length>0, "元器件命中进入面板（带数量/位置提示）", JSON.stringify(inv));
+    await evalJs("(function(){ document.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',bubbles:true})); })()");
+    await pause(450);
+    assert(await evalJs("document.querySelector('#main h1')?.textContent==='搜索结果'"),
+      "选中元器件跳转搜索结果页");
+    await evalJs("(function(){ document.dispatchEvent(new KeyboardEvent('keydown',{key:'k',metaKey:true,bubbles:true})); })()");
+    await pause(200);
+    await evalJs("(function(){ document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true})); })()");
+    await pause(250);
+    assert(await evalJs("!document.getElementById('paletteOverlay').classList.contains('show')"),
+      "Esc 关闭命令面板");
+    await evalJs("(function(){ searchFor(''); nav('consumption'); })()");
+  }
+
   assert(errors.length === 0, "全程无脚本异常", errors.join(" | "));
 
   console.log(JSON.stringify({ ok: true, checks: checks.length, details: checks }, null, 2));

@@ -111,6 +111,18 @@
   <section class="modal" id="modal" role="dialog" aria-modal="true"></section>
 </div>
 
+<div class="palette-overlay" id="paletteOverlay" hidden onclick="if(event.target===this)paletteClose()">
+  <section class="palette" role="dialog" aria-modal="true" aria-label="命令面板">
+    <div class="palette-input-row">
+      <svg class="icon"><use href="#i-search"></use></svg>
+      <input id="paletteInput" autocomplete="off" spellcheck="false" placeholder="搜索视图、操作或元器件，⏎ 执行"
+             aria-label="命令搜索" oninput="onPaletteInput(this.value)">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="palette-list" id="paletteList" role="listbox"></div>
+  </section>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="/static/app.js" defer></script>
 </body>

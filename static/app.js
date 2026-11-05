@@ -1909,6 +1909,7 @@ function settingsDataPanel(){
 /* ---------- 分区四：快捷键与关于 ---------- */
 function settingsAboutPanel(){
   const rows=[
+    ["⌘K / Ctrl+K","命令面板：视图、项目、操作与元器件直达"],
     ["/","聚焦全局搜索框"],
     ["Esc","关闭弹窗；搜索框聚焦时清空搜索"],
     ["Tab","弹窗内循环切换焦点"],
@@ -2632,6 +2633,112 @@ function deleteBom(pid,index){
 }
 
 /* ============================================================
+ *  ⌘K 命令面板 — 视图 / 项目 / 操作 / 元器件 一处直达
+ *  纯前端导航层：只调用既有函数，不触碰数据与保存流程
+ * ============================================================ */
+let paletteItems=[];   // 当前渲染的扁平命令 {icon,label,hint,run}
+let paletteSel=0;
+
+function paletteBaseCommands(){
+  const views=[
+    {icon:"activity",label:"库存动态",hint:"视图",run:()=>nav("consumption")},
+    {icon:"grid",label:"总览",hint:"视图",run:()=>nav("overview")},
+    {icon:"boxes",label:"总库存",hint:"视图",run:()=>nav("inventory")},
+    {icon:"cart",label:"待购清单",hint:"视图",run:()=>nav("shopping")},
+    {icon:"settings",label:"设置",hint:"视图",run:()=>nav("settings")},
+  ];
+  const actions=[
+    {icon:"plus",label:"添加元器件",hint:"操作",run:()=>{nav("inventory");openInventoryModal();}},
+    {icon:"list",label:"批量盘点",hint:"操作",run:()=>{nav("inventory");openStocktakeModal();}},
+    {icon:"folder",label:"新建项目",hint:"操作",run:()=>openProjectModal()},
+    {icon:"copy",label:"复制补货清单",hint:"操作",run:()=>{nav("consumption");copyRestockList();}},
+    {icon:"copy",label:"导出库存 CSV",hint:"操作",run:exportInventoryCsv},
+    {icon:"copy",label:"导出待购 CSV",hint:"操作",run:exportShoppingCsv},
+    {icon:"moon",label:"切换主题",hint:"操作",run:cycleTheme},
+    {icon:"check",label:"立即保存",hint:"操作",run:()=>flushSave()},
+  ];
+  const projects=state.projects.map(p=>({icon:"folder",label:p.name,hint:"项目",run:()=>nav("project",p.id)}));
+  return {views,actions,projects};
+}
+/* 元器件命中：按归一化子串定位，选中后跳到搜索结果页（保留上下文与快捷操作） */
+function paletteInventoryHits(q){
+  const nq=normalizePart(q);
+  if(!nq) return [];
+  return state.inventory
+    .map(i=>({i,idx:normalizePart(`${i.name} ${i.model} ${i.package} ${i.location} ${i.category}`).indexOf(nq)}))
+    .filter(x=>x.idx>=0)
+    .sort((a,b)=>a.idx-b.idx||(Number(b.i.quantity)||0)-(Number(a.i.quantity)||0))
+    .slice(0,8)
+    .map(x=>({icon:"package",label:x.i.name,
+      hint:`${x.i.quantity} ${x.i.unit||"个"}${x.i.location?" · "+x.i.location:""}`,
+      run:()=>searchFor(x.i.name)}));
+}
+function buildPaletteResults(q){
+  const list=document.getElementById("paletteList");
+  const nq=q.trim();
+  const {views,actions,projects}=paletteBaseCommands();
+  const match=arr=>!nq?arr:arr.filter(c=>normalizePart(c.label).includes(normalizePart(nq)));
+  const groups=[];
+  if(nq){
+    const inv=paletteInventoryHits(nq);
+    if(inv.length) groups.push(["元器件",inv]);
+  }
+  const v=match(views),p=match(projects),a=match(actions);
+  if(v.length) groups.push(["视图",v]);
+  if(p.length) groups.push(["项目",p]);
+  if(a.length) groups.push(["操作",a]);
+  paletteItems=groups.flatMap(g=>g[1]);
+  if(paletteSel>=paletteItems.length) paletteSel=Math.max(0,paletteItems.length-1);
+  if(!paletteItems.length){ list.innerHTML='<div class="palette-empty">没有匹配的命令或元器件</div>'; return; }
+  let idx=0;
+  list.innerHTML=groups.map(([title,items])=>
+    `<div class="palette-section">${title}</div>`+
+    items.map(c=>{
+      const sel=idx===paletteSel,me=idx++; 
+      return `<div class="palette-item${sel?" selected":""}" data-idx="${me}" role="option" aria-selected="${sel}" onclick="paletteRun(${me})" onmousemove="paletteHover(${me})">${icon(c.icon)}<span class="palette-label">${h(c.label)}</span><span class="hint">${h(c.hint)}</span></div>`;
+    }).join("")
+  ).join("");
+  const sel=list.querySelector(".palette-item.selected");
+  if(sel) sel.scrollIntoView({block:"nearest"});
+}
+function paletteOpen(){
+  if(document.getElementById("modalOverlay").classList.contains("show")) return;  // 弹窗打开时不叠加
+  const ov=document.getElementById("paletteOverlay");
+  ov.hidden=false;
+  requestAnimationFrame(()=>ov.classList.add("show"));
+  paletteSel=0;
+  buildPaletteResults("");
+  setTimeout(()=>document.getElementById("paletteInput")?.focus(),30);
+}
+function paletteClose(){
+  const ov=document.getElementById("paletteOverlay");
+  if(!ov.classList.contains("show")) return;
+  ov.classList.remove("show");
+  setTimeout(()=>{ov.hidden=true;},140);
+}
+function togglePalette(){
+  document.getElementById("paletteOverlay").classList.contains("show")?paletteClose():paletteOpen();
+}
+function onPaletteInput(v){ paletteSel=0; buildPaletteResults(v); }
+function paletteMove(dir){
+  if(!paletteItems.length) return;
+  paletteSel=(paletteSel+dir+paletteItems.length)%paletteItems.length;
+  buildPaletteResults(document.getElementById("paletteInput").value);
+}
+function paletteHover(i){
+  if(paletteSel===i) return;
+  paletteSel=i;
+  document.querySelectorAll("#paletteList .palette-item").forEach(el=>
+    el.classList.toggle("selected",Number(el.dataset.idx)===i));
+}
+function paletteRun(i){
+  const c=paletteItems[i];
+  if(!c) return;
+  paletteClose();
+  setTimeout(()=>c.run(),60);
+}
+
+/* ============================================================
  *  Modal helpers
  * ============================================================ */
 let modalReturnFocus=null;
@@ -2654,11 +2761,20 @@ function closeModal(){
 }
 function val(id){ const el=document.getElementById(id); return el?el.value:""; }
 document.addEventListener("keydown",e=>{
+  // ⌘K / Ctrl+K：命令面板（任何输入场景都可唤起）
+  if((e.metaKey||e.ctrlKey)&&(e.key==="k"||e.key==="K")){ e.preventDefault(); togglePalette(); return; }
+  // 面板打开时的导航键
+  if(document.getElementById("paletteOverlay").classList.contains("show")){
+    if(e.key==="ArrowDown"){ e.preventDefault(); paletteMove(1); return; }
+    if(e.key==="ArrowUp"){ e.preventDefault(); paletteMove(-1); return; }
+    if(e.key==="Enter"){ e.preventDefault(); paletteRun(paletteSel); return; }
+  }
   if(e.key==="Tab"&&document.getElementById("modalOverlay").classList.contains("show")){
     const focusable=[...document.querySelectorAll("#modal button:not([disabled]),#modal input:not([disabled]),#modal select:not([disabled]),#modal textarea:not([disabled]),#modal [tabindex]:not([tabindex='-1'])")].filter(el=>!el.closest("[hidden]"));
     if(focusable.length){const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
   }
   if(e.key==="Escape"){
+    if(document.getElementById("paletteOverlay").classList.contains("show")){ paletteClose(); return; }
     if(document.getElementById("modalOverlay").classList.contains("show")){ closeModal(); return; }
     const s=document.getElementById("globalSearch");
     if(s && document.activeElement===s){ s.value=""; onGlobalSearch(""); s.blur(); }

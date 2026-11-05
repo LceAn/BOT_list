@@ -1306,3 +1306,37 @@ mark.hl{padding:0 2px;border-radius:3px;background:color-mix(in srgb,var(--orang
 .btn-primary:not(:disabled):active{filter:brightness(.94)}
 
 @media(max-width:760px){.sk-grid{grid-template-columns:1fr 1fr}}
+
+/* ============================================================
+ *  ⌘K 命令面板（v5）
+ * ============================================================ */
+.palette-overlay{
+  position:fixed;inset:0;z-index:150;padding:12vh 20px 20px;
+  background:rgba(16,20,32,.42);backdrop-filter:blur(8px) saturate(1.2);
+  display:none;align-items:flex-start;justify-content:center;
+}
+.palette-overlay.show{display:flex}
+.palette{
+  width:100%;max-width:560px;background:var(--surface);
+  border:1px solid color-mix(in srgb,var(--border) 70%,transparent);
+  border-radius:16px;box-shadow:var(--shadow-lg);overflow:hidden;
+  animation:modalIn .2s cubic-bezier(.32,.72,.28,1.02);
+}
+.palette-input-row{display:flex;align-items:center;gap:10px;padding:13px 16px;border-bottom:1px solid var(--border)}
+.palette-input-row>.icon{width:16px;height:16px;color:var(--text-3);flex:none}
+.palette-input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:var(--text)}
+.palette-input::placeholder{color:var(--text-3)}
+.palette-input-row kbd{padding:3px 7px;border:1px solid var(--border-strong);border-bottom-width:2px;border-radius:6px;background:var(--surface-2);color:var(--text-3);font:10px/1.4 "SF Mono",monospace}
+.palette-list{max-height:54vh;overflow-y:auto;padding:6px}
+.palette-section{padding:9px 10px 4px;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--text-3)}
+.palette-item{
+  display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:9px;
+  cursor:pointer;font-size:13px;color:var(--text-2);transition:background .1s;
+}
+.palette-item>.icon{width:15px;height:15px;color:var(--text-3);flex:none}
+.palette-item .palette-label{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.palette-item .hint{margin-left:auto;flex:none;font-size:10px;color:var(--text-3)}
+.palette-item.selected{background:var(--primary-light);color:var(--primary)}
+.palette-item.selected>.icon,.palette-item.selected .hint{color:var(--primary)}
+.palette-empty{padding:30px 20px;text-align:center;color:var(--text-3);font-size:12px}
+@media(max-width:560px){.palette-overlay{padding-top:8vh}}

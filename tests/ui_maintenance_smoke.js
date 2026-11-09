@@ -9,6 +9,7 @@ const uiUrl=process.env.UI_URL||"http://127.0.0.1:8095";
 const cdpPort=process.env.CDP_PORT||"9228";
 const checks=[];
 const errors=[];
+let ws=null;   // 断言失败时也要关闭 CDP socket，否则进程挂到编排器超时
 
 function assert(ok,label,detail=""){
   if(!ok) throw new Error(`${label}${detail?`: ${detail}`:""}`);
@@ -17,7 +18,7 @@ function assert(ok,label,detail=""){
 
 async function main(){
   const target=await fetch(`http://127.0.0.1:${cdpPort}/json/new?${encodeURIComponent(uiUrl)}`,{method:"PUT"}).then(r=>r.json());
-  const ws=new WebSocket(target.webSocketDebuggerUrl);
+  ws=new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((resolve,reject)=>{ws.onopen=resolve;ws.onerror=reject;});
   let nextId=0;
   const pending=new Map();
@@ -156,5 +157,6 @@ async function main(){
 
 main().catch(error=>{
   console.error(JSON.stringify({ok:false,checks:checks.length,passed:checks,error:error.stack,errors},null,2));
-  process.exitCode=1;
+  try{ws?.close();}catch(e){}
+  process.exit(1);
 });

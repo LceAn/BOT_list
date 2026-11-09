@@ -116,10 +116,11 @@
     <div class="palette-input-row">
       <svg class="icon"><use href="#i-search"></use></svg>
       <input id="paletteInput" autocomplete="off" spellcheck="false" placeholder="搜索视图、操作或元器件，⏎ 执行"
-             aria-label="命令搜索" oninput="onPaletteInput(this.value)">
+             role="combobox" aria-label="命令搜索" aria-expanded="true" aria-autocomplete="list"
+             aria-controls="paletteList" oninput="onPaletteInput(this.value)">
       <kbd>Esc</kbd>
     </div>
-    <div class="palette-list" id="paletteList" role="listbox"></div>
+    <div class="palette-list" id="paletteList" role="listbox" aria-label="命令结果"></div>
   </section>
 </div>
 

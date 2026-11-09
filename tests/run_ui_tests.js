@@ -10,8 +10,12 @@
  * ui_maintenance_smoke.js（日常维护流程），两套各用全新夹具互不污染，
  * 结束后清理进程与临时目录。任一断言失败退出码非 0。
  *
- * 环境要求：Node ≥ 22（内置 WebSocket / fetch）、python3 + 依赖、
+ * 环境要求：Node ≥ 22（内置 WebSocket / fetch）、装了 flask 的 Python、
  * Chrome/Chromium（可用 BOTLIST_CHROME 指定路径）。
+ *
+ * 解释器选择：优先 BOTLIST_PYTHON；否则依次探测 PATH 里的 python3 与平台
+ * 常见路径，取第一个能 import flask 的。这样 CI（系统 python3）与本机
+ * （Homebrew Python，而 PATH 里的 python3 可能是别的环境）都能一条命令跑通。
  */
 
 const { spawn, spawnSync } = require("node:child_process");
@@ -22,6 +26,7 @@ const path = require("node:path");
 
 const ROOT = path.resolve(__dirname, "..");
 const APP = path.join(ROOT, "app.py");
+let PYTHON = "python3";   // main() 里由 findPython() 覆盖
 
 if (typeof WebSocket !== "function") {
   console.error("需要 Node ≥ 22（内置 WebSocket）。当前版本：" + process.version);
@@ -39,6 +44,30 @@ function findChrome() {
       : ["/usr/bin/google-chrome", "/usr/bin/google-chrome-stable",
          "/usr/bin/chromium-browser", "/usr/bin/chromium"];
   return candidates.find(p => fs.existsSync(p)) || null;
+}
+
+/* 找能 import flask 的解释器。PATH 里的 python3 未必装了项目依赖——
+   macOS 上常见的是 Homebrew Python 装了 flask，而 PATH 优先命中编辑器 /
+   工具链自带的 Python。探测一次即可，避免起服务后才发现，白等超时。 */
+function findPython() {
+  const explicit = process.env.BOTLIST_PYTHON;
+  const candidates = explicit ? [explicit] : [
+    "python3",
+    ...(process.platform === "darwin"
+      ? ["/opt/homebrew/bin/python3", "/usr/local/bin/python3"]
+      : process.platform === "win32" ? ["python"] : ["/usr/bin/python3"]),
+  ];
+  const probe = p => {
+    const r = spawnSync(p, ["-c", "import flask"], { stdio: "ignore" });
+    return !r.error && r.status === 0;
+  };
+  const found = candidates.find(probe);
+  if (found) return found;
+  const hint = explicit
+    ? `BOTLIST_PYTHON=${explicit} 无法 import flask`
+    : "未找到能 import flask 的 Python（已尝试 " + candidates.join("、") + "）";
+  throw new Error(`${hint}。请先执行 pip3 install -r requirements.txt，`
+    + "或用 BOTLIST_PYTHON=/path/to/python 指定解释器");
 }
 
 function freePort() {
@@ -116,7 +145,7 @@ async function startServer(dataDir) {
   mk("data-20261028-120000-123.json", 9);
   mk("daily-20261028.json", 8);
 
-  const server = spawn("python3", [APP, "--data", path.join(dataDir, "data.json"),
+  const server = spawn(PYTHON, [APP, "--data", path.join(dataDir, "data.json"),
     "--port", String(port), "--dev"], { stdio: ["ignore", "pipe", "pipe"] });
   server.stderr.on("data", d => process.stderr.write("[server] " + d));
   const base = `http://127.0.0.1:${port}`;
@@ -133,8 +162,14 @@ async function startChrome(cdpPort, profileDir) {
   const proc = spawn(chrome, [
     "--headless=new", `--remote-debugging-port=${cdpPort}`,
     `--user-data-dir=${profileDir}`, "--no-first-run", "--no-default-browser-check",
+    // 容器 / 受限 macOS 环境里 Chrome 沙箱初始化会失败，进而让 DevTools 的
+    // network service 反复崩溃，/json/new 直接连不上。测试浏览器只访问本地
+    // 夹具页面，关闭沙箱不影响仓库与数据。可用环境变量关闭此行为。
+    ...(process.env.BOTLIST_CHROME_SANDBOX ? []
+      : ["--no-sandbox", "--disable-setuid-sandbox"]),
     "--disable-gpu", "--window-size=1440,900", "--hide-scrollbars", "about:blank",
-  ], { stdio: ["ignore", "ignore", "pipe"] });
+  ], { stdio: ["ignore", "ignore", "pipe"],
+       env: { ...process.env, NO_PROXY: "127.0.0.1,localhost", no_proxy: "127.0.0.1,localhost" } });
   proc.stderr.on("data", () => {});  // headless 的常规告警不刷屏
   await waitUntil(async () => {
     const r = await fetch(`http://127.0.0.1:${cdpPort}/json/version`);
@@ -145,7 +180,10 @@ async function startChrome(cdpPort, profileDir) {
 
 function runSuite(script, env) {
   const r = spawnSync(process.execPath, [path.join(__dirname, script)], {
-    env: { ...process.env, ...env }, encoding: "utf8", timeout: 180000,
+    // 用例要直连本地 CDP 端口；带代理的环境（含 Node 24 的 env proxy）需豁免
+    env: { ...process.env, NO_PROXY: "127.0.0.1,localhost",
+           no_proxy: "127.0.0.1,localhost", ...env },
+    encoding: "utf8", timeout: 180000,
   });
   if (r.stdout) process.stdout.write(r.stdout);
   if (r.stderr) process.stderr.write(r.stderr);
@@ -154,6 +192,8 @@ function runSuite(script, env) {
 
 async function main() {
   const results = [];
+  PYTHON = findPython();  // 先探测，失败时直接退出，不留孤儿 Chrome 进程
+  console.log(`[run_ui_tests] Python: ${PYTHON}`);
   const cdpPort = await freePort();
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "botlist_ui_"));
   const chrome = await startChrome(cdpPort, path.join(tmp, "chrome-profile"));

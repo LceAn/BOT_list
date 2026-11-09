@@ -2,6 +2,33 @@
 
 本文件记录 BOT_list 的重要变更，格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [未发布] - 2026-11-08（第十三轮：键盘可达性与测试基础设施）
+
+这一轮不追新功能，用实测体检找「看不见的缺陷」。先跑了一遍 3 断点 × 2 主题 × 6 视图 = 36 组合的程序化体检：布局零横向溢出、零越界元素、零控制台错误，渲染中位数 2.2–2.3ms（207 条）——前十二轮的视觉与布局修复是扎实的。问题集中在**键盘与无障碍语义**，以及**测试在本机根本跑不起来**。
+
+### 修复
+
+- **命令面板关闭后焦点丢失**：Esc 关闭面板时焦点掉到 `<body>`，键盘用户从文档开头重新 Tab，上下文全丢。现在打开时记录来源元素、关闭时归还（实测 `globalSearch → paletteInput → globalSearch`）。模态框早已有 `modalReturnFocus`，面板补齐后两者行为一致。
+- **命令面板没有焦点陷阱**：Tab 第 2 次就跑到背景的按钮、链接、主题切换上（实测连续 6 次 Tab 的落点），而模态框的陷阱是闭合的。现在把两套 dialog 的 Tab 逻辑统一：焦点始终闭环在当前 dialog 内，且即使焦点意外跑到外面，下一次 Tab 也会把它拉回来。修复后连续 6 次 Tab 全部落在 `paletteInput`。
+- **↑↓ 选中项屏幕阅读器读不到**：结果项是不可聚焦的 `div role="option"`，输入框却既不是 `combobox` 也没有 `aria-activedescendant`。现在输入框升级为 combobox（`aria-controls` / `aria-autocomplete` / `aria-expanded`），选项带稳定 id，↑↓ 与鼠标悬停都同步 `aria-activedescendant` 与 `aria-selected`，空结果时清除引用。
+- **对话框背景未隔离**：`aria-modal="true"` 只是声明，背景仍可被屏幕阅读器与键盘访问。现在打开任一 dialog（面板 / 模态框）时给 `.app` 与 `.skip-link` 设 `inert`，关闭时解除；遮罩与 dialog 本身在 `.app` 之外，不受影响。
+- **无标题模态框残留悬空 `aria-labelledby`**：`setModal()` 用 `innerHTML` 换了内容，却只在「有 h3」时设置引用；上一个弹窗的 `modalTitle` 已被删除，引用就悬空了。现在每次先清理再重设，无标题时退化为 `aria-label="对话框"`。
+- **面板打开 / 关闭的异步竞态**：`show` class 原先在 `requestAnimationFrame` 里加，而 `paletteClose()` 以该 class 判断状态——极快连按 ⌘K 会出现「关不掉」。改为同步加 class、同步聚焦、关闭时同步清理（当前 CSS 无退场动画，不需要 140ms 延迟）。
+
+### 测试基础设施
+
+- **本机跑不了前端回归**：编排器硬编码 `python3`，而 PATH 里的解释器可能是没装 flask 的另一个 Python（本机命中编辑器内置 3.13，flask 实际在 Homebrew 3.14）；起服务后报 `ModuleNotFoundError`，只能干等超时。现在 `findPython()` 依次探测 `BOTLIST_PYTHON` → PATH `python3` → 平台常见路径，取第一个能 `import flask` 的，并在启动 Chrome **之前**探测（失败时不留孤儿进程）。
+- **容器 / 受限环境里 Chrome CDP 连不上**：Chrome 沙箱初始化失败会让 DevTools 的 network service 反复崩溃，`/json/new` 直接拒绝连接。现在默认加 `--no-sandbox --disable-setuid-sandbox`（可用 `BOTLIST_CHROME_SANDBOX` 恢复沙箱），并为服务与用例子进程设置 `NO_PROXY=127.0.0.1,localhost`。实测 `/json/version` 与 `/json/new` 均返回 200。
+- **断言失败后编排器空等 3 分钟**：CDP WebSocket 是 `main()` 内的局部变量，失败路径无法关闭，Node 进程带着活跃 handle 不退出，直到 `spawnSync` 的 180s 超时才被强杀。现在把 socket 提到模块级，失败时关闭并立即退出。
+
+### 验证
+
+- 后端 **38/38**；前端 **67 项**（回归 36 + 冒烟 31）全过；`node --check` 三个 JS 文件全过。
+- 新增 5 项回归断言：焦点归还、背景 inert、Tab/Shift+Tab 闭环、`aria-activedescendant` 同步、无标题模态框无悬空引用。
+- 浏览器复验修复前后对照：Esc 后焦点 `BODY → globalSearch`；连续 6 次 Tab `第 2 次即越界 → 6/6 留在面板内`；无标题模态框 `labelledby=modalTitle（目标不存在）→ null`。35 组合布局体检与控制台错误仍为零。
+- 失败路径计时：用临时探针故意触发断言失败，编排器从修复前的 **3 分 12 秒**（等 `spawnSync` 180s 超时）降为 **9 秒**，探针用后即删。
+- 全程使用隔离实例（`/tmp/bl_audit2/`）与测试夹具，生产 `data.json` 未触碰（revision 15 / 207 条）。
+
 ## [未发布] - 2026-11-05（第十二轮：⌘K 命令面板）
 
 ### 新增

@@ -2673,6 +2673,25 @@ function paletteInventoryHits(q){
       hint:`${x.i.quantity} ${x.i.unit||"个"}${x.i.location?" · "+x.i.location:""}`,
       run:()=>searchFor(x.i.name)}));
 }
+/* 选中项同步给屏幕阅读器：option 不可聚焦，靠 combobox 的
+   aria-activedescendant 关联，↑↓ 或鼠标悬停时才能被播报。 */
+function syncPaletteActive(scroll=true){
+  const list=document.getElementById("paletteList");
+  const input=document.getElementById("paletteInput");
+  let active=null;
+  list.querySelectorAll(".palette-item").forEach(el=>{
+    const sel=Number(el.dataset.idx)===paletteSel;
+    el.classList.toggle("selected",sel);
+    el.setAttribute("aria-selected",String(sel));
+    if(sel) active=el;
+  });
+  if(active){
+    input?.setAttribute("aria-activedescendant",active.id);
+    if(scroll) active.scrollIntoView({block:"nearest"});
+  }else{
+    input?.removeAttribute("aria-activedescendant");
+  }
+}
 function buildPaletteResults(q){
   const list=document.getElementById("paletteList");
   const nq=q.trim();
@@ -2689,35 +2708,54 @@ function buildPaletteResults(q){
   if(a.length) groups.push(["操作",a]);
   paletteItems=groups.flatMap(g=>g[1]);
   if(paletteSel>=paletteItems.length) paletteSel=Math.max(0,paletteItems.length-1);
-  if(!paletteItems.length){ list.innerHTML='<div class="palette-empty">没有匹配的命令或元器件</div>'; return; }
+  if(!paletteItems.length){
+    list.innerHTML='<div class="palette-empty">没有匹配的命令或元器件</div>';
+    document.getElementById("paletteInput")?.removeAttribute("aria-activedescendant");
+    return;
+  }
   let idx=0;
   list.innerHTML=groups.map(([title,items])=>
     `<div class="palette-section">${title}</div>`+
     items.map(c=>{
-      const sel=idx===paletteSel,me=idx++; 
-      return `<div class="palette-item${sel?" selected":""}" data-idx="${me}" role="option" aria-selected="${sel}" onclick="paletteRun(${me})" onmousemove="paletteHover(${me})">${icon(c.icon)}<span class="palette-label">${h(c.label)}</span><span class="hint">${h(c.hint)}</span></div>`;
+      const me=idx++;
+      return `<div class="palette-item" id="paletteOpt-${me}" data-idx="${me}" role="option" aria-selected="false" onclick="paletteRun(${me})" onmousemove="paletteHover(${me})">${icon(c.icon)}<span class="palette-label">${h(c.label)}</span><span class="hint">${h(c.hint)}</span></div>`;
     }).join("")
   ).join("");
-  const sel=list.querySelector(".palette-item.selected");
-  if(sel) sel.scrollIntoView({block:"nearest"});
+  syncPaletteActive();
 }
+
+/* 对话框打开时让背景进入 inert：焦点陷阱之外，再给屏幕阅读器一层语义
+   保证（aria-modal 才名副其实）。遮罩与对话框在 .app 之外，不受影响。 */
+function dialogBackgroundInert(){
+  const anyDialog = document.getElementById("modalOverlay").classList.contains("show")
+                 || !document.getElementById("paletteOverlay").hidden;
+  document.querySelectorAll(".app,.skip-link").forEach(el=>{ el.inert=anyDialog; });
+}
+
+let paletteReturnFocus=null;   // 打开面板前的焦点，关闭时归还
 function paletteOpen(){
   if(document.getElementById("modalOverlay").classList.contains("show")) return;  // 弹窗打开时不叠加
   const ov=document.getElementById("paletteOverlay");
+  if(!ov.hidden) return;                       // 已打开，避免重复记录焦点
+  paletteReturnFocus=document.activeElement;
   ov.hidden=false;
-  requestAnimationFrame(()=>ov.classList.add("show"));
+  ov.classList.add("show");                    // 同步加 class，避免 rAF 竞态导致 Esc 关不掉
+  dialogBackgroundInert();
   paletteSel=0;
   buildPaletteResults("");
-  setTimeout(()=>document.getElementById("paletteInput")?.focus(),30);
+  document.getElementById("paletteInput")?.focus();
 }
 function paletteClose(){
   const ov=document.getElementById("paletteOverlay");
-  if(!ov.classList.contains("show")) return;
+  if(ov.hidden) return;
   ov.classList.remove("show");
-  setTimeout(()=>{ov.hidden=true;},140);
+  ov.hidden=true;                              // 无退场动画，无需延迟清理
+  dialogBackgroundInert();
+  const back=paletteReturnFocus; paletteReturnFocus=null;
+  if(back&&document.contains(back)&&back.offsetParent!==null) back.focus();
 }
 function togglePalette(){
-  document.getElementById("paletteOverlay").classList.contains("show")?paletteClose():paletteOpen();
+  document.getElementById("paletteOverlay").hidden?paletteOpen():paletteClose();
 }
 function onPaletteInput(v){ paletteSel=0; buildPaletteResults(v); }
 function paletteMove(dir){
@@ -2728,8 +2766,7 @@ function paletteMove(dir){
 function paletteHover(i){
   if(paletteSel===i) return;
   paletteSel=i;
-  document.querySelectorAll("#paletteList .palette-item").forEach(el=>
-    el.classList.toggle("selected",Number(el.dataset.idx)===i));
+  syncPaletteActive(false);                    // 鼠标悬停不滚动列表，避免跳动
 }
 function paletteRun(i){
   const c=paletteItems[i];
@@ -2747,16 +2784,23 @@ function setModal(html,size=""){
   modalReturnFocus=document.activeElement;
   modal.className=`modal${size?" modal-"+size:""}`;
   modal.innerHTML=html;
+  // 先清掉上一轮引用再重设：innerHTML 替换后旧 modalTitle 已不存在，
+  // 若本弹窗无标题而沿用旧引用，会留下悬空的 aria-labelledby。
+  modal.removeAttribute("aria-labelledby");
+  modal.removeAttribute("aria-label");
   const title=modal.querySelector("h3");
-  if(title){title.id="modalTitle";modal.setAttribute("aria-labelledby","modalTitle");}
+  if(title){ title.id="modalTitle"; modal.setAttribute("aria-labelledby","modalTitle"); }
+  else modal.setAttribute("aria-label","对话框");
   document.getElementById("modalOverlay").classList.add("show");
   document.body.classList.add("modal-open");
+  dialogBackgroundInert();
   requestAnimationFrame(()=>(modal.querySelector(".modal-body input:not([disabled]),.modal-body select:not([disabled]),.modal-body textarea:not([disabled])")||modal.querySelector("button"))?.focus());
 }
 function closeModal(){
   document.getElementById("modalOverlay").classList.remove("show");
   document.body.classList.remove("modal-open");
-  if(modalReturnFocus&&document.contains(modalReturnFocus)) modalReturnFocus.focus();
+  dialogBackgroundInert();                 // 先解除 inert，焦点才能回到背景元素
+  if(modalReturnFocus&&document.contains(modalReturnFocus)&&modalReturnFocus.offsetParent!==null) modalReturnFocus.focus();
   modalReturnFocus=null;
 }
 function val(id){ const el=document.getElementById(id); return el?el.value:""; }
@@ -2769,9 +2813,23 @@ document.addEventListener("keydown",e=>{
     if(e.key==="ArrowUp"){ e.preventDefault(); paletteMove(-1); return; }
     if(e.key==="Enter"){ e.preventDefault(); paletteRun(paletteSel); return; }
   }
-  if(e.key==="Tab"&&document.getElementById("modalOverlay").classList.contains("show")){
-    const focusable=[...document.querySelectorAll("#modal button:not([disabled]),#modal input:not([disabled]),#modal select:not([disabled]),#modal textarea:not([disabled]),#modal [tabindex]:not([tabindex='-1'])")].filter(el=>!el.closest("[hidden]"));
-    if(focusable.length){const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+  // 焦点陷阱：模态框与命令面板共用一套逻辑。面板里唯一可聚焦的是输入框
+  // （结果项走 listbox + ↑↓ + aria-activedescendant），Tab 因此闭环在面板内。
+  if(e.key==="Tab"){
+    const paletteShown=!document.getElementById("paletteOverlay").hidden;
+    const modalShown=document.getElementById("modalOverlay").classList.contains("show");
+    const scope=paletteShown?"#paletteOverlay":modalShown?"#modal":null;
+    if(scope){
+      const focusable=[...document.querySelectorAll(
+        `${scope} button:not([disabled]),${scope} input:not([disabled]),${scope} select:not([disabled]),${scope} textarea:not([disabled]),${scope} [tabindex]:not([tabindex='-1'])`
+      )].filter(el=>!el.closest("[hidden]")&&el.offsetParent!==null);
+      if(focusable.length){
+        const first=focusable[0],last=focusable[focusable.length-1];
+        if(!focusable.includes(document.activeElement)){ e.preventDefault(); (e.shiftKey?last:first).focus(); }
+        else if(e.shiftKey&&document.activeElement===first){ e.preventDefault(); last.focus(); }
+        else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); }
+      }else e.preventDefault();
+    }
   }
   if(e.key==="Escape"){
     if(document.getElementById("paletteOverlay").classList.contains("show")){ paletteClose(); return; }

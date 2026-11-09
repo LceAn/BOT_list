@@ -108,10 +108,12 @@ python3 app.py --host 0.0.0.0 --token 你的口令                # 局域网 + 
 
 ```bash
 python3 -m unittest discover -s tests -v   # 后端 38 项：乐观锁 / 备份 / 数据回退 / 令牌 / 容量护栏 / fsync 等
-node tests/run_ui_tests.js                 # 前端 64 项：自动起隔离服务 + headless Chrome（需 Node ≥ 22）
+node tests/run_ui_tests.js                 # 前端 67 项（回归 36 + 冒烟 31）：自动起隔离服务 + headless Chrome（需 Node ≥ 22）
 ```
 
-前端回归覆盖交互缺陷防回退（内联编辑、冲突处理、输入法兼容、口径一致性等），CI 在每次推送 / PR 时自动执行全部三层。
+前端回归覆盖交互缺陷防回退（内联编辑、冲突处理、输入法兼容、口径一致性、键盘可达性与对话框无障碍语义等），CI 在每次推送 / PR 时自动执行全部三层。
+
+前端测试的环境变量：`BOTLIST_PYTHON`（指定装了 flask 的解释器；不设则自动探测）、`BOTLIST_CHROME`（Chrome 路径；不设则按平台探测）、`BOTLIST_CHROME_SANDBOX`（设为任意值即保留 Chrome 沙箱，默认在容器 / 受限环境关闭）、`SUITES=ui_regression.js`（只跑一套）。
 
 ## 📁 目录结构
 

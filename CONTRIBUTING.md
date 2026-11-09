@@ -11,10 +11,13 @@ cd BOT_list
 pip3 install -r requirements.txt        # 仅 Flask（可选 waitress）
 
 python3 -m unittest discover -s tests -v   # 后端 38 项
-node tests/run_ui_tests.js                 # 前端 56 项（Node ≥ 22，自动起隔离服务 + headless Chrome）
+node tests/run_ui_tests.js                 # 前端 67 项（Node ≥ 22，自动起隔离服务 + headless Chrome）
 ```
 
 前端测试会自动创建临时数据目录和 headless Chrome，**不会触碰真实的 `data.json`**。
+编排器会自动探测能 `import flask` 的 Python；环境特殊时可用 `BOTLIST_PYTHON=/path/to/python` 与 `BOTLIST_CHROME=/path/to/chrome` 指定。
+
+新增键盘 / 对话框相关功能时，请一并确认：打开与关闭后焦点去向、Tab 是否闭环在 dialog 内、背景是否 `inert`、`aria-labelledby` / `aria-activedescendant` 是否指向真实存在的元素。
 
 ## 提交约定
 

@@ -15,6 +15,7 @@ const uiUrl = process.env.UI_URL || "http://127.0.0.1:8095";
 const cdpPort = process.env.CDP_PORT || "9228";
 const checks = [];
 const errors = [];
+let ws = null;   // 提到模块级：断言失败时也要能关闭，否则进程会挂到编排器超时
 
 function assert(ok, label, detail = "") {
   if (!ok) throw new Error(`${label}${detail ? `: ${detail}` : ""}`);
@@ -23,7 +24,7 @@ function assert(ok, label, detail = "") {
 
 async function main() {
   const target = await fetch(`http://127.0.0.1:${cdpPort}/json/new?${encodeURIComponent(uiUrl)}`, { method: "PUT" }).then(r => r.json());
-  const ws = new WebSocket(target.webSocketDebuggerUrl);
+  ws = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((resolve, reject) => { ws.onopen = resolve; ws.onerror = reject; });
   let nextId = 0;
   const pending = new Map();
@@ -337,6 +338,75 @@ async function main() {
     await evalJs("(function(){ searchFor(''); nav('consumption'); })()");
   }
 
+  /* ---- 命令面板 / 模态框键盘可达性（第十三轮）---- */
+  {
+    // 关闭后焦点必须归还打开前的元素，而不是掉到 body
+    const focusBack = await evalJs(`(()=>{
+      const s=document.getElementById('globalSearch'); s.focus();
+      togglePalette();
+      const during=document.activeElement.id;
+      document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+      return {during:during,after:document.activeElement.id,
+              hidden:document.getElementById('paletteOverlay').hidden};
+    })()`);
+    assert(focusBack.during==='paletteInput'&&focusBack.after==='globalSearch'&&focusBack.hidden,
+      "命令面板关闭后焦点归还打开前的元素", JSON.stringify(focusBack));
+
+    // 背景 inert + Tab / Shift+Tab 焦点闭环
+    const trap = await evalJs(`(()=>{
+      togglePalette();
+      const inert=document.querySelector('.app').inert;
+      const results=[];
+      [false,true].forEach(shiftKey=>{
+        const e=new KeyboardEvent('keydown',{key:'Tab',shiftKey:shiftKey,bubbles:true,cancelable:true});
+        document.dispatchEvent(e);
+        results.push({shiftKey:shiftKey,prevented:e.defaultPrevented,active:document.activeElement.id});
+      });
+      document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+      return {inert:inert,inertAfter:document.querySelector('.app').inert,results:results};
+    })()`);
+    assert(trap.inert===true&&trap.inertAfter===false,
+      "对话框打开时背景 inert、关闭后解除", JSON.stringify(trap));
+    assert(trap.results.every(r=>r.prevented&&r.active==='paletteInput'),
+      "命令面板 Tab / Shift+Tab 焦点闭环不越界", JSON.stringify(trap.results));
+
+    // ↑↓ 与鼠标悬停都要同步 activedescendant / aria-selected（listbox 语义）
+    const aria = await evalJs(`(()=>{
+      togglePalette();
+      const input=document.getElementById('paletteInput');
+      const first=input.getAttribute('aria-activedescendant');
+      document.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));
+      const second=input.getAttribute('aria-activedescendant');
+      // 在选中项被悬停改走之前读取，否则读到的是切换后的 false
+      const selected=document.getElementById(second)?.getAttribute('aria-selected')||null;
+      paletteHover(0);
+      const third=input.getAttribute('aria-activedescendant');
+      const afterHover=document.getElementById(third)?.getAttribute('aria-selected')||null;
+      document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+      return {first:first,second:second,third:third,
+              selected:selected,afterHover:afterHover,
+              role:input.getAttribute('role')};
+    })()`);
+    assert(aria.role==='combobox'&&aria.first==='paletteOpt-0'&&aria.second==='paletteOpt-1'
+      &&aria.third==='paletteOpt-0'&&aria.selected==='true'&&aria.afterHover==='true',
+      "↑↓ / 悬停同步 aria-activedescendant 与 aria-selected", JSON.stringify(aria));
+
+    // 无标题模态框不能残留指向已删除元素的 aria-labelledby
+    const dlg = await evalJs(`(()=>{
+      setModal('<div class="modal-body"><p>无标题内容</p></div>');
+      const m=document.getElementById('modal');
+      const r={labelledby:m.getAttribute('aria-labelledby'),label:m.getAttribute('aria-label'),
+               inert:document.querySelector('.app').inert};
+      closeModal();
+      r.inertAfter=document.querySelector('.app').inert;
+      return r;
+    })()`);
+    assert(dlg.labelledby===null&&dlg.label==='对话框'&&dlg.inert===true&&dlg.inertAfter===false,
+      "无标题模态框不留悬空 aria-labelledby、背景 inert 正确", JSON.stringify(dlg));
+    await pause(120);
+    await evalJs("(function(){ document.getElementById('globalSearch').focus(); nav('consumption'); })()");
+  }
+
   assert(errors.length === 0, "全程无脚本异常", errors.join(" | "));
 
   console.log(JSON.stringify({ ok: true, checks: checks.length, details: checks }, null, 2));
@@ -345,5 +415,6 @@ async function main() {
 
 main().catch(error => {
   console.error(JSON.stringify({ ok: false, checks: checks.length, passed: checks, error: error.stack, errors }, null, 2));
-  process.exitCode = 1;
+  try { ws?.close(); } catch (e) {}
+  process.exit(1);   // 关闭 CDP socket 后立即退出，避免残留 handle 让编排器空等 180s
 });

@@ -125,6 +125,19 @@
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- 无构建多文件：按编号顺序加载（全局命名空间），app.js 是入口，必须最后 -->
+<script src="/static/js/01-core.js" defer></script>
+<script src="/static/js/02-store.js" defer></script>
+<script src="/static/js/03-calc.js" defer></script>
+<script src="/static/js/04-shell.js" defer></script>
+<script src="/static/js/05-view-dashboard.js" defer></script>
+<script src="/static/js/06-view-inventory.js" defer></script>
+<script src="/static/js/07-view-shopping.js" defer></script>
+<script src="/static/js/08-view-project.js" defer></script>
+<script src="/static/js/09-view-search.js" defer></script>
+<script src="/static/js/10-view-settings.js" defer></script>
+<script src="/static/js/11-modals.js" defer></script>
+<script src="/static/js/12-palette.js" defer></script>
 <script src="/static/app.js" defer></script>
 </body>
 </html>

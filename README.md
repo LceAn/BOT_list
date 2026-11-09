@@ -120,7 +120,7 @@ node tests/run_ui_tests.js                 # 前端 67 项（回归 36 + 冒烟 
 ```
 ├── app.py            # Flask 后端：页面 + REST API + 乐观锁 + 备份 + 令牌鉴权
 ├── index.html        # 页面骨架
-├── static/           # 前端（vanilla JS，无构建）
+├── static/           # 前端（vanilla JS 多模块，无构建；static/js/01~12 按序加载，app.js 为入口）
 ├── data.json         # 数据文件（git 跟踪 → 天然版本历史）
 ├── deploy/           # launchd / systemd 守护模板
 ├── docs/             # 字段说明（DATA_SCHEMA.md）与截图

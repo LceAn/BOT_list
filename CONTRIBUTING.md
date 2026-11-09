@@ -29,7 +29,7 @@ node tests/run_ui_tests.js                 # 前端 67 项（Node ≥ 22，自�
 ## 代码风格
 
 - 后端：标准库 + Flask，注释解释「为什么」而不是「做什么」
-- 前端：vanilla JS 单文件（`static/app.js`），无构建步骤、无框架——保持这个约定
+- 前端：vanilla JS 多文件（`static/app.js` 入口 + `static/js/01~12` 模块），无构建步骤、无框架、全局命名空间——文件名序号即加载顺序，新模块接着编号，入口必须最后加载
 - CSS：设计令牌集中在 `:root` / `html.theme-dark`，新组件优先复用既有变量
 
 ## 报告问题

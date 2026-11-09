@@ -20,9 +20,11 @@ jobs:
       - name: 后端测试
         run: python -m unittest discover -s tests -v
       - name: 前端语法检查
-        # 直接读文件：原先用 node --check /dev/stdin，node 会把 /dev/stdin
-        # 解析成 /proc/<pid>/fd/pipe:[..] 而报 ENOENT，导致这一步永远失败。
-        run: node --check static/app.js
+        # 逐个检查所有前端文件（入口 + static/js/ 模块）。
+        # 历史包袱：曾用 node --check /dev/stdin，node 会把它解析成
+        # /proc/<pid>/fd/pipe 而报 ENOENT，导致这一步永远失败。
+        run: |
+          for f in static/app.js static/js/*.js tests/*.js; do node --check "$f"; done
 
   ui:
     runs-on: ubuntu-24.04   # runner 预装 Google Chrome（/usr/bin/google-chrome）

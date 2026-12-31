@@ -10,6 +10,10 @@ English · [简体中文](README.zh-CN.md)
 
 BOT_list keeps an electronics workbench in order: a stock ledger, stock-in/stock-out history and project BOMs in one self-hosted web page. It is aimed at hardware hackers and small teams whose components live in drawers and spreadsheets, and who want to know what is already on hand before buying more. All data lives in a single `data.json` next to the code, so a git commit gives you full history and nothing is locked into a proprietary database.
 
+## Searching large inventories
+
+Combine a project name and a package such as `LED 0603`. Stock and BOM results have independent pages of 50 rows. Editing the query returns both lists to page one. Switching views cancels pending searches. Shopping selections follow the BOM row ID, so two parts with the same reference can be purchased independently.
+
 ## Screenshots
 
 | Dashboard (dark) | Overview (dark) |

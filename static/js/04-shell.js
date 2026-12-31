@@ -5,6 +5,7 @@
  * ============================================================ */
 
 function nav(view, projectId){
+  resetSearch();
   state.view=view;
   if(projectId!==undefined) state.currentProjectId=projectId;
   state.search="";

@@ -3,7 +3,7 @@
 function renderShopping(){
   const coverage=getBomCoverage();
   const coverageByBom=new Map(coverage.results.map(x=>[x.bom,x]));
-  const byProject={};
+  const byProject=Object.create(null);
   let totalPending=0;
   state.projects.forEach(p=>p.bom.forEach(b=>{
     if(b.status!=="待购") return;
@@ -19,7 +19,7 @@ function renderShopping(){
       const stockSummary=hit?.allocations.map(x=>`${x.item.name} ×${x.quantity}`).join(" + ")||"";
       return `
       <tr>
-        <td style="width:36px">${fullyCovered?`<span class="coverage-state ok shopping-cover-icon">${icon("check")}</span>`:partiallyCovered?'<span class="coverage-state partial shopping-cover-icon">½</span>':`<input type="checkbox" class="shopping-check" title="全部数量已直接购齐，标记为已购" onchange="completeShopping(${js(p.id)},${js(b.refDes)})">`}</td>
+        <td style="width:36px">${fullyCovered?`<span class="coverage-state ok shopping-cover-icon">${icon("check")}</span>`:partiallyCovered?'<span class="coverage-state partial shopping-cover-icon">½</span>':`<input type="checkbox" class="shopping-check" title="全部数量已直接购齐，标记为已购" onchange="completeShopping(${js(p.id)},${js(b.id)})">`}</td>
         <td class="mono" style="font-weight:600">${h(b.refDes)}</td>
         <td class="model-cell">${h(b.name)}${b.model&&b.model!==b.name?`<span class="pkg mono">${h(b.model)}</span>`:""}${b.package&&b.package!=="-"?`<span class="pkg mono">${h(b.package)}</span>`:""}</td>
         <td class="num">${hit?.required||b.quantity||"-"}${hit?.missingQty>0&&hit.missingQty!==hit.required?`<small class="qty-shortage">需采购 ${hit.missingQty}</small>`:""}</td>
@@ -47,9 +47,13 @@ function renderShopping(){
       :`<div class="empty"><div class="ico">✓</div><div class="ttl">采购清单已清空</div><div class="desc">所有项目的 BOM 项都已购齐、已有或排除</div></div>`}
   `;
 }
-function completeShopping(pid, refDes){
+function completeShopping(pid, bomId){
   const p=state.projects.find(x=>x.id===pid); if(!p) return;
-  const b=p.bom.find(x=>x.refDes===refDes); if(!b) return;
+  const hits=p.bom.filter(x=>x.id===bomId);
+  if(hits.length!==1||hits[0].status!=="待购"){
+    render(); toast("清单已变更或存在重复编号，请重新核对"); return;
+  }
+  const b=hits[0];
   b.status="已购"; saveData(); render();
   toast(`✅ 已购：${b.name}（${p.name}）`);
 }

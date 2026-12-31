@@ -1340,3 +1340,9 @@ mark.hl{padding:0 2px;border-radius:3px;background:color-mix(in srgb,var(--orang
 .palette-item.selected>.icon,.palette-item.selected .hint{color:var(--primary)}
 .palette-empty{padding:30px 20px;text-align:center;color:var(--text-3);font-size:12px}
 @media(max-width:560px){.palette-overlay{padding-top:8vh}}
+
+/* 独立翻页。窄屏容许分页栏换行。 */
+[data-search-panel] .panel-head{flex-wrap:wrap}
+.search-pages{display:flex;align-items:center;gap:8px;font-size:12px;font-variant-numeric:tabular-nums}
+.search-pages button:disabled{opacity:.45;cursor:default}
+@media(max-width:480px){.search-pages{width:100%;justify-content:space-between}.search-pages .btn{height:36px}}

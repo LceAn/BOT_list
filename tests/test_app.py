@@ -357,9 +357,13 @@ class LongRunTestCase(unittest.TestCase):
             calls.append(fd)
             return real_fsync(fd)
 
-        with mock.patch.object(app_module.os, "fsync", side_effect=spy):
+        # Windows refuses os.open(directory, O_RDONLY). Verify the directory
+        # flush attempt on all hosts and the real directory fsync on POSIX.
+        with mock.patch.object(app_module.os, "fsync", side_effect=spy), \
+             mock.patch.object(app_module, "_fsync_dir", wraps=app_module._fsync_dir) as flush:
             app_module._atomic_write('{"probe": 1}')
-        self.assertGreaterEqual(len(calls), 2, "应至少 fsync 一次文件 + 一次目录")
+        flush.assert_called_once_with(DATA_FILE.parent)
+        self.assertGreaterEqual(len(calls), 1 if os.name == "nt" else 2)
         self.assertEqual(json.loads(DATA_FILE.read_text(encoding="utf-8")), {"probe": 1})
 
     def test_dir_fsync_failure_is_not_fatal(self):

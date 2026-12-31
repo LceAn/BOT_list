@@ -210,15 +210,15 @@ async function main() {
         results.push(runSuite(script, { UI_URL: base, CDP_PORT: String(cdpPort) }));
       } finally {
         server.kill("SIGTERM");
-        await waitUntil(() => Promise.resolve(server.exitCode !== null), "服务退出", 5000)
+        await waitUntil(() => Promise.resolve(server.exitCode !== null || server.signalCode !== null), "服务退出", 5000)
           .catch(() => server.kill("SIGKILL"));
       }
     }
   } finally {
     chrome.kill("SIGTERM");
-    await pause(400);
-    if (chrome.exitCode === null) chrome.kill("SIGKILL");
-    fs.rmSync(tmp, { recursive: true, force: true });
+    await waitUntil(() => Promise.resolve(chrome.exitCode !== null || chrome.signalCode !== null),
+      "浏览器退出", 5000).catch(() => chrome.kill("SIGKILL"));
+    fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 10, retryDelay: 120 });
   }
 
   const failed = results.filter(r => !r.ok);

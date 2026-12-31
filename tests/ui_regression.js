@@ -303,6 +303,50 @@ async function main() {
     await evalJs("searchFor('')");
   }
 
+  /* ---- 千项搜索与精确勾选（仅内存夹具）---- */
+  {
+    const result = await evalJs(`(() => {
+      const inv=state.inventory, projects=state.projects, save=saveData;
+      const input=document.getElementById('globalSearch');
+      try {
+        saveData=()=>{};
+        const project={...projects[0],name:'Q-board',bom:Array.from({length:53},(_,i)=>({
+          ...projects[0].bom[0],id:'q'+i,refDes:'R7',name:'synth'+i,model:'fixture',
+          package:'3216',status:'待购',quantity:1
+        }))};
+        state.projects=[project];
+        state.inventory=Array.from({length:1001},(_,i)=>({...inv[0],id:'t'+i,name:'synth'+i}));
+        const link=document.querySelector('#projectNav button');
+        input.focus();
+        searchFor('synth');
+        const rows=()=>document.querySelectorAll('#main tbody tr').length;
+        const size=rows(), stable=link===document.querySelector('#projectNav button')&&document.activeElement===input;
+        document.querySelector('[data-search-next="inventory"]')?.click();
+        const second=document.querySelector('#main tbody').textContent.includes('synth50');
+        document.querySelector('[data-search-next="bom"]')?.click();
+        const independent=rows()===53&&document.querySelector('#main tbody').textContent.includes('synth50');
+        searchFor('Q-board 3216');
+        const projectMatch=rows()===50;
+        state.inventory=[];
+        project.bom=project.bom.slice(0,2);
+        nav('shopping');
+        document.querySelectorAll('.shopping-check')[1].click();
+        const exact=project.bom.map(b=>b.status).join('/')==='待购/已购';
+        onGlobalSearch('stale');
+        nav('inventory');
+        return {size,stable,second,independent,projectMatch,exact};
+      } finally {
+        saveData=save; state.inventory=inv; state.projects=projects; render();
+      }
+    })()`);
+    await pause(200);
+    assert(result.size===100&&result.second&&result.independent,"库存、BOM 各 50 行独立翻页", JSON.stringify(result));
+    assert(result.stable&&result.projectMatch,"搜索保留焦点、侧栏节点并支持项目和封装组合");
+    assert(result.exact,"相同位号只更新被勾选的一行");
+    assert(await evalJs("state.search===''&&state.view==='inventory'"),"导航取消先前的防抖搜索");
+    await evalJs("nav('consumption')");
+  }
+
   /* ---- ⌘K 命令面板（第十二轮）---- */
   {
     await evalJs("(function(){ document.dispatchEvent(new KeyboardEvent('keydown',{key:'k',metaKey:true,bubbles:true})); })()");
